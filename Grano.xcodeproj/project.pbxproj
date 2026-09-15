@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		204F119C3058407300A7E296 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 204F119B3058406500A7E296 /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
-		CEB370CB30542D860047004B /* Grano.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Grano.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		204F119B3058406500A7E296 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		205A63EB30596F85002022B2 /* Grano.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Grano.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -33,16 +38,9 @@
 			isa = PBXGroup;
 			children = (
 				CEB370CD30542D860047004B /* Grano */,
-				CEB370CC30542D860047004B /* Products */,
+				204F119B3058406500A7E296 /* .gitignore */,
+				205A63EB30596F85002022B2 /* Grano.app */,
 			);
-			sourceTree = "<group>";
-		};
-		CEB370CC30542D860047004B /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				CEB370CB30542D860047004B /* Grano.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -67,7 +65,7 @@
 			packageProductDependencies = (
 			);
 			productName = Grano;
-			productReference = CEB370CB30542D860047004B /* Grano.app */;
+			productReference = 205A63EB30596F85002022B2 /* Grano.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -95,7 +93,7 @@
 			mainGroup = CEB370C230542D860047004B;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = CEB370CC30542D860047004B /* Products */;
+			productRefGroup = CEB370C230542D860047004B;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -109,6 +107,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				204F119C3058407300A7E296 /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
