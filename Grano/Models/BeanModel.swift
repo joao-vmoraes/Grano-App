@@ -5,3 +5,72 @@
 //  Created by Luísa Simões on 15/09/26.
 //
 
+import Foundation
+import SwiftData
+
+enum Roast : String, CaseIterable {
+    case clara = "Torra Clara"
+    case média = "Torra Média"
+    case escura = "Torra Escura"
+}
+
+enum Grind : String, CaseIterable {
+    case grao = "Em Grão"
+    case moido = "Moído"
+}
+
+enum Notes : String, CaseIterable {
+    case frutadas = "Frutadas"
+    case doces = "Doces"
+    case florais = "Florais"
+    case castanhaSementes = "Castanhas e Sementes"
+    case achocolatadas = "Achocolatadas"
+    case herbais = "Herbais"
+    case especiarias = "Especiarias"
+    case citricas = "Cítricas"
+}
+
+@Model
+class Bean {
+    var name : String
+    var brand : String
+    var info : String?
+    var photo : String?
+    
+    var initialGram : Int
+    var currentGram : Int
+    
+    var stars : Double?
+    
+    var roast : Roast
+    var grind : Grind
+    var notes : [Notes]
+    
+    init(
+        name : String,
+        brand : String,
+        info : String?,
+        photo : String? = "packageDefault.png",
+        
+        initialGram : Int,
+        currentGram : Int,
+        
+        stars : Double? = nil,
+        
+        roast : Roast,
+        grind : Grind,
+        notes : [Notes]
+    ){
+        self.name = name
+        self.brand = brand
+        self.info = info
+        self.photo = photo
+        self.initialGram = initialGram
+        self.currentGram = currentGram
+        self.stars = stars
+        self.roast = roast
+        self.grind = grind
+        self.notes = notes
+    }
+}
+
