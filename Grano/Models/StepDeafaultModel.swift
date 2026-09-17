@@ -41,4 +41,36 @@ extension Step {
         ),
 
     ]
+    static let Chemex : [(name : String, timer : Int, info : String?)] = [
+        (
+            name : "Preparar o filtro",
+            timer : 30,
+            info : "Coloque o filtro de papel na Chemex, deixando a parte mais espessa voltada para o bico. Enxágue o filtro com água quente para remover possíveis sabores de papel e aquecer o recipiente. Descarte a água utilizada."
+        ),
+        (
+            name : "Adicionar café",
+            timer : 10,
+            info : "Adicione 20 g de café moído. Nivele suavemente o café para formar uma camada uniforme."
+        ),
+        (
+            name : "Pré-infusão",
+            timer : 30,
+            info : "Adicione aproximadamente 60 g de água, garantindo que todo o café fique molhado. Faça uma leve agitação ou movimento circular."
+        ),
+        (
+            name : "Primeira vertida",
+            timer : 30,
+            info : "Continue despejando a água lentamente, em movimentos circulares, até atingir aproximadamente 200 g. Evite despejar diretamente sobre as paredes do filtro."
+        ),
+        (
+            name : "Segunda vertida",
+            timer : 30,
+            info : "Continue adicionando água de forma controlada até atingir aproximadamente 320 g. Mantenha o nível da água relativamente constante."
+        ),
+        (
+            name : "Drenagem",
+            timer : 90,
+            info : "Aguarde a água atravessar completamente o leito de café. Retire o filtro quando a maior parte da água tiver drenado."
+        ),
+    ]
 }
