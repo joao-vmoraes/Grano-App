@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		205A63EB30596F85002022B2 /* Grano.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = Grano.app; path = "/Users/luisasimoes/Documents/Grano-App/build/Debug-iphoneos/Grano.app"; sourceTree = "<absolute>"; };
+		205A63EB30596F85002022B2 /* Grano.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Grano.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -33,6 +33,7 @@
 			isa = PBXGroup;
 			children = (
 				CEB370CD30542D860047004B /* Grano */,
+				205A63EB30596F85002022B2 /* Grano.app */,
 			);
 			sourceTree = "<group>";
 		};
