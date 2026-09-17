@@ -10,12 +10,12 @@ import SwiftData
 @Model
 class Step {
     var name : String
-    var timer : Timer
+    var timer : Int
     var info : String?
     
     init(
         name : String,
-        timer : Timer,
+        timer : Int,
         info : String? = " "
     ){
         self.name = name
