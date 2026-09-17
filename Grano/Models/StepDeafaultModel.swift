@@ -39,7 +39,7 @@ extension Step {
             timer : 70,
             info : "Aguarde a água atravessar completamente o leito de café."
         ),
-
+        
     ]
     static let Chemex : [(name : String, timer : Int, info : String?)] = [
         (
@@ -72,5 +72,47 @@ extension Step {
             timer : 90,
             info : "Aguarde a água atravessar completamente o leito de café. Retire o filtro quando a maior parte da água tiver drenado."
         ),
+    ]
+    static let PrensaFrancesa: [(name: String, timer: Int, info: String?)] = [
+        (
+            name: "Preparação da prensa",
+            timer: 30,
+            info: "Aqueça a prensa francesa com água quente. Movimente a água para aquecer o recipiente e descarte-a."
+        ),
+        (
+            name: "Adição do café",
+            timer: 10,
+            info: "Adicione 20 g de café moído. Para a prensa francesa, utilize uma moagem mais grossa do que a utilizada em métodos de filtragem."
+        ),
+        (
+            name: "Primeira adição de água",
+            timer: 15,
+            info: "Adicione aproximadamente 320 g de água quente de maneira uniforme, garantindo que todo o café fique submerso."
+        ),
+        (
+            name: "Agitação",
+            timer: 10,
+            info: "Misture suavemente o café e a água para garantir uma extração uniforme. Coloque a tampa da prensa, sem pressionar o êmbolo."
+        ),
+        (
+            name: "Infusão",
+            timer: 240,
+            info: "Deixe o café em infusão por aproximadamente 4 minutos. Evite mexer durante esse período."
+        ),
+        (
+            name: "Quebra da crosta",
+            timer: 15,
+            info: "Após a infusão, retire ou levante a tampa e mexa suavemente a camada formada na superfície. Se houver espuma ou resíduos na superfície, você pode removê-los."
+        ),
+        (
+            name: "Prensagem",
+            timer: 20,
+            info: "Pressione o êmbolo lentamente e de maneira constante até o final. Evite pressionar com muita força."
+        ),
+        (
+            name: "Servir",
+            timer: 10,
+            info: "Sirva o café imediatamente após a prensagem para interromper a extração."
+        )
     ]
 }
