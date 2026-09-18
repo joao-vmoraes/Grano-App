@@ -18,12 +18,17 @@ struct CoffeeList: View {
                             .font(.system(size: 30, design: .serif))
                             .bold()
                         Text (coffee.bean.name)
+                        Tags(bean: coffee.bean)
+                            .scaledToFit()
+                        
                     }
                     Text(String(format: "%.2f", coffee.stars))
                         .padding(.leading, 120)
                 }
             }
+            
         }
+        
     }
 }
 
@@ -43,7 +48,7 @@ struct CoffeeList: View {
                 currentGram: 200,
                 roast: "Média",
                 grind: "Em Grão",
-                notes: ["aksbcjas", "sjbdiwqjbdiw"])
+                notes: ["Achocolatado"])
         )
     )
 }
