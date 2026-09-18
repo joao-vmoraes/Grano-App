@@ -13,16 +13,15 @@ struct Tags: View
     
     var body: some View {
         HStack {
-            Text(bean.notes[0])
-                .padding(.horizontal, 20)
-                .padding(.vertical, 10)
-                .background(
-                )
-                .overlay(
-                    Capsule()
-                        .stroke(Color("AccentColor"), lineWidth: 2)
-                )
-        }
+                Text(bean.notes[0])
+                    .font(.caption)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
+                    .overlay(
+                        Capsule()
+                            .stroke(Color("AccentColor"), lineWidth: 1)
+                    )
+            }
     }
 }
 
