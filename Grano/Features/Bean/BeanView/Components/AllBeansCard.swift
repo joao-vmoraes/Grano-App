@@ -43,6 +43,11 @@ struct AllBeansCard: View {
                         .padding(.top, 5)
                     
                     
+                        ProgressView(value: 1)
+                            .frame(width: 130)
+                            .padding(.leading, 15)
+                            
+                    
                 }
             }
         }
