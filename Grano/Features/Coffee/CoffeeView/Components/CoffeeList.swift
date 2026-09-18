@@ -21,14 +21,11 @@ struct CoffeeList: View {
                         HStack {
                             Tags(bean: coffee.bean)
                                 .scaledToFit()
-                            Tags(bean: coffee.bean)
-                                .scaledToFit()
                         }
                         
                         
                     }
                     Text(String(format: "%.2f", coffee.stars))
-                        .padding(.leading, 120)
                 }
             }
             
