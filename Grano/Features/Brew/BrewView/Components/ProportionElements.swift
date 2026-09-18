@@ -26,7 +26,6 @@ struct ProportionElements: View {
                             .font(.system(size: 30, design: .serif))
                             .foregroundStyle(.white)
                             .bold()
-                        
                     }
                     
                 }

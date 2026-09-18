@@ -8,11 +8,42 @@
 import SwiftUI
 
 struct CoffeeList: View {
+    var coffee : Coffee
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        List {
+            Section {
+                HStack {
+                    VStack (alignment : .leading){
+                        Label("\(coffee.name)", systemImage: "")
+                            .font(.system(size: 30, design: .serif))
+                            .bold()
+                        Text (coffee.bean.name)
+                    }
+                    Text(String(format: "%.2f", coffee.stars))
+                        .padding(.leading, 120)
+                }
+            }
+        }
     }
 }
 
 #Preview {
-    CoffeeList()
+    CoffeeList(
+        coffee : Coffee (
+            name: "Espresso",
+            info: "skbcdwjf",
+            cup : 2,
+            photo: "coffeeBean",
+            stars: 2.0,
+            bean: Bean(
+                name: "Bolo de Chocolate",
+                brand: "Versado",
+                info: "coffeeBean",
+                initialGram: 200,
+                currentGram: 200,
+                roast: "Média",
+                grind: "Em Grão",
+                notes: ["aksbcjas", "sjbdiwqjbdiw"])
+        )
+    )
 }
