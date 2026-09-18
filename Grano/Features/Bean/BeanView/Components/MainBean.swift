@@ -85,5 +85,5 @@ struct MainBean: View {
 }
 
 #Preview {
-    MainBean(bean : Bean(name: "Morango platinado", brand: "Versado", info: "Muito top",initialGram: 200, currentGram: 130, roast: "Média", grind: "Moído", notes: ["Chocolate", "Rosas"]))
+    MainBean(bean : Bean(name: "Morango chocolatado", brand: "Versado", info: "Muito top",initialGram: 200, currentGram: 130, roast: "Média", grind: "Moído", notes: ["Chocolate", "Rosas"]))
 }
