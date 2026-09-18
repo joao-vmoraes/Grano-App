@@ -18,8 +18,13 @@ struct CoffeeList: View {
                             .font(.system(size: 30, design: .serif))
                             .bold()
                         Text (coffee.bean.name)
-                        Tags(bean: coffee.bean)
-                            .scaledToFit()
+                        HStack {
+                            Tags(bean: coffee.bean)
+                                .scaledToFit()
+                            Tags(bean: coffee.bean)
+                                .scaledToFit()
+                        }
+                        
                         
                     }
                     Text(String(format: "%.2f", coffee.stars))
