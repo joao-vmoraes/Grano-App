@@ -42,9 +42,9 @@ class Bean {
     
     var stars : Double?
     
-    var roast : Roast
-    var grind : Grind
-    var notes : [Notes]
+    var roast : String
+    var grind : String
+    var notes : [String]
     
     init(
         name : String,
@@ -57,9 +57,9 @@ class Bean {
         
         stars : Double? = nil,
         
-        roast : Roast,
-        grind : Grind,
-        notes : [Notes]
+        roast : String,
+        grind : String,
+        notes : [String]
     ){
         self.name = name
         self.brand = brand
