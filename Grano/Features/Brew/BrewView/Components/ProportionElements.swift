@@ -9,10 +9,42 @@ import SwiftUI
 
 struct ProportionElements: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        HStack{
+            ZStack{
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .foregroundStyle(.tint)
+                    .aspectRatio(1.618, contentMode: .fit)
+                    .padding(10)
+                HStack {
+                    Image("coffeeBean")
+                        .resizable()
+                        .frame (width: 30, height: 30)
+                    Text ("Coffee")
+                }
+            }
+            ZStack{
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .foregroundStyle(.tint)
+                    .aspectRatio(1.618, contentMode: .fit)
+                    .padding(10)
+                HStack {
+                    Image(systemName: "drop.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .frame (width: 30, height: 30)
+                    Text("Water")
+                }
+                    
+                
+            }
+        }
+        
     }
+    
 }
-
+//637991
+//7F5B3B
+//4B2F24
 #Preview {
     ProportionElements()
 }
