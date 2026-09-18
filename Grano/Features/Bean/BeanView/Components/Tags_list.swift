@@ -13,8 +13,10 @@ struct Tags: View
     
     var body: some View {
         HStack {
-                Text(bean.notes[0])
-                    .font(.caption)
+            Text(bean.notes[0])
+                .font(.caption)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
                     .padding(.horizontal, 9)
                     .padding(.vertical, 4)
                     .overlay(
