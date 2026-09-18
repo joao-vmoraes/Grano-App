@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct MainBean: View {
+    @State var bean : Bean
+    
     var body: some View {
             Button {
                 
@@ -21,7 +23,8 @@ struct MainBean: View {
                         .cornerRadius(20)
                         .overlay(
                             HStack{
-                                Rectangle()
+                                Image("\(bean.photo ?? "packageExample")")
+                                    .resizable()
                                     .frame(width: 130, height: 135)
                                     .cornerRadius(20)
 //                                    .padding(20)
@@ -32,13 +35,13 @@ struct MainBean: View {
                                 
                                 VStack{
                                     VStack{
-                                        Text("Versado")
+                                        Text("\(bean.brand)")
                                             .foregroundStyle(.gray)
                                             .font(.callout)
                                             .fontWeight(.semibold)
                                             .frame(width: 160,alignment: .leading)
                                             
-                                        Text("Bolo do Chocolate")
+                                        Text("\(bean.name)")
                                             .foregroundStyle(.black)
                                             .fontWeight(.semibold)
                                             .frame(width: 160,alignment: .leading)
@@ -48,17 +51,24 @@ struct MainBean: View {
                                     
                                     
                                         HStack{
-                                            Text("emoji")
+                                            Image("coffeEmoji")
+                                                .resizable()
+                                                .frame(width: 40, height: 40)
+                                            
                                             Spacer()
-                                            Text("120/125G")
+                                            
+                                            Text("\(bean.currentGram)/\(bean.initialGram)g")
+                                                .font(.title3)
+                                                .fontWeight(.bold)
+                                                .fontDesign(.serif)
                                                 
                                         }
                                         .padding()
-                                        .frame(width: 170,alignment: .leading)
+                                        .frame(width: 190,alignment: .leading)
                                         
                                         
-                                        
-                                    ProgressView(value: 0.5)
+                                    ProgressView(value: (Double(bean.currentGram)/Double(bean.initialGram)))
+                                    // view model
                                     
                                     
                                 }
@@ -75,5 +85,5 @@ struct MainBean: View {
 }
 
 #Preview {
-    MainBean()
+    MainBean(bean : Bean(name: "Morango platinado", brand: "Versado", info: "Muito top",initialGram: 200, currentGram: 130, roast: "Média", grind: "Moído", notes: ["Chocolate", "Rosas"]))
 }

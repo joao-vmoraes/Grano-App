@@ -50,7 +50,7 @@ class Bean {
         name : String,
         brand : String,
         info : String?,
-        photo : String? = "packageDefault.png",
+        photo : String? = "packageDefault",
         
         initialGram : Int,
         currentGram : Int,
