@@ -7,12 +7,27 @@
 
 import SwiftUI
 
-struct Tags: View {
+struct Tags: View
+    {
+    var bean: Bean
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        HStack {
+            Text(bean.notes[0])
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+                .background(
+                )
+                .overlay(
+                    Capsule()
+                        .stroke(Color("AccentColor"), lineWidth: 2)
+                )
+        }
     }
 }
 
 #Preview {
-    Tags()
+    Tags(
+        bean: Bean(name: "oi", brand: "oi", info: "oi", initialGram: 5, currentGram: 5, roast: "grao", grind: "médio", notes: ["chocolate"])
+    )
 }
