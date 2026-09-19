@@ -36,7 +36,11 @@ struct BeanOverview: View {
                 
                 
                 // Colocar notas do grao nesse campo
-                Text("Colocar notas nesse campo")
+                HStack{
+                    Tags(bean: bean)
+                    Tags(bean: bean)
+                    Tags(bean: bean)
+                }
                 
                 
                 // Colocar a tela de bean update aqui
@@ -65,5 +69,5 @@ struct BeanOverview: View {
 }
 
 #Preview {
-    BeanOverview(bean:  Bean(name: "Bolo de lasanha", brand: "Versado", info: "Sabor abaunilhado com cheiro de canela, uma deicia para quem curte uma alsanha", initialGram: 200, currentGram: 180, roast: "Média", grind: "em Pó", notes: []))
+    BeanOverview(bean:  Bean(name: "Bolo de lasanha", brand: "Versado", info: "Sabor abaunilhado com cheiro de canela, uma deicia para quem curte uma alsanha", initialGram: 200, currentGram: 180, roast: "Média", grind: "em Pó", notes: ["Achocolatado", "dsadasd"]))
 }
