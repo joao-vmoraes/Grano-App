@@ -24,6 +24,7 @@ struct ProportionElements: View {
                             .frame (width: 30, height: 30)
                         Text("\(brew.coffee) g")
                             .font(.system(size: 30, design: .serif))
+                            .padding (10)
                             .foregroundStyle(.white)
                             .bold()
                     }
