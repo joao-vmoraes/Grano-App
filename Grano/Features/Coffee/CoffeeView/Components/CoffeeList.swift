@@ -25,7 +25,9 @@ struct CoffeeList: View {
                         
                         
                     }
-                    Text(String(format: "%.2f", coffee.stars))
+                    Rating(rating : coffee.stars)
+                        .padding(.leading, 50)
+                        .padding(.bottom, 50)
                 }
             }
             
@@ -41,7 +43,7 @@ struct CoffeeList: View {
             info: "skbcdwjf",
             cup : 2,
             photo: "coffeeBean",
-            stars: 2.0,
+            stars: 2.5,
             bean: Bean(
                 name: "Bolo de Chocolate",
                 brand: "Versado",
