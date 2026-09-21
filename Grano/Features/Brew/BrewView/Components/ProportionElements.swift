@@ -32,7 +32,7 @@ struct ProportionElements: View {
                 }
                 
                 ZStack{
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    RoundedRectangle(cornerRadius: 20, style: .continuous)
                         .foregroundStyle(Color("Water"))
                         .aspectRatio(1.618, contentMode: .fit)
                     
@@ -55,7 +55,7 @@ struct ProportionElements: View {
             }
             .padding(10)
             ZStack{
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .foregroundStyle(.accent)
                     .frame(width: 380, height: 130)
 
