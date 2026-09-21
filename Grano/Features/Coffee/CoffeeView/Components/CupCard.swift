@@ -11,12 +11,11 @@ struct CupCard: View {
     var body: some View {
         ZStack (alignment: .leading){
             
-            Rectangle()
+            RoundedRectangle(cornerRadius: 20)
                 .frame(width: 176, height: 121)
-                .cornerRadius(20)
                 .foregroundColor(Color.gray)
             
-            VStack (alignment: .leading){
+            VStack (alignment: .leading, spacing: 10){
                 HStack (alignment: .center){
                     Image(systemName: "cup.and.saucer.fill")
                         .foregroundStyle(Color.black)
@@ -27,14 +26,15 @@ struct CupCard: View {
                         .font(.title)
                         .padding(.leading, 50)
                 }
+               
                 
-                Text("02")
+                Text("Xícaras\ntomadas hoje")
                     .font(.default)
                     .bold()
-                    .padding(.top, 6)
-                    .padding(.leading, 4)
                 
-            } .padding(.leading, 20) //perguntar qual é o espaçamento que estão usando.
+            } .padding(.leading, 20)
+            
+               //perguntar qual é o espaçamento que estão usando.
             
         }
     }
