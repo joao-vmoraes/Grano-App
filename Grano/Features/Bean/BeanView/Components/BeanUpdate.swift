@@ -12,7 +12,7 @@ struct BeanUpdate: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 30)
-                .foregroundStyle(.brown)
+                .foregroundStyle(.white)
                 .frame(width: 340, height: 170)
             VStack {
                 HStack {
