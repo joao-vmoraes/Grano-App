@@ -12,7 +12,7 @@ struct CoffeeSheet1: View {
     
     var body: some View {
         VStack {
-            Image("brewsheet1")
+            Image("coffeecup")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 72, height: 72)
@@ -23,11 +23,11 @@ struct CoffeeSheet1: View {
             
             Form{
                 Section {
-                    TextField("Nome do preparo", text: $name)
+                    TextField("Nome do Preparo", text: $name)
                 }
                 
                 header: {
-                    Text("Nome do Método de Preparo")
+                    Text("O Que Você Preparou")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)
