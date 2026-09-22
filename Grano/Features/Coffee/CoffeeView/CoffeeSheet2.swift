@@ -44,23 +44,7 @@ struct CoffeeSheet2: View {
             Form {
                 Section {
 
-                    ForEach(beans) { bean in
-                        Button {
-                            selectedBean = bean
-                        } label: {
-                            HStack {
-                                Text(bean.name)
-                                Spacer()
-
-                                if selectedBean == bean {
-                                    Image(systemName: "checkmark")
-                                        .foregroundStyle(.blue)
-                                }
-
-                            }
-                        }
-
-                    }
+                    BeansListComponent(selectedBean: $selectedBean, beans: beans)
 
                 } header: {
                     Text("Qual o Grão Utilizado")
