@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ActiveBean: View {
+    @State var bean : Bean
     var body: some View {
         ZStack (alignment: .leading){
             
@@ -37,12 +38,12 @@ struct ActiveBean: View {
                                     .foregroundStyle(Color.white)
                             }
                             
-                            HStack{
-                                Text("250/")
-                                Text("250")
-                            } .fontDesign(.serif)
+                            
+                            Text("\(bean.currentGram)/\(bean.initialGram)g")
                                 .font(.title3)
-                                .padding(.top, 5)
+                                .fontDesign(.serif)
+                                .padding(.top, 6)
+                                
                             
                         } .padding(.leading, 7)
                     }
@@ -56,5 +57,5 @@ struct ActiveBean: View {
     }
 }
 #Preview {
-    ActiveBean()
+    ActiveBean(bean : Bean(name: "Morango chocolatado", brand: "Versado", info: "Muito top",initialGram: 200, currentGram: 130, roast: "Média", grind: "Moído", notes: ["Chocolate", "Rosas"]))
 }
