@@ -10,6 +10,7 @@ import SwiftUI
 struct CoffeeSheet4: View {
     @State var selectedBrew: Brew? = nil
     @State var cups: Int = 0
+    @State var description: String = ""
 
     var body: some View {
         VStack {
@@ -47,9 +48,17 @@ struct CoffeeSheet4: View {
                         )
                     }
                 }
-                
+
                 Section("Quantas Estrelas Você Daria?") {
-                    
+                    Text("Adicionar estrelas")
+                }
+
+                Section("O Que Você Achou Desse Café?") {
+                    TextField("Nenhuma Descrição do Barista",
+                        text: $description,
+                        axis: .vertical
+                    )
+                    .lineLimit(3...8)
                 }
             }
             .presentationDetents([.fraction(0.9)])
