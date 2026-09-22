@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct CoffeeSheet3: View {
+    @State var selectedBrew: Brew? = nil
     var body: some View {
         VStack {
             Image("brewreciple")
@@ -19,8 +20,8 @@ struct CoffeeSheet3: View {
             Form {
                 Section {
 
-                    
-                    
+                    BrewsListInCoffee(selectedBrew: $selectedBrew)
+
                 } header: {
                     Text("Método de Preparo Utilizado")
                         .font(.title)
