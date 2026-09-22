@@ -27,7 +27,7 @@ struct CoffeeList: View {
                     }
                     Rating(rating : coffee.stars)
                         .padding(.leading, 50)
-                        .padding(.bottom, 50)
+                        .padding(.bottom, 58)
                 }
             }
             
