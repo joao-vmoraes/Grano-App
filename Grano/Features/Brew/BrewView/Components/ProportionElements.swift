@@ -57,8 +57,7 @@ struct ProportionElements: View {
             ZStack{
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .foregroundStyle(.accent)
-                    .frame(width: 380, height: 130)
-
+                    .frame(height: 140)
                 HStack {
                     VStack {
                         Image("proportion")
@@ -81,7 +80,10 @@ struct ProportionElements: View {
                     
                 }
             }
+            .padding(.trailing, 10)
+            .padding(.leading, 10)
         }
+        
         
     }
     
