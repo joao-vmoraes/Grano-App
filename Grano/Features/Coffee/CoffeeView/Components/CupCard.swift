@@ -9,7 +9,34 @@ import SwiftUI
 
 struct CupCard: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ZStack (alignment: .leading){
+            
+            RoundedRectangle(cornerRadius: 20)
+                .frame(width: 176, height: 121)
+                .foregroundColor(Color.gray)
+            
+            VStack (alignment: .leading, spacing: 10){
+                HStack (alignment: .center){
+                    Image(systemName: "cup.and.saucer.fill")
+                        .foregroundStyle(Color.black)
+                        .font(.system(size: 29))
+
+                    Text("02")
+                        .fontDesign(.serif)
+                        .font(.title)
+                        .padding(.leading, 50)
+                }
+               
+                
+                Text("Xícaras\ntomadas hoje")
+                    .font(.default)
+                    .bold()
+                
+            } .padding(.leading, 20)
+            
+               //perguntar qual é o espaçamento que estão usando.
+            
+        }
     }
 }
 
