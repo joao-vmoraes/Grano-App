@@ -19,6 +19,8 @@ struct CoffeeSheet3: View {
             Form {
                 Section {
 
+                    
+                    
                 } header: {
                     Text("Método de Preparo Utilizado")
                         .font(.title)
