@@ -1,0 +1,77 @@
+//
+// BeanUpdate.swift
+// Grano
+//
+// Created by Débora Lemos on 17/09/26.
+//
+import SwiftUI
+
+struct BeanUpdate: View {
+    var bean: Bean
+    
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 20)
+                .foregroundStyle(.white)
+                .frame(width: 340, height: 170)
+            VStack {
+                HStack {
+                    Spacer()
+                    Button {
+                        
+                    } label: {
+                        HStack {
+                            Image(systemName: "arrow.triangle.2.circlepath")
+                            Text("Repor Pacote")
+                        }
+                        .font(.title3)
+                        .padding(5)
+                        .background(
+                            Capsule()
+                                .fill(Color.gray.opacity(0.15))
+                        )
+                    }
+                }
+                Spacer()
+                HStack {
+                    Image("beanDefault")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 60, height: 60)
+                    Spacer()
+                    Text("\(bean.currentGram)")
+                        .font(.system(size: 50, weight: .bold, design: .serif))
+                    
+                    Text("/\(bean.initialGram)g")
+                        .font(.system(size: 25, weight: .bold, design: .serif))
+                }
+                    Spacer()
+                ProgressView(
+                    value: Double(bean.currentGram) / Double(bean.initialGram)
+                )
+                .padding(.top, 15)
+                .padding(.bottom, 20)
+            }
+            .frame(width: 300, height: 150)
+        }
+    }
+}
+
+#Preview {
+    BeanUpdate(
+        bean: Bean(
+            name: "Morango platinado",
+            brand: "Versado",
+            info: "Muito top",
+            photo: "coffeEmoji",
+            initialGram: 200,
+            currentGram: 10,
+            roast: "Média",
+            grind: "Moído",
+            notes: ["Chocolate", "Rosas"]
+        )
+    )
+}
+
+
+
