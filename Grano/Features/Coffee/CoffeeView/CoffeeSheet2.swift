@@ -45,7 +45,10 @@ struct CoffeeSheet2: View {
             Form {
                 Section {
 
-                    BeansListComponent(selectedBean: $selectedBean, beans: beans)
+                    BeansListComponent(
+                        selectedBean: $selectedBean,
+                        beans: beans
+                    )
 
                 } header: {
                     Text("Qual o Grão Utilizado")
@@ -56,12 +59,11 @@ struct CoffeeSheet2: View {
                         .padding(.bottom, 20)
                 }
 
-                
-                HStack{
+                HStack {
                     Text("Outros Ingredientes")
                     Spacer()
                     Toggle("", isOn: $otherIngredients)
-                            .toggleStyle(.switch)
+                        .toggleStyle(.switch)
                 }
             }
 

@@ -1,0 +1,44 @@
+//
+//  CoffeeSheet3.swift
+//  Grano
+//
+//  Created by João vitor moraes de andrade on 22/09/26.
+//
+
+import SwiftUI
+
+struct CoffeeSheet3: View {
+    var body: some View {
+        VStack {
+            Image("brewreciple")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 72, height: 72)
+                .padding(.bottom, 25)
+
+            Form {
+                Section {
+
+                } header: {
+                    Text("Método de Preparo Utilizado")
+                        .font(.title)
+                        .fontDesign(.serif)
+                        .fontWeight(.regular)
+                        .foregroundStyle(.black)
+                        .padding(.bottom, 20)
+                }
+                .listRowBackground(Color.white)
+            }
+            .presentationDetents([.fraction(0.9)])
+
+        }
+        .padding(.top, 100)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+
+    }
+}
+
+#Preview {
+    CoffeeSheet3()
+}
