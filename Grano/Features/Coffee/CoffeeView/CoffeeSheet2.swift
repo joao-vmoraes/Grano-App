@@ -32,6 +32,7 @@ struct CoffeeSheet2: View {
         ),
     ]
     @State var selectedBean: Bean?
+    @State var otherIngredients: Bool = false
 
     var body: some View {
         VStack {
@@ -55,6 +56,13 @@ struct CoffeeSheet2: View {
                         .padding(.bottom, 20)
                 }
 
+                
+                HStack{
+                    Text("Outros Ingredientes")
+                    Spacer()
+                    Toggle("", isOn: $otherIngredients)
+                            .toggleStyle(.switch)
+                }
             }
 
             .listRowBackground(Color.white)
