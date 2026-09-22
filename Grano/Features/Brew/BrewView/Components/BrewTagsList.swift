@@ -8,11 +8,78 @@
 import SwiftUI
 
 struct BrewTagsList: View {
+    var brew: Brew
+    
+    var totalTime: Int {
+        brew.steps.reduce(0) { total, step in
+            total + step.timer
+        }
+    }
+    
+    var formattedTime: String {
+        let minutes = totalTime / 60
+        let seconds = totalTime % 60
+        
+        if seconds == 0 {
+            return "\(minutes) min"
+        } else {
+            return "\(minutes) min"
+        }
+    }
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        HStack {
+            
+            HStack {
+                Image(systemName: "clock")
+                
+                Text(formattedTime)
+                    .font(.caption)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+            }
+            .padding(.horizontal, 9)
+            .padding(.vertical, 4)
+            .overlay(
+                Capsule()
+                    .stroke(Color("AccentColor"), lineWidth: 1)
+            )
+            
+            HStack {
+                Image(systemName: "chart.pie")
+                
+                Text("1:\(Int(brew.proportion))")
+                    .font(.caption)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+            }
+            .padding(.horizontal, 9)
+            .padding(.vertical, 4)
+            .overlay(
+                Capsule()
+                    .stroke(Color("AccentColor"), lineWidth: 1)
+            )
+            
+            HStack {
+                Image(systemName: "list.number")
+                
+                Text("\(brew.amount_steps) etapas")
+                    .font(.caption)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+            }
+            .padding(.horizontal, 9)
+            .padding(.vertical, 4)
+            .overlay(
+                Capsule()
+                    .stroke(Color("AccentColor"), lineWidth: 1)
+            )
+        }
     }
 }
 
 #Preview {
-    BrewTagsList()
+    BrewTagsList(
+        brew: Brew.V60Brew[0]
+    )
 }
