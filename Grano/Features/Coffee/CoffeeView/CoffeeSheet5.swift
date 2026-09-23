@@ -12,33 +12,48 @@ struct CoffeeSheet5: View {
     
     var body: some View {
         VStack {
-            Image("coffeecup")
+            Image("coffeephoto")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 72, height: 72)
                 .padding(.bottom, 25)
             
-            
-            
-            
-            Form{
-                Section {
-                    TextField("Nome do Preparo", text: $name)
-                }
-                
-                header: {
-                    Text("O Que Você Preparou")
-                        .font(.title)
-                        .fontDesign(.serif)
-                        .fontWeight(.regular)
-                        .foregroundStyle(.black)
-                        .padding(.bottom, 20)
-                }
-                .listRowBackground(Color.white)
+            HStack{
+                Text("Registre a Sua Obra!")
+                    .frame(alignment: .leading)
+                    .font(.title)
+                    .fontDesign(.serif)
+                    .fontWeight(.regular)
+                    .foregroundStyle(.black)
+                    .padding(.bottom, 20)
             }
+            
+            
+            Button("Tirar Foto") {
+                // Button Action
+            }
+            .frame(maxWidth: 340)
+            .buttonStyle(.glassProminent)
+            .controlSize(.extraLarge)
+            .buttonBorderShape(.automatic)
+            .tint(.blue)
+            .buttonSizing(.flexible)
+            
             .presentationDetents([.fraction(0.9)])
             
+            Spacer()
             
+            Button("Seguir Sem Foto") {
+                // Button Action
+            }
+            .frame(maxWidth: 340)
+            .buttonStyle(.glassProminent)
+            .controlSize(.extraLarge)
+            .buttonBorderShape(.automatic)
+            .tint(Color.init(white: 0.4))
+            .buttonSizing(.flexible)
+            
+            NextButton(isDisable: false)
                 
             }
         .padding(.top, 100)
