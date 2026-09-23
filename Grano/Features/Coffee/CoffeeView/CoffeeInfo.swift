@@ -14,6 +14,15 @@ struct CoffeeInfo : View {
             VStack (alignment: .center, spacing: 38) {
                 HeadercoffeeInfo()
                 
+                VStack (alignment: .leading, spacing: 15) {
+                    Text("Grão utilizado")
+                        .padding(.leading)
+                        .foregroundStyle(.secondary)
+                    BeanUsed()
+                }
+                HStack {
+//                    Tags()
+                }
                 
                 VStack (alignment: .leading, spacing: 15){
                     Text("Quantidade de café e água utilizados")
@@ -34,9 +43,11 @@ struct CoffeeInfo : View {
                     
                 }
                 
-                VStack(alignment: .leading){
+                VStack{
                     
                     Text("problemas no sabor")
+                        .padding(.trailing, 160)
+                        .foregroundStyle(.secondary)
                     FlavorIssueTags()
                     FlavorIssueTags()
                     
@@ -45,6 +56,8 @@ struct CoffeeInfo : View {
                 VStack(alignment: .leading){
                     
                     Text("Minhas considerações")
+                        .padding(.leading)
+                        .foregroundStyle(.secondary)
                     UserComment()
                     
                     
