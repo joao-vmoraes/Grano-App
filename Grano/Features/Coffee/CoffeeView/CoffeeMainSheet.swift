@@ -30,14 +30,15 @@ struct CoffeeMainSheet: View {
             case 2:
                 CoffeeSheet2(
                     selectedBean: $selectedBean,
-                    otherIngredients: $otherIngredients
+                    otherIngredients: $otherIngredients,
+                    page: $page
                 )
             case 3:
-                CoffeeSheet3(selectedBrew: $selectedBrew)
+                CoffeeSheet3(selectedBrew: $selectedBrew, page: $page)
             case 4:
-                CoffeeSheet4(cups: $cups, stars: $stars, description: $description)
+                CoffeeSheet4(cups: $cups, stars: $stars, description: $description, page: $page)
             case 5:
-                CoffeeSheet5(photo: $photo)
+                CoffeeSheet5(photo: $photo, page: $page)
             default:
                 CoffeeSheet1(page: $page, name: $name)
             }

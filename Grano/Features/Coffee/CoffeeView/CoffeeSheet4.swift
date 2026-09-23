@@ -11,6 +11,7 @@ struct CoffeeSheet4: View {
     @Binding var cups: Int
     @Binding var stars: Double
     @Binding var description: String
+    @Binding var page: Int
 
     var body: some View {
         VStack {
@@ -72,6 +73,8 @@ struct CoffeeSheet4: View {
                 }
             }
             .presentationDetents([.fraction(0.9)])
+            
+            NextButton(isDisable: false, action: { page += 1 } )
 
         }
         .padding(.top, 100)
@@ -82,5 +85,5 @@ struct CoffeeSheet4: View {
 }
 
 #Preview {
-    CoffeeSheet4(cups: .constant(1), stars: .constant(4), description: .constant(""))
+    CoffeeSheet4(cups: .constant(1), stars: .constant(4), description: .constant(""), page: .constant(5))
 }

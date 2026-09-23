@@ -12,6 +12,7 @@ struct CoffeeSheet2: View {
     @Query var beans: [Bean] 
     @Binding var selectedBean: Bean?
     @Binding var otherIngredients: Bool
+    @Binding var page: Int
 
     var body: some View {
         VStack {
@@ -45,6 +46,8 @@ struct CoffeeSheet2: View {
                         .toggleStyle(.switch)
                 }
             }
+            
+            NextButton(isDisable: false, action: { page += 1 } )
 
             .listRowBackground(Color.white)
         }
@@ -58,5 +61,5 @@ struct CoffeeSheet2: View {
 }
 
 #Preview {
-    CoffeeSheet2(selectedBean: .constant(nil), otherIngredients: .constant(false))
+    CoffeeSheet2(selectedBean: .constant(nil), otherIngredients: .constant(false), page: .constant(5))
 }

@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct CoffeeSheet3: View {
-    @Binding var selectedBrew: Brew? 
+    @Binding var selectedBrew: Brew?
+    @Binding var page: Int
     
     var body: some View {
         VStack {
@@ -34,6 +35,8 @@ struct CoffeeSheet3: View {
                 .listRowBackground(Color.white)
             }
             .presentationDetents([.fraction(0.9)])
+            
+            NextButton(isDisable: false, action: { page += 1 } )
 
         }
         .padding(.top, 100)
@@ -44,5 +47,5 @@ struct CoffeeSheet3: View {
 }
 
 #Preview {
-    CoffeeSheet3(selectedBrew: .constant(nil))
+    CoffeeSheet3(selectedBrew: .constant(nil), page: .constant(5))
 }
