@@ -13,6 +13,7 @@ struct CoffeeMainSheet: View {
     @State var name: String = ""
     @State var selectedBean: Bean?
     @State var otherIngredients: Bool = false
+    @State var selectedBrew: Brew?
 
     var body: some View {
         Button("Abrir Sheet") {
@@ -28,7 +29,7 @@ struct CoffeeMainSheet: View {
                     otherIngredients: $otherIngredients
                 )
             case 3:
-                CoffeeSheet3()
+                CoffeeSheet3(selectedBrew: $selectedBrew)
             case 4:
                 CoffeeSheet4()
             case 5:

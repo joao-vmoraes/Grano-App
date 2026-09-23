@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct CoffeeSheet3: View {
-    @State var selectedBrew: Brew? = nil
+    @Binding var selectedBrew: Brew? 
+    
     var body: some View {
         VStack {
             Image("brewreciple")
@@ -43,5 +44,5 @@ struct CoffeeSheet3: View {
 }
 
 #Preview {
-    CoffeeSheet3()
+    CoffeeSheet3(selectedBrew: .constant(nil))
 }
