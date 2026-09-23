@@ -8,10 +8,9 @@
 import SwiftUI
 
 struct CoffeeSheet4: View {
-    @State var selectedBrew: Brew? = nil
-    @State var cups: Int = 1
-    @State var stars: Double = 3
-    @State var description: String = ""
+    @Binding var cups: Int
+    @Binding var stars: Double
+    @Binding var description: String
 
     var body: some View {
         VStack {
@@ -83,5 +82,5 @@ struct CoffeeSheet4: View {
 }
 
 #Preview {
-    CoffeeSheet4()
+    CoffeeSheet4(cups: .constant(1), stars: .constant(4), description: .constant(""))
 }
