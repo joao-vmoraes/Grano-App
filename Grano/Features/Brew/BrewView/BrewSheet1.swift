@@ -18,9 +18,6 @@ struct BrewSheet1: View {
                 .frame(width: 72, height: 72)
                 .padding(.bottom, 25)
             
-            
-            
-            
             Form{
                 Section {
                     TextField("Nome do preparo", text: $name)
@@ -37,8 +34,6 @@ struct BrewSheet1: View {
                 .listRowBackground(Color.white)
             }
             .presentationDetents([.fraction(0.9)])
-            
-            
                 
             }
         .padding(.top, 100)
