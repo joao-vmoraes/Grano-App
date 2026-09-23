@@ -19,7 +19,7 @@ struct CoffeeSheet5: View {
                 .padding(.bottom, 25)
             
             HStack{
-                Text("Registre a Sua Obra!")
+                Text("Registre o Seu Café!")
                     .frame(alignment: .leading)
                     .font(.title)
                     .fontDesign(.serif)
