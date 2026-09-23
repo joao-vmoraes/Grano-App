@@ -9,7 +9,26 @@ import SwiftUI
 
 struct HeadercoffeeInfo: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        
+        VStack (spacing: 10){
+            
+            //            Image("\(coffee.photo ?? "packageExample")")
+            Image("")
+                .resizable()
+                .frame(width: 150, height: 145)
+                .padding()
+                .background(.quinary)
+                .cornerRadius(20)
+            
+            Text("Expresso")
+            //            Text("\(coffee.name)")
+            //                    .padding(2)
+                .fontDesign(.serif)
+                .font(.title)
+                .fontWeight(.semibold)
+            
+            Rating(rating: 4)
+        }
     }
 }
 

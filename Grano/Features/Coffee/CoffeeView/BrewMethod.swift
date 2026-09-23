@@ -9,7 +9,31 @@ import SwiftUI
 
 struct BrewMethod: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ZStack (alignment: .center){
+            
+            RoundedRectangle(cornerRadius: 20)
+                .stroke(Color("AccentColor"), lineWidth: 1)
+                .frame(width: 355, height: 121)
+            
+            
+            
+            HStack (alignment: .center, spacing: 50){
+                    
+                    Text("V60")
+                        .fontDesign(.serif)
+                        .font(.title)
+                       
+                
+                Image(systemName: "drop.fill")
+                    .foregroundStyle(Color.black)
+                    .font(.system(size: 29))
+                
+                    Text("Preparo\n Grano")
+                        .font(.default)
+                        .bold()
+                }
+            
+        }
     }
 }
 
