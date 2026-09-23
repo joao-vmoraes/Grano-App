@@ -9,13 +9,13 @@ import SwiftUI
 
 struct NextButton: View {
     @State var isDisable: Bool
-    @State var action: ()
+    @State var action: () -> Void
 
     var body: some View {
 
         HStack {
             Button {
-                action
+                action()
             } label: {
                 Text("Seguinte")
 
@@ -35,6 +35,6 @@ struct NextButton: View {
 }
 
 #Preview {
-    NextButton(isDisable: false, action: print("Ola Mundo"))
-    NextButton(isDisable: true)
+    NextButton(isDisable: false, action: { print("Ola Mundo") })
+//    NextButton(isDisable: true)
 }
