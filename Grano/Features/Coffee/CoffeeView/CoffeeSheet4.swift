@@ -9,7 +9,7 @@ import SwiftUI
 
 struct CoffeeSheet4: View {
     @State var selectedBrew: Brew? = nil
-    @State var cups: Int = 0
+    @State var cups: Int = 1
     @State var description: String = ""
 
     var body: some View {
@@ -44,7 +44,7 @@ struct CoffeeSheet4: View {
                         Stepper(
                             "",
                             value: $cups,
-                            in: 0...5
+                            in: 1...5
                         )
                     }
                 }
