@@ -53,7 +53,7 @@ struct CoffeeSheet5: View {
             .tint(Color.init(white: 0.4))
             .buttonSizing(.flexible)
             
-            NextButton(isDisable: false)
+//            NextButton(isDisable: false)
                 
             }
         .padding(.top, 100)

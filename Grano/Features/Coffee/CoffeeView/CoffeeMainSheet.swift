@@ -26,7 +26,7 @@ struct CoffeeMainSheet: View {
         .sheet(isPresented: $mostrarSheet) {
             switch page {
             case 1:
-                CoffeeSheet1(name: $name)
+                CoffeeSheet1(page: $page,name: $name)
             case 2:
                 CoffeeSheet2(
                     selectedBean: $selectedBean,
@@ -39,7 +39,7 @@ struct CoffeeMainSheet: View {
             case 5:
                 CoffeeSheet5(photo: $photo)
             default:
-                CoffeeSheet1(name: $name)
+                CoffeeSheet1(page: $page, name: $name)
             }
         }
 

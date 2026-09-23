@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct CoffeeSheet1: View {
+    @Binding var page: Int
     @Binding var name: String
     
     var body: some View {
@@ -38,7 +39,7 @@ struct CoffeeSheet1: View {
             }
             .presentationDetents([.fraction(0.9)])
             
-            
+            NextButton(isDisable: false, action: { page += 1 } )
                 
             }
         .padding(.top, 100)
@@ -50,5 +51,5 @@ struct CoffeeSheet1: View {
 }
 
 #Preview {
-    CoffeeSheet1(name: .constant(""))
+    CoffeeSheet1(page: .constant(1) ,name: .constant(""))
 }
