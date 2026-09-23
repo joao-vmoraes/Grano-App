@@ -14,7 +14,7 @@ import UIKit
 @Observable
 final class StepTimerViewModel {
     
-    private let countdownSoundID: SystemSoundID = 1022
+    private let countdownSoundID: SystemSoundID = 1000
     private let hapticGenerator = UINotificationFeedbackGenerator()
 
     let steps: [Step]

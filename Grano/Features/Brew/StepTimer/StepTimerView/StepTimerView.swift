@@ -23,11 +23,11 @@ struct StepTimerView: View {
     }
     
     var body: some View {
-        Spacer()
-        Spacer()
-        Spacer()
-        Spacer()
-        Spacer()
+//        Spacer()
+//        Spacer()
+//        Spacer()
+//        Spacer()
+//        Spacer()
         VStack(spacing: 24) {
             if viewModel.isFinished {
                 VStack(spacing: 12) {
@@ -40,6 +40,7 @@ struct StepTimerView: View {
                 Text("Etapa \(viewModel.currentIndex + 1) de \(viewModel.steps.count)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                    .padding(.top, 70)
                 
                 Text(viewModel.currentStep.name)
                     .font(.system(size: 25, weight: .bold, design: .serif))
@@ -125,7 +126,7 @@ struct StepTimerView: View {
         
     }
     
-    #Preview {
-        StepTimerView(steps: Step.Chemex)
-    }
+}
+#Preview {
+    StepTimerView(steps: Step.Chemex)
 }
