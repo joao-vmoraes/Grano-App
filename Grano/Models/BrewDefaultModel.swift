@@ -31,7 +31,7 @@ extension Brew {
     static let PrensaFrancesaBrew : [Brew] = [
         Brew(
             recomended : true,
-            name : "Chemex",
+            name : "Prensa Francesa",
             coffee : 30,
             water : 450,
             proportion : 1.15,
