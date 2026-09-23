@@ -6,9 +6,16 @@
 //
 
 import SwiftUI
+import AudioToolbox
+import UIKit
+
+
 
 @Observable
 final class StepTimerViewModel {
+    
+    private let countdownSoundID: SystemSoundID = 1022
+    private let hapticGenerator = UINotificationFeedbackGenerator()
 
     let steps: [Step]
 
@@ -37,6 +44,8 @@ final class StepTimerViewModel {
     func start() {
         guard !isFinished else { return }
         isRunning = true
+        hapticGenerator.prepare()
+
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             self?.tick()
         }
@@ -70,6 +79,20 @@ final class StepTimerViewModel {
             return
         }
         remainingTime -= 1
+        
+        if remainingTime < 3 {
+            playCountdownSound()
+            triggerHaptic()
+
+        }
+    }
+
+    private func playCountdownSound() {
+        AudioServicesPlaySystemSound(countdownSoundID)}
+    
+    private func triggerHaptic() {
+        hapticGenerator.notificationOccurred(.warning)
+
     }
 
     private func advance() {
