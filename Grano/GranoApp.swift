@@ -11,7 +11,7 @@ import SwiftUI
 struct GranoApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            StepTimerView(steps: Step.V60)
         }
     }
 }
