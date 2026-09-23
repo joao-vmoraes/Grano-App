@@ -10,8 +10,47 @@ import SwiftUI
 struct CoffeeInfo : View {
     var body: some View {
         
-        VStack {
-            HeadercoffeeInfo()
+        ScrollView(showsIndicators : false){
+            VStack (alignment: .center, spacing: 38) {
+                HeadercoffeeInfo()
+                
+                
+                VStack (alignment: .leading, spacing: 15){
+                    Text("Quantidade de café e água utilizados")
+                        .padding(.leading)
+                        .foregroundStyle(.secondary)
+                    HStack{
+                        GramsUsed()
+                        WaterUsed()
+                        
+                    }
+                }
+                
+                VStack(alignment: .leading, spacing: 15){
+                    Text("Método de Preparo")
+                        .padding(.leading)
+                        .foregroundStyle(.secondary)
+                    BrewMethod()
+                    
+                }
+                
+                VStack(alignment: .leading){
+                    
+                    Text("problemas no sabor")
+                    FlavorIssueTags()
+                    FlavorIssueTags()
+                    
+                    
+                }
+                VStack(alignment: .leading){
+                    
+                    Text("Minhas considerações")
+                    UserComment()
+                    
+                    
+                }
+                
+            }
         }
         
             

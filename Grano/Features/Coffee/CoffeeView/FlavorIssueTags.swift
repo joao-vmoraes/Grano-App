@@ -9,7 +9,7 @@ import SwiftUI
 
 struct FlavorIssueTags: View {
     var body: some View {
-        HStack {
+       
             Text("Muito amargo")
                 .lineLimit(3)
                 .fixedSize(horizontal: true, vertical: false)
@@ -18,12 +18,13 @@ struct FlavorIssueTags: View {
                     .overlay(
                         Capsule()
                             .stroke(Color("AccentColor"), lineWidth: 1)
-                            .frame(width: 355)
+                            .frame(width: 353)
                     )
-            }
     }
 }
 
 #Preview {
     FlavorIssueTags()
 }
+
+// algo a melhorar é colocar essa capsula ou rounded rect para ocupar x% da tela, dessa forma ela seria adaptável.
