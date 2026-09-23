@@ -9,30 +9,9 @@ import SwiftData
 import SwiftUI
 
 struct CoffeeSheet2: View {
-    var beans: [Bean] = [
-        Bean(
-            name: "öla",
-            brand: "ss",
-            info: "sds",
-            initialGram: 2,
-            currentGram: 3,
-            roast: "sdsd",
-            grind: "3232",
-            notes: ["23"]
-        ),
-        Bean(
-            name: "öla",
-            brand: "ss",
-            info: "sds",
-            initialGram: 2,
-            currentGram: 3,
-            roast: "sdsd",
-            grind: "3232",
-            notes: ["23"]
-        ),
-    ]
-    @State var selectedBean: Bean?
-    @State var otherIngredients: Bool = false
+    @Query var beans: [Bean] 
+    @Binding var selectedBean: Bean?
+    @Binding var otherIngredients: Bool
 
     var body: some View {
         VStack {
@@ -79,5 +58,5 @@ struct CoffeeSheet2: View {
 }
 
 #Preview {
-    CoffeeSheet2()
+    CoffeeSheet2(selectedBean: .constant(nil), otherIngredients: .constant(false))
 }
