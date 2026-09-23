@@ -8,16 +8,16 @@
 import SwiftUI
 
 struct CoffeeMainSheet: View {
-    @State var page: Int = 1
     @State private var mostrarSheet: Bool = true
-    @State var name: String = ""
-    @State var selectedBean: Bean?
     @State var otherIngredients: Bool = false
+    @State var description: String = ""
+    @State var name: String = ""
+    @State var photo: String = ""
     @State var selectedBrew: Brew?
+    @State var selectedBean: Bean?
     @State var cups: Int = 1
     @State var stars: Double = 3
-    @State var description: String = ""
-    @State var photo: String = ""
+    @State var page: Int = 1
 
     var body: some View {
         Button("Abrir Sheet") {
@@ -26,7 +26,7 @@ struct CoffeeMainSheet: View {
         .sheet(isPresented: $mostrarSheet) {
             switch page {
             case 1:
-                CoffeeSheet1(page: $page,name: $name)
+                CoffeeSheet1(page: $page, name: $name)
             case 2:
                 CoffeeSheet2(
                     selectedBean: $selectedBean,
@@ -36,11 +36,19 @@ struct CoffeeMainSheet: View {
             case 3:
                 CoffeeSheet3(selectedBrew: $selectedBrew, page: $page)
             case 4:
-                CoffeeSheet4(cups: $cups, stars: $stars, description: $description, page: $page)
+                CoffeeSheet4(
+                    cups: $cups,
+                    stars: $stars,
+                    description: $description,
+                    page: $page
+                )
             case 5:
                 CoffeeSheet5(photo: $photo, page: $page)
             default:
-                CoffeeSheet1(page: $page, name: $name)
+                EmptyView()
+                    .onAppear() {
+                        mostrarSheet = false
+                    }
             }
         }
 

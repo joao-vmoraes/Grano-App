@@ -9,7 +9,7 @@ import SwiftData
 import SwiftUI
 
 struct CoffeeSheet2: View {
-    @Query var beans: [Bean] 
+    @Query var beans: [Bean]
     @Binding var selectedBean: Bean?
     @Binding var otherIngredients: Bool
     @Binding var page: Int
@@ -46,10 +46,10 @@ struct CoffeeSheet2: View {
                         .toggleStyle(.switch)
                 }
             }
-            
-            NextButton(isDisable: false, action: { page += 1 } )
 
-            .listRowBackground(Color.white)
+            NextButton(isDisable: false, action: { page += 1 })
+
+                .listRowBackground(Color.white)
         }
 
         .presentationDetents([.fraction(0.9)])
@@ -61,5 +61,9 @@ struct CoffeeSheet2: View {
 }
 
 #Preview {
-    CoffeeSheet2(selectedBean: .constant(nil), otherIngredients: .constant(false), page: .constant(5))
+    CoffeeSheet2(
+        selectedBean: .constant(nil),
+        otherIngredients: .constant(false),
+        page: .constant(5)
+    )
 }

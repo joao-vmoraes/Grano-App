@@ -53,9 +53,9 @@ struct CoffeeSheet4: View {
                 Section("Quantas Estrelas Você Daria?") {
                     HStack {
                         Rating(rating: stars)
-                        
+
                         Spacer()
-                        
+
                         Stepper(
                             "",
                             value: $stars,
@@ -65,7 +65,8 @@ struct CoffeeSheet4: View {
                     }
                 }
                 Section("O Que Você Achou Desse Café?") {
-                    TextField("Nenhuma Descrição do Barista",
+                    TextField(
+                        "Nenhuma Descrição do Barista",
                         text: $description,
                         axis: .vertical
                     )
@@ -73,8 +74,8 @@ struct CoffeeSheet4: View {
                 }
             }
             .presentationDetents([.fraction(0.9)])
-            
-            NextButton(isDisable: false, action: { page += 1 } )
+
+            NextButton(isDisable: false, action: { page += 1 })
 
         }
         .padding(.top, 100)
@@ -85,5 +86,10 @@ struct CoffeeSheet4: View {
 }
 
 #Preview {
-    CoffeeSheet4(cups: .constant(1), stars: .constant(4), description: .constant(""), page: .constant(5))
+    CoffeeSheet4(
+        cups: .constant(1),
+        stars: .constant(4),
+        description: .constant(""),
+        page: .constant(5)
+    )
 }

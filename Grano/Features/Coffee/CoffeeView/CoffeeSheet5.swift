@@ -10,7 +10,7 @@ import SwiftUI
 struct CoffeeSheet5: View {
     @Binding var photo: String
     @Binding var page: Int
-    
+
     var body: some View {
         VStack {
             Image("coffeephoto")
@@ -18,8 +18,8 @@ struct CoffeeSheet5: View {
                 .scaledToFit()
                 .frame(width: 72, height: 72)
                 .padding(.bottom, 25)
-            
-            HStack{
+
+            HStack {
                 Text("Registre o Seu Café!")
                     .frame(alignment: .leading)
                     .font(.title)
@@ -28,8 +28,7 @@ struct CoffeeSheet5: View {
                     .foregroundStyle(.black)
                     .padding(.bottom, 20)
             }
-            
-            
+
             Button("Tirar Foto") {
                 // Button Action
             }
@@ -39,11 +38,11 @@ struct CoffeeSheet5: View {
             .buttonBorderShape(.automatic)
             .tint(.blue)
             .buttonSizing(.flexible)
-            
+
             .presentationDetents([.fraction(0.9)])
-            
+
             Spacer()
-            
+
             Button("Seguir Sem Foto") {
                 // Button Action
             }
@@ -53,16 +52,16 @@ struct CoffeeSheet5: View {
             .buttonBorderShape(.automatic)
             .tint(Color.init(white: 0.4))
             .buttonSizing(.flexible)
-            
-            NextButton(isDisable: false, action: { page += 1 } )
-                
-            }
+
+            NextButton(isDisable: false, action: { page += 1 })
+
+        }
         .padding(.top, 100)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
 
     }
-        
+
 }
 
 #Preview {

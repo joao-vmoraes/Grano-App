@@ -10,7 +10,7 @@ import SwiftUI
 struct CoffeeSheet1: View {
     @Binding var page: Int
     @Binding var name: String
-    
+
     var body: some View {
         VStack {
             Image("coffeecup")
@@ -18,16 +18,11 @@ struct CoffeeSheet1: View {
                 .scaledToFit()
                 .frame(width: 72, height: 72)
                 .padding(.bottom, 25)
-            
-            
-            
-            
-            Form{
+
+            Form {
                 Section {
                     TextField("Nome do Preparo", text: $name)
-                }
-                
-                header: {
+                } header: {
                     Text("O Que Você Preparou")
                         .font(.title)
                         .fontDesign(.serif)
@@ -38,18 +33,18 @@ struct CoffeeSheet1: View {
                 .listRowBackground(Color.white)
             }
             .presentationDetents([.fraction(0.9)])
-            
-            NextButton(isDisable: false, action: { page += 1 } )
-                
-            }
+
+            NextButton(isDisable: false, action: { page += 1 })
+
+        }
         .padding(.top, 100)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
 
     }
-        
+
 }
 
 #Preview {
-    CoffeeSheet1(page: .constant(1) ,name: .constant(""))
+    CoffeeSheet1(page: .constant(1), name: .constant(""))
 }
