@@ -19,9 +19,17 @@ struct CoffeeMainSheet: View {
             .sheet(isPresented: $mostrarSheet) {
                 switch page {
                 case 1:
-                    CoffeeSheet1()
+                    CoffeeSheet1(name: $name)
+                case 2:
+                    CoffeeSheet2()
+                case 3:
+                    CoffeeSheet3()
+                case 4:
+                    CoffeeSheet4()
+                case 5:
+                    CoffeeSheet5()
                 default:
-                    CoffeeSheet1()
+                    CoffeeSheet1(name: $name)
                 }
                 }
             

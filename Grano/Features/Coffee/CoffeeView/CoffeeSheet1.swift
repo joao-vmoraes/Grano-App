@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct CoffeeSheet1: View {
-    @State var name: String = ""
+    @Binding var name: String
     
     var body: some View {
         VStack {
@@ -50,5 +50,5 @@ struct CoffeeSheet1: View {
 }
 
 #Preview {
-    CoffeeSheet1()
+    CoffeeSheet1(name: .constant(""))
 }
