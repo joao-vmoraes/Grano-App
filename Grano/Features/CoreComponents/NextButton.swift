@@ -10,22 +10,24 @@ import SwiftUI
 struct NextButton: View {
     @State var isDisable: Bool
     @State var action: ()
-    
+
     var body: some View {
-        
-        HStack{
+
+        HStack {
             Button {
                 action
             } label: {
                 Text("Seguinte")
-                    .padding(5)
-                    .frame(width: 320)
+
             }
+            .frame(maxWidth: 340)
             .buttonStyle(.glassProminent)
-            .controlSize(.regular)
+            .controlSize(.extraLarge)
             .buttonBorderShape(.automatic)
             .tint(.blue)
-            
+            .buttonSizing(.flexible)
+            .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
+            .shadow(color: .black.opacity(0.06), radius: 12, y: 6)
 
         }
         .disabled(isDisable)
