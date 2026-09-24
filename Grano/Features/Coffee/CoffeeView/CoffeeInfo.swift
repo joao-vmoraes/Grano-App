@@ -7,73 +7,103 @@
 
 import SwiftUI
 
-struct CoffeeInfo : View {
+struct CoffeeInfo: View {
+
+    @Bindable var coffee: Coffee
+
     var body: some View {
-        
-        ScrollView(showsIndicators : false){
-            VStack (alignment: .center, spacing: 38) {
-                HeadercoffeeInfo()
+
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .center, spacing: 38) {
+                HeadercoffeeInfo(coffee: coffee)
+
                 
-                VStack (alignment: .leading, spacing: 15) {
-                    Text("Grão utilizado")
-                        .padding(.leading)
-                        .foregroundStyle(.secondary)
-                    BeanUsed()
-                }
-                HStack {
-//                    Tags()
-                }
-                
-                VStack (alignment: .leading, spacing: 15){
-                    Text("Quantidade de café e água utilizados")
-                        .padding(.leading)
-                        .foregroundStyle(.secondary)
-                    HStack{
-                        GramsUsed()
-                        WaterUsed()
+                    VStack(alignment: .leading, spacing: 15) {
+                        Text("Grão utilizado")
+                            .padding(.leading)
+                            .foregroundStyle(.secondary)
+                        VStack{
+                        BeanUsed(bean: coffee.bean)
+                        
+                        HStack{
+                            Tags_overview(bean: coffee.bean)
+                            
+                           
+                        }
                         
                     }
                 }
-                
-                VStack(alignment: .leading, spacing: 15){
+
+                VStack(alignment: .leading, spacing: 15) {
+                    Text("Quantidade de café e água utilizados")
+                        .padding(.leading)
+                        .foregroundStyle(.secondary)
+                    HStack {
+                        GramsUsed(brew: coffee.brew!)
+                        WaterUsed(brew: coffee.brew!)
+
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: 15) {
                     Text("Método de Preparo")
                         .padding(.leading)
                         .foregroundStyle(.secondary)
-                    BrewMethod()
-                    
+                    BrewMethod(brew: coffee.brew!)
+
                 }
-                
-                VStack{
-                    
-                    Text("problemas no sabor")
-                        .padding(.trailing, 160)
-                        .foregroundStyle(.secondary)
-                    FlavorIssueTags()
-                    FlavorIssueTags()
-                    
-                    
-                }
-                VStack(alignment: .leading){
-                    
+
+//                VStack {
+//
+//                    Text("problemas no sabor")
+//                        .padding(.trailing, 160)
+//                        .foregroundStyle(.secondary)
+//                    FlavorIssueTags()
+//                    FlavorIssueTags()
+//
+//                }
+                VStack(alignment: .leading) {
+
                     Text("Minhas considerações")
                         .padding(.leading)
                         .foregroundStyle(.secondary)
-                    UserComment()
-                    
-                    
+                    UserComment(coffee: coffee)
+
                 }
-                
+
             }
-        }
-        
-            
-            
-        }
-        
-        
+        }.frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(.systemGroupedBackground))
+
     }
 
+}
 
 #Preview {
-    CoffeeInfo()
+    CoffeeInfo(
+        coffee: Coffee(
+            name: "nome",
+            info: "",
+            photo: "packageExample",
+            stars: 4.5,
+            bean: Bean(
+                name: "mel e baunilha",
+                brand: "Versado",
+                info: "O grão perfeito para apreciar",
+                initialGram: 300,
+                currentGram: 250,
+                roast: "clara",
+                grind: "grao",
+                notes: ["frutadas"]
+                ),
+            brew: Brew(
+                    name: "",
+                    coffee: 02,
+                    water: 04,
+                    proportion: 5,
+                    steps: [Step(name: "", timer: 4, info: "")]
+                
+            )
+        )
+    )
 }

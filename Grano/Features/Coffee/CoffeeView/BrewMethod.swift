@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct BrewMethod: View {
+    
+    @Bindable var brew : Brew
+    
     var body: some View {
         ZStack (alignment: .center){
             
@@ -19,7 +22,7 @@ struct BrewMethod: View {
             
             HStack (alignment: .center, spacing: 50){
                     
-                    Text("V60")
+                Text(brew.name)
                         .fontDesign(.serif)
                         .font(.title)
                        
@@ -38,5 +41,5 @@ struct BrewMethod: View {
 }
 
 #Preview {
-    BrewMethod()
+    BrewMethod(brew : Brew(recomended: true, name: "Chemex", coffee: 20, water: 200, proportion: 1.15, steps: []))
 }

@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct BeanUsed: View {
+    
+    @Bindable var bean: Bean
+    
     var body: some View {
         ZStack (alignment: .center){
             
@@ -25,15 +28,17 @@ struct BeanUsed: View {
                 
                 VStack (alignment: .leading, spacing: 10){
                    
-                        Text("Marca")
+                    Text(bean.brand)
                             .foregroundStyle(Color.secondary)
-                            .padding(.leading, 23)
+                            .multilineTextAlignment(.leading)
+                            .padding(.leading, 20)
                             
-                        Text("Bolo de Chocolate")
+                    Text(bean.name)
                             .fontDesign(.serif)
                             .font(.title2)
                             .multilineTextAlignment(.leading)
-                            .frame(maxWidth: 150)
+                            .frame(maxWidth: 130)
+                    
                     
                 }
                
@@ -46,5 +51,5 @@ struct BeanUsed: View {
 }
 
 #Preview {
-    BeanUsed()
+    BeanUsed( bean: Bean(name: "mel e baunilha", brand: "Versado", info: "O grão perfeito para apreciar", initialGram: 300, currentGram: 250, roast: "clara", grind: "grao", notes: ["frutadas"]))
 }

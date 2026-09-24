@@ -4,9 +4,12 @@
 //
 // Created by Débora Lemos on 18/09/26.
 //
+
 import SwiftUI
+
 struct Tags_overview: View {
     var bean: Bean
+    
     var body: some View {
         HStack {
             Text(bean.roast)
