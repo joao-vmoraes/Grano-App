@@ -8,11 +8,43 @@
 import SwiftUI
 
 struct BeanSheet5: View {
+    @State var selectedRoast : Roast = .média
+    @Binding var page : Int
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            Image("roastImage")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 72, height: 72)
+                .padding(.bottom, 25)
+
+            Form {
+                Section {
+                    RoastCases(selectedRoast: $selectedRoast)
+                    
+                }
+                header: {
+                    Text("Escolha as notas do grão")
+                        .font(.title)
+                        .fontDesign(.serif)
+                        .fontWeight(.regular)
+                        .foregroundStyle(.black)
+                        .padding(.bottom, 20)
+                }
+                .listRowBackground(Color.white)
+            }
+            .presentationDetents([.fraction(0.9)])
+            .presentationBackgroundInteraction(.automatic)
+            NextButton(isDisable: false, action: { page += 1 })
+
+        }
+        .padding(.top, 100)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
     }
 }
 
 #Preview {
-    BeanSheet5()
+    BeanSheet5(page: .constant(4))
 }

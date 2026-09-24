@@ -10,6 +10,8 @@ import PhotosUI
 struct BeanSheet2: View {
     @State private var pickerItem: PhotosPickerItem?
     @State private var pickerImage: Image?
+    @Binding var page : Int
+
 
     var body: some View {
         VStack {
@@ -46,6 +48,8 @@ struct BeanSheet2: View {
             }
             .presentationDetents([.fraction(0.9)])
             .presentationBackgroundInteraction(.automatic)
+            NextButton(isDisable: false, action: { page += 1 })
+
         }
         .padding(.top, 100)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -59,5 +63,5 @@ struct BeanSheet2: View {
 }
 
 #Preview {
-    BeanSheet2()
+    BeanSheet2(page: .constant(2))
 }

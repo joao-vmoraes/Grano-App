@@ -11,6 +11,8 @@ struct BeanSheet3: View {
     @State var selectedNote : [Notes] = []
     @State var beanName: String = ""
     @State var beanBrand: String = ""
+    @Binding var page : Int
+
 
     var body: some View {
         VStack {
@@ -37,6 +39,8 @@ struct BeanSheet3: View {
             }
             .presentationDetents([.fraction(0.9)])
             .presentationBackgroundInteraction(.automatic)
+            NextButton(isDisable: false, action: { page += 1 })
+
         }
         .padding(.top, 100)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -45,5 +49,5 @@ struct BeanSheet3: View {
 }
 
 #Preview {
-    BeanSheet3()
+    BeanSheet3(page: .constant(3))
 }
