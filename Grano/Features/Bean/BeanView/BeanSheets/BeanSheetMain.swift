@@ -19,9 +19,11 @@ struct BeanSheetMain: View {
     @State var grams: Int = 250
     @State var beanName: String = ""
     @State var beanBrand: String = ""
-    @State private var pickerItem: PhotosPickerItem?
-    @State private var pickerImage: Image?
+    @State var pickerItem: PhotosPickerItem?
+    @State var pickerImage: Image?
     @State var selectedNote: [Notes] = []
+    @State var selectedRoast: Roast?
+    @State var selectedGrind: Grind?
 
     @State private var showingSheet: Bool = true
 
@@ -46,11 +48,16 @@ struct BeanSheetMain: View {
                     pickerImage: $pickerImage
                 )
             case 3:
-                BeanSheet3(page: $page,
-                           selectedNote: $selectedNote
+                BeanSheet3(
+                    page: $page,
+                    selectedNote: $selectedNote
                 )
             case 4:
-                BeanSheet4(page: $page)
+                BeanSheet4(
+                    page: $page,
+                    selectedRoast: $selectedRoast,
+                    selectedGrind: $selectedGrind
+                )
             case 5:
                 BeanSheet5(page: $page, grams: $grams)
             default:

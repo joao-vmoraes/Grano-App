@@ -8,9 +8,9 @@
 import SwiftUI
 
 struct BeanSheet4: View {
-    @State var selectedRoast: Roast?
     @Binding var page: Int
-    @State var selectedGrind: Grind?
+    @Binding var selectedRoast: Roast?
+    @Binding var selectedGrind: Grind?
 
     var body: some View {
         VStack {
@@ -53,5 +53,9 @@ struct BeanSheet4: View {
 }
 
 #Preview {
-    BeanSheet4(page: .constant(4))
+    BeanSheet4(
+        page: .constant(4),
+        selectedRoast: .constant(Roast(rawValue: "")),
+        selectedGrind: .constant(Grind(rawValue: ""))
+    )
 }
