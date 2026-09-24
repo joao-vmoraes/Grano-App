@@ -19,16 +19,16 @@ struct BeanSheetMain: View {
     @State var grams: Int = 250
     @State var beanName: String = ""
     @State var beanBrand: String = ""
+    @State var info: String = ""
     @State var pickerItem: PhotosPickerItem?
     @State var pickerImage: Image?
     @State var selectedRoast: Roast?
     @State var selectedGrind: Grind?
     @State var selectedNote: [Notes] = []
-
     @State private var showingSheet: Bool = true
-
+    
     @Environment(\.dismiss) var dismiss
-
+    
     var body: some View {
         List {
             Button("Show Sheet") {
@@ -43,30 +43,42 @@ struct BeanSheetMain: View {
                     beanBrand: $beanBrand,
                     page: $page
                 )
+                
             case 2:
                 BeanSheet2(
                     page: $page,
                     pickerItem: $pickerItem,
                     pickerImage: $pickerImage
                 )
+                
             case 3:
                 BeanSheet3(
                     page: $page,
                     selectedNote: $selectedNote
                 )
+                
             case 4:
                 BeanSheet4(
                     page: $page,
                     selectedRoast: $selectedRoast,
                     selectedGrind: $selectedGrind
                 )
+                
             case 5:
-                BeanSheet5(page: $page,
-                           grams: $grams
+                BeanSheet5(
+                    page: $page,
+                    grams: $grams
                 )
+                
+            case 6:
+                BeanSheet6(
+                    page: $page,
+                    info: $info
+                )
+                
             default:
                 EmptyView()
-                    .onAppear() {
+                    .onAppear {
                         dismiss()
                     }
             }
