@@ -1,8 +1,8 @@
 //
-//  Tags_overview.swift
-//  Grano
+// Tags_overview.swift
+// Grano
 //
-//  Created by Débora Lemos on 18/09/26.
+// Created by Débora Lemos on 18/09/26.
 //
 
 import SwiftUI
@@ -47,7 +47,6 @@ struct Tags_overview: View {
         }
     }
 }
-
 #Preview {
     Tags_overview(
         bean: Bean(
@@ -62,3 +61,4 @@ struct Tags_overview: View {
         )
     )
 }
+

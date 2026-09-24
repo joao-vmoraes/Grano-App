@@ -1,10 +1,9 @@
 //
-//  Tags.swift
-//  Grano
+// Tags.swift
+// Grano
 //
-//  Created by Débora Lemos on 17/09/26.
+// Created by Débora Lemos on 17/09/26.
 //
-
 import SwiftUI
 
 struct Tags: View {
@@ -47,7 +46,6 @@ struct Tags: View {
         }
     }
 }
-
 #Preview {
     Tags(
         bean: Bean(

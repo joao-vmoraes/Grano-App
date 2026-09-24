@@ -12,11 +12,11 @@ import SwiftData
 class Brew {
     var recomended : Bool
     var name: String
-    var coffee : Int
+    var coffee: Int
     var water: Int
     var proportion: Double
     var amount_steps: Int
-    var steps : [Step]
+    var steps: [Step]
     
     init(
         recomended: Bool = false,
