@@ -21,6 +21,7 @@ struct BeanSheetMain: View {
     @State var beanBrand: String = ""
     @State private var pickerItem: PhotosPickerItem?
     @State private var pickerImage: Image?
+    @State var selectedNote: [Notes] = []
 
     @State private var showingSheet: Bool = true
 
@@ -45,7 +46,9 @@ struct BeanSheetMain: View {
                     pickerImage: $pickerImage
                 )
             case 3:
-                BeanSheet3(page: $page)
+                BeanSheet3(page: $page,
+                           selectedNote: $selectedNote
+                )
             case 4:
                 BeanSheet4(page: $page)
             case 5:
