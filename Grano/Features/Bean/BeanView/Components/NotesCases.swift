@@ -23,7 +23,6 @@ struct NotesCases: View {
                         Image(systemName: "checkmark")
                             .foregroundStyle(.blue)
                             .bold()
-                            .padding(.trailing, 30)
                     }
                 }
             }

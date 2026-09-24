@@ -24,6 +24,7 @@ struct BeansListComponent: View {
                     if selectedBean == bean {
                         Image(systemName: "checkmark")
                             .foregroundStyle(.blue)
+                            .fontWeight(.bold)
                     }
 
                 }

@@ -24,6 +24,7 @@ struct BrewsListInCoffee: View {
                     if selectedBrew == brew[0] {
                         Image(systemName: "checkmark")
                             .foregroundStyle(.blue)
+                            .fontWeight(.bold)
                     }
 
                 }

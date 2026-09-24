@@ -23,7 +23,6 @@ struct RoastCases: View {
                         Image(systemName: "checkmark")
                             .foregroundStyle(.blue)
                             .bold()
-                            .padding(.trailing, 20)
                     }
                 }
             }
