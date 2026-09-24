@@ -8,8 +8,26 @@
 import SwiftUI
 
 struct Brewlist: View {
-    var body: some View {
+  
+var brew: Brew
 
+var totalTime: Int {
+    brew.steps.reduce(0) { total, step in
+        total + step.timer
+    }
+}
+
+var formattedTime: String {
+    let minutes = totalTime / 60
+    let seconds = totalTime % 60
+    
+    if seconds == 0 {
+        return "\(minutes) min"
+    } else {
+        return "\(minutes) min"
+    }
+}
+    var body: some View {
         HStack{
             VStack{
                 Text("Método de Voinha")
@@ -20,7 +38,7 @@ struct Brewlist: View {
                 
                 HStack{
                     HStack {
-                        Text("\(Image(systemName: "clock")) 5 min")
+                        Text(formattedTime)
                             .font(.caption)
                             .lineLimit(1)
                             .fixedSize(horizontal: true, vertical: false)
@@ -32,7 +50,7 @@ struct Brewlist: View {
                                 )
                         }
                     HStack {
-                        Text("\(Image(systemName: "chart.pie")) 1 : 15.0")
+                        Text("1:\(Int(brew.proportion))")
                             .font(.caption)
                             .lineLimit(1)
                             .fixedSize(horizontal: true, vertical: false)
@@ -44,7 +62,7 @@ struct Brewlist: View {
                                 )
                         }
                     HStack {
-                        Text("\(Image(systemName: "list.number")) 5 passos")
+                        Text("\(brew.amount_steps) etapas")
                             .font(.caption)
                             .lineLimit(1)
                             .fixedSize(horizontal: true, vertical: false)
@@ -71,5 +89,6 @@ struct Brewlist: View {
 }
 
 #Preview {
-    Brewlist()
+    Brewlist(
+        brew: Brew.V60Brew[0])
 }
