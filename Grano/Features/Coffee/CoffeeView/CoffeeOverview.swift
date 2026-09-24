@@ -46,7 +46,7 @@ struct CoffeeOverview: View {
 //                ForEach (Coffee.coffees, id: \.self) { coffee in // MOCK / PreviewData
                 ForEach (coffees, id: \.self) { coffee in
                         NavigationLink {
-                            CoffeeInfo()
+                            CoffeeInfo(coffee: coffee)
                         } label: {
                             CoffeeList(coffee: coffee)
                         }

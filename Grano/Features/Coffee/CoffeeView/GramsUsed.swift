@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct GramsUsed: View {
+    @Bindable var brew: Brew
+    
     var body: some View {
         ZStack (alignment: .center){
             
@@ -15,7 +17,6 @@ struct GramsUsed: View {
                 .stroke(Color("AccentColor"), lineWidth: 1)
                 .frame(width: 176, height: 121)
                 
-            
             VStack (alignment: .leading, spacing: 10){
                 HStack (alignment: .center, spacing: 40){
                     Image("beanDefault")
@@ -23,25 +24,30 @@ struct GramsUsed: View {
                         .scaledToFit()
                         .frame(width: 32)
                    
-
-                    Text("19g")
+//                    Text(String(format: "%.2f", brew.proportion)) para a proporção
+                    Text(String(brew.coffee))
                         .fontDesign(.serif)
                         .font(.title)
                         .padding(.leading)
                 }
                
-                
                 Text("Café \nem g")
                     .font(.default)
                     .bold()
-                
             }
-            
-            
         }
     }
 }
 
 #Preview {
-    GramsUsed()
+    GramsUsed(
+        brew : Brew(
+            recomended: true,
+            name: "Chemex",
+            coffee: 20,
+            water: 200,
+            proportion: 1.15,
+            steps: []
+        )
+    )
 }

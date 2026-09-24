@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct FlavorIssueTags: View {
+    
+    
     var body: some View {
        
             Text("Muito amargo")
