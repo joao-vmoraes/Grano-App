@@ -16,7 +16,9 @@ import SwiftUI
 struct BeanSheetMain: View {
     @State var page: Int = 1
     @State var grams: Int = 250
-    
+    @State var beanName: String = ""
+    @State var beanBrand: String = ""
+
     @State private var showingSheet: Bool = true
 
     var body: some View {
@@ -28,17 +30,21 @@ struct BeanSheetMain: View {
         .sheet(isPresented: $showingSheet) {
             switch page {
             case 1:
-                BeanSheet1(page: $page)
+                BeanSheet1(
+                    beanName: $beanName,
+                    beanBrand: $beanBrand,
+                    page: $page
+                )
             case 2:
-                BeanSheet2(page:  $page)
+                BeanSheet2(page: $page)
             case 3:
-                BeanSheet3(page:  $page)
+                BeanSheet3(page: $page)
             case 4:
-                BeanSheet4(page:  $page)
+                BeanSheet4(page: $page)
             case 5:
-                BeanSheet5(page:  $page, grams: $grams)
+                BeanSheet5(page: $page, grams: $grams)
             default:
-                BeanSheet1(page: .constant(1))
+                EmptyView()
             }
         }
     }

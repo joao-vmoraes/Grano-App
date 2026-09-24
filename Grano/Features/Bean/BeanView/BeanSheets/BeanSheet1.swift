@@ -7,9 +7,9 @@
 import SwiftUI
 
 struct BeanSheet1: View {
-    @State var beanName: String = ""
-    @State var beanBrand: String = ""
-    @Binding var page : Int
+    @Binding var beanName: String
+    @Binding var beanBrand: String
+    @Binding var page: Int
 
     var body: some View {
         VStack {
@@ -23,8 +23,7 @@ struct BeanSheet1: View {
                 Section {
                     TextField("Nome do Grão", text: $beanName)
                     TextField("Origem", text: $beanBrand)
-                }
-                header: {
+                } header: {
                     Text("Nome do Grão e sua Origem")
                         .font(.title)
                         .fontDesign(.serif)
@@ -39,7 +38,6 @@ struct BeanSheet1: View {
             NextButton(isDisable: false, action: { page += 1 })
                 .disabled(beanName == "" || beanBrand == "")
 
-            
         }
         .padding(.top, 100)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -48,5 +46,9 @@ struct BeanSheet1: View {
 }
 
 #Preview {
-    BeanSheet1(page: .constant(1))
+    BeanSheet1(
+        beanName: .constant("Bolo de Chocolate"),
+        beanBrand: .constant("Versado"),
+        page: .constant(1)
+    )
 }
