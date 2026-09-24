@@ -19,31 +19,93 @@ struct BeansList: View {
         ]
     }
 
-    @Query var beans: [Bean]
-    @Query var coffees: [Coffee]
+    var beans: [Bean] = [
+        Bean(
+            name: "fala",
+            brand: "pro",
+            info: "teu",
+            initialGram: 1,
+            currentGram: 2,
+            roast: "pai",
+            grind: "que",
+            notes: ["eu", "nao", "quero", "dinheiro"]
+        ),
+        Bean(
+            name: "fala",
+            brand: "pro",
+            info: "teu",
+            initialGram: 1,
+            currentGram: 2,
+            roast: "pai",
+            grind: "que",
+            notes: ["eu", "nao", "quero", "dinheiro"]
+        ),
+        Bean(
+            name: "fala",
+            brand: "pro",
+            info: "teu",
+            initialGram: 1,
+            currentGram: 2,
+            roast: "pai",
+            grind: "que",
+            notes: ["eu", "nao", "quero", "dinheiro"]
+        ),
+        Bean(
+            name: "fala",
+            brand: "pro",
+            info: "teu",
+            initialGram: 1,
+            currentGram: 2,
+            roast: "pai",
+            grind: "que",
+            notes: ["eu", "nao", "quero", "dinheiro"]
+        ),
+    ]
+    var coffees: [Coffee] = [
+        Coffee(name: "ads", photo: nil, stars: 4, bean: Bean(
+            name: "fala",
+            brand: "pro",
+            info: "teu",
+            initialGram: 1,
+            currentGram: 2,
+            roast: "pai",
+            grind: "que",
+            notes: ["eu", "nao", "quero", "dinheiro"]
+        ))
+    ]
 
     var body: some View {
 
         NavigationStack {
 
             if let coffe = coffees.last {
-                Section("Grão Atual"){
-                    MainBean(bean: coffe.bean)
+                Section("Grão Atual") {
+                    NavigationLink(destination: {
+                        CoffeeMainSheet()
+                    }, label: {
+                        MainBean(bean: coffe.bean)
+                    })
                 }
             }
-            
-            Section("Seu Estoque"){
-                ScrollView(.horizontal) {
-                    EmptyView()
-                }
-            }
-            EmptyView()
-            
 
-            .navigationTitle("Grãos")
+            Section("Seu Estoque") {
+                ScrollView(.horizontal) {
+                    HStack(spacing: 20) {
+                        ForEach(beans, id: \.self) { bean in
+                            AllBeansCard()
+                        }
+                    }
+                }
+            }
+            
+            Spacer()
+
+                .navigationTitle("Grãos")
                 .navigationBarTitleDisplayMode(.large)
 
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
 
     }
 }
