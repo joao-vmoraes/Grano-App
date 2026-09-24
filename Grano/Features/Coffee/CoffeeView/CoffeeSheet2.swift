@@ -24,6 +24,7 @@ struct CoffeeSheet2: View {
 
             Form {
                 Section {
+                    
 
                     BeansListComponent(
                         selectedBean: $selectedBean,
@@ -47,7 +48,11 @@ struct CoffeeSheet2: View {
                 }
             }
 
+            if beans.isEmpty {
+                Text("Adicione um grão para continuar")
+            }
             NextButton(isDisable: false, action: { page += 1 })
+                .disabled(selectedBean == nil)
 
                 .listRowBackground(Color.white)
         }

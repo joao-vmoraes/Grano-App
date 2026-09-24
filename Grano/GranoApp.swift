@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct GranoApp: App {
@@ -13,5 +14,8 @@ struct GranoApp: App {
         WindowGroup {
             StepTimerView(steps: Step.V60)
         }
+        .modelContainer(for: [Bean.self,
+                              Brew.self,
+                              Coffee.self])
     }
 }
