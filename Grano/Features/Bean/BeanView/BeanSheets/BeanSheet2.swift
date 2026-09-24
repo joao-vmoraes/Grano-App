@@ -13,12 +13,12 @@ struct BeanSheet2: View {
 
     var body: some View {
         VStack {
+
             Image("packageDefault")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 72, height: 72)
                 .padding(.bottom, 25)
-
             Form {
                 Section {
                     PhotosPicker(

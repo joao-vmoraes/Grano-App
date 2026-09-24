@@ -14,12 +14,12 @@ enum Roast : String, CaseIterable {
     case escura = "Torra Escura"
 }
 
-enum Grind : String, CaseIterable {
+enum Grind: String, CaseIterable {
     case grao = "Em Grão"
     case moido = "Moído"
 }
 
-enum Notes : String, CaseIterable {
+enum Notes: String, CaseIterable {
     case frutadas = "Frutadas"
     case doces = "Doces"
     case florais = "Florais"
@@ -28,6 +28,19 @@ enum Notes : String, CaseIterable {
     case herbais = "Herbais"
     case especiarias = "Especiarias"
     case citricas = "Cítricas"
+    
+//    var selected: Bool {
+//        switch self {
+//        case .frutadas: return false
+//        case .doces: return false
+//        case .florais:  return false
+//        case .castanhaSementes: return false
+//        case .achocolatadas: return false
+//        case .herbais: return false
+//        case .especiarias: return false
+//        case .citricas: return false
+//        }
+//    }
 }
 
 @Model
