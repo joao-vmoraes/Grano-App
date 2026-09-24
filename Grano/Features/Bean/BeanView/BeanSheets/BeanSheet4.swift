@@ -8,8 +8,9 @@
 import SwiftUI
 
 struct BeanSheet4: View {
-    @State var selectedRoast : Roast?
-    @Binding var page : Int
+    @State var selectedRoast: Roast?
+    @Binding var page: Int
+    @State var selectedGrind: Grind?
 
     var body: some View {
         VStack {
@@ -22,22 +23,27 @@ struct BeanSheet4: View {
             Form {
                 Section {
                     RoastCases(selectedRoast: $selectedRoast)
-                    
-                }
-                header: {
+
+                } header: {
                     Text("Escolha as notas do grão")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)
                         .foregroundStyle(.black)
                         .padding(.bottom, 20)
+
+                }
+                Section("Seu Café é em Grão ou é Moido?") {
+
+                    GrindCases(selectedGrind: $selectedGrind)
+
                 }
                 .listRowBackground(Color.white)
             }
             .presentationDetents([.fraction(0.9)])
             .presentationBackgroundInteraction(.automatic)
             NextButton(isDisable: false, action: { page += 1 })
-                .disabled(selectedRoast == nil)
+                .disabled(selectedRoast == nil || selectedGrind == nil)
 
         }
         .padding(.top, 100)
