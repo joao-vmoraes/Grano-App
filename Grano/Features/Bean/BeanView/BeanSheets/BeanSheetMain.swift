@@ -27,6 +27,8 @@ struct BeanSheetMain: View {
 
     @State private var showingSheet: Bool = true
 
+    @Environment(\.dismiss) var dismiss
+
     var body: some View {
         List {
             Button("Show Sheet") {
@@ -64,6 +66,9 @@ struct BeanSheetMain: View {
                 )
             default:
                 EmptyView()
+                    .onAppear() {
+                        dismiss()
+                    }
             }
         }
     }

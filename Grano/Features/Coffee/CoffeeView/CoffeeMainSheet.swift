@@ -22,6 +22,10 @@ struct CoffeeMainSheet: View {
     var body: some View {
         Button("Abrir Sheet") {
             mostrarSheet = true
+            
+            if page != 1 {
+                page = 1
+            }
         }
         .sheet(isPresented: $mostrarSheet) {
             switch page {
@@ -46,9 +50,6 @@ struct CoffeeMainSheet: View {
                 CoffeeSheet5(photo: $photo, page: $page)
             default:
                 EmptyView()
-                    .onAppear() {
-                        mostrarSheet = false
-                    }
             }
         }
 
