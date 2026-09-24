@@ -44,7 +44,7 @@ enum Notes: String, CaseIterable {
 }
 
 @Model
-class Bean {
+class Bean : Hashable, Identifiable {
     var name : String
     var brand : String
     var info : String?
