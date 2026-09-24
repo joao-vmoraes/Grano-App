@@ -28,7 +28,7 @@ struct BrewTagsList: View {
     }
     
     var body: some View {
-        HStack (spacing: 25) {
+        HStack (spacing: 15) {
             
             HStack {
                 Image(systemName: "clock")
@@ -80,6 +80,6 @@ struct BrewTagsList: View {
 
 #Preview {
     BrewTagsList(
-        brew: Brew.V60Brew[0]
+        brew: Brew.V60Brew
     )
 }
