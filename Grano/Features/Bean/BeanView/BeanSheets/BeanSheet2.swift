@@ -1,3 +1,4 @@
+import PhotosUI
 //
 //  BeanSheetImage1.swift
 //  Grano
@@ -5,13 +6,11 @@
 //  Created by Luísa Simões on 22/09/26.
 //
 import SwiftUI
-import PhotosUI
 
 struct BeanSheet2: View {
-    @State private var pickerItem: PhotosPickerItem?
-    @State private var pickerImage: Image?
-    @Binding var page : Int
-
+    @Binding var page: Int
+    @Binding var pickerItem: PhotosPickerItem?
+    @Binding var pickerImage: Image?
 
     var body: some View {
         VStack {
@@ -35,8 +34,7 @@ struct BeanSheet2: View {
                             .scaledToFill()
                             .frame(width: 300, height: 450)
                     }
-                }
-                header: {
+                } header: {
                     Text("Adicione uma foto de seu pacote")
                         .font(.title)
                         .fontDesign(.serif)
@@ -56,12 +54,18 @@ struct BeanSheet2: View {
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
         .task(id: pickerItem) {
             if let pickerItem {
-                pickerImage = try? await pickerItem.loadTransferable(type: Image.self)
+                pickerImage = try? await pickerItem.loadTransferable(
+                    type: Image.self
+                )
             }
         }
     }
 }
 
 #Preview {
-    BeanSheet2(page: .constant(2))
+    BeanSheet2(
+        page: .constant(2),
+        pickerItem: .constant(nil),
+        pickerImage: .constant(nil)
+    )
 }

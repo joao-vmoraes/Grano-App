@@ -5,6 +5,7 @@
 //  Created by Luísa Simões on 22/09/26.
 //
 
+import PhotosUI
 //
 //  BeanSheet.swift
 //  Grano
@@ -18,6 +19,8 @@ struct BeanSheetMain: View {
     @State var grams: Int = 250
     @State var beanName: String = ""
     @State var beanBrand: String = ""
+    @State private var pickerItem: PhotosPickerItem?
+    @State private var pickerImage: Image?
 
     @State private var showingSheet: Bool = true
 
@@ -36,7 +39,11 @@ struct BeanSheetMain: View {
                     page: $page
                 )
             case 2:
-                BeanSheet2(page: $page)
+                BeanSheet2(
+                    page: $page,
+                    pickerItem: $pickerItem,
+                    pickerImage: $pickerImage
+                )
             case 3:
                 BeanSheet3(page: $page)
             case 4:
