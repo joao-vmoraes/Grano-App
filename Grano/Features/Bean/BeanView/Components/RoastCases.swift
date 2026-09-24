@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct RoastCases: View {
-    @Binding var selectedRoast: Roast
+    @Binding var selectedRoast: Roast?
 
     var body: some View {
         ForEach(Roast.allCases, id: \.self) { roast in

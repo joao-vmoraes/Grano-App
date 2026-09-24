@@ -32,8 +32,8 @@ struct BeanSheetMain: View {
                 BeanSheet2(page:  $page)
             case 3:
                 BeanSheet3(page:  $page)
-            case 5:
-                BeanSheet5(page:  $page)
+            case 4:
+                BeanSheet4(page:  $page)
             default:
                 BeanSheet1(page: .constant(1))
             }

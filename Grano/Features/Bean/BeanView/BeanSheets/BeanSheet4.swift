@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-struct BeanSheet5: View {
-    @State var selectedRoast : Roast = .média
+struct BeanSheet4: View {
+    @State var selectedRoast : Roast?
     @Binding var page : Int
 
     var body: some View {
@@ -37,6 +37,7 @@ struct BeanSheet5: View {
             .presentationDetents([.fraction(0.9)])
             .presentationBackgroundInteraction(.automatic)
             NextButton(isDisable: false, action: { page += 1 })
+                .disabled(selectedRoast == nil)
 
         }
         .padding(.top, 100)
@@ -46,5 +47,5 @@ struct BeanSheet5: View {
 }
 
 #Preview {
-    BeanSheet5(page: .constant(4))
+    BeanSheet4(page: .constant(4))
 }
