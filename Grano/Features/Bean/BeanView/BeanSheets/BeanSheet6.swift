@@ -8,11 +8,69 @@
 import SwiftUI
 
 struct BeanSheet6: View {
+    @Binding var page: Int
+    @Binding var info: String
+    
+    @Environment(\.dismiss) private var dismiss
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            Image("infoImage")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 72, height: 72)
+                .padding(.bottom, 25)
+            
+            Form {
+                Section {
+                    TextField(
+                        "Escreva aqui!",
+                        text: $info,
+                        axis: .vertical
+                    )
+                    .lineLimit(3...9)
+                } header: {
+                    Text("Escreva uma breve descrição do grão")
+                        .font(.title)
+                        .fontDesign(.serif)
+                        .fontWeight(.regular)
+                        .foregroundStyle(.black)
+                        .padding(.bottom, 20)
+                }
+                .listRowBackground(Color.white)
+            }
+            .presentationDetents([.fraction(0.9)])
+            .presentationBackgroundInteraction(.automatic)
+            
+            Button("Seguir Sem Descrição") {
+                info = ""
+                dismiss()
+                page = 1
+            }
+            .frame(maxWidth: 340)
+            .buttonStyle(.glassProminent)
+            .controlSize(.extraLarge)
+            .buttonBorderShape(.automatic)
+            .tint(Color.init(white: 0.4))
+            .buttonSizing(.flexible)
+            
+            NextButton(
+                isDisable: false,
+                action: {
+                    dismiss()
+                    page = 1
+                }
+            )
+        }
+        .padding(.top, 100)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
     }
 }
 
 #Preview {
-    BeanSheet6()
+    BeanSheet6(
+        page: .constant(6),
+        info: .constant("")
+    )
 }
