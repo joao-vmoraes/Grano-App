@@ -31,9 +31,11 @@ struct StepTimerView: View {
         VStack(spacing: 24) {
             if viewModel.isFinished {
                 VStack(spacing: 12) {
+                    Image("cup.and.heat.waves.fill")
                     Text("Pronto!")
                         .font(.largeTitle.bold())
                     Text("Seu café está pronto para servir.")
+                        .font(.title3)
                         .foregroundStyle(.secondary)
                 }
             } else {

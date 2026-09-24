@@ -21,9 +21,9 @@ struct Brewlist: View {
                 BrewTagsList(brew: brew)
             }
             .padding(30)
-            
+
             Spacer()
-            
+
             Image(systemName: "chevron.right")
                 .padding(30)
         }

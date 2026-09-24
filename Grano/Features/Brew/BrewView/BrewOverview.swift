@@ -2,6 +2,17 @@
 //  BrewOverview.swift
 //  Grano
 //
-//  Created by Luísa Simões on 15/09/26.
+//  Created by Débora Lemos on 23/09/26.
 //
 
+import SwiftUI
+
+struct BrewOverview: View {
+    var body: some View {
+        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+    }
+}
+
+#Preview {
+    BrewOverview()
+}
