@@ -73,6 +73,15 @@ struct BeanInfo: View {
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Grãos")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: {
+                        
+                    }) {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
         }
     }
 }
