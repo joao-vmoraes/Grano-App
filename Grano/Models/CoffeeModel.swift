@@ -40,20 +40,23 @@ class Coffee {
     var photo : String? = "cupDefault"
     var stars : Double
     var bean : Bean
-//    var brew : Brew?
+    var brew : Brew?
     
     init(name: String,
          info: String? = "",
          cup: Int? = nil,
          photo: String?,
          stars: Double,
-         bean: Bean) {
+         bean: Bean,
+         brew: Brew? = nil
+    ) {
         self.name = name
         self.info = info
         self.cup = cup
         self.photo = photo
         self.stars = stars
         self.bean = bean
+        self.brew = brew
     }
     
 }
