@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct BeanSheet5: View {
+    @Binding var page: Int
+    @Binding var grams: Int
+    
     var body: some View {
         VStack {
             Image("proportionimage")
@@ -18,11 +21,9 @@ struct BeanSheet5: View {
 
             Form {
                 Section {
-//                    RoastCases(selectedRoast: $selectedRoast)
-                    
-                }
-                header: {
-                    Text("Quantas Gramas Tem o Pacote?")
+                    TextField("Gramatura do Pacote", value: $grams, format: .number)
+                } header: {
+                    Text("Quantos Gramas Tem o Pacote Cheio")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)
@@ -33,8 +34,8 @@ struct BeanSheet5: View {
             }
             .presentationDetents([.fraction(0.9)])
             .presentationBackgroundInteraction(.automatic)
-//            NextButton(isDisable: false, action: { page += 1 })
-//                .disabled(selectedRoast == nil)
+            NextButton(isDisable: false, action: { page += 1 })
+                .disabled(grams <= 0 || grams >= 5000 )
 
         }
         .padding(.top, 100)
@@ -44,5 +45,5 @@ struct BeanSheet5: View {
 }
 
 #Preview {
-    BeanSheet5()
+    BeanSheet5(page: .constant(0), grams: .constant(500))
 }
