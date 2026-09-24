@@ -19,60 +19,8 @@ struct BeanInfo: View {
         ]
     }
     
-    var coffees: [Coffee] = [
-        Coffee(name: "ads", photo: nil, stars: 4, bean: Bean(
-            name: "fala",
-            brand: "pro",
-            info: "teu",
-            initialGram: 1,
-            currentGram: 2,
-            roast: "pai",
-            grind: "que",
-            notes: ["eu", "nao", "quero", "dinheiro"]
-        ))
-    ]
-    var beans: [Bean] = [
-        Bean(
-            name: "fala",
-            brand: "pro",
-            info: "teu",
-            initialGram: 1,
-            currentGram: 2,
-            roast: "pai",
-            grind: "que",
-            notes: ["eu", "nao", "quero", "dinheiro"]
-        ),
-        Bean(
-            name: "fala",
-            brand: "pro",
-            info: "teu",
-            initialGram: 1,
-            currentGram: 2,
-            roast: "pai",
-            grind: "que",
-            notes: ["eu", "nao", "quero", "dinheiro"]
-        ),
-        Bean(
-            name: "fala",
-            brand: "pro",
-            info: "teu",
-            initialGram: 1,
-            currentGram: 2,
-            roast: "pai",
-            grind: "que",
-            notes: ["eu", "nao", "quero", "dinheiro"]
-        ),
-        Bean(
-            name: "fala",
-            brand: "pro",
-            info: "teu",
-            initialGram: 1,
-            currentGram: 2,
-            roast: "pai",
-            grind: "que",
-            notes: ["eu", "nao", "quero", "dinheiro"]
-        ),
-    ]
+    @Query var coffees: [Coffee]
+    @Query var beans: [Bean]
     
     
     
@@ -99,7 +47,11 @@ struct BeanInfo: View {
                         }
                     }
 
-                    Section("Seu Estoque") {
+                    Section(header: Text("Seu Estoque")
+                        .font(.headline)
+                        .foregroundStyle(.black)
+                        .textCase(.uppercase) // Remove o padrão de letras maiúsculas automáticas, se desejar
+                    ) {
                         ScrollView(.horizontal) {
                             HStack(spacing: 20) {
                                 ForEach(beans, id: \.self) { bean in
