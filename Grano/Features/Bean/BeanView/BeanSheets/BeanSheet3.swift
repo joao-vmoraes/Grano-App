@@ -40,6 +40,7 @@ struct BeanSheet3: View {
             .presentationDetents([.fraction(0.9)])
             .presentationBackgroundInteraction(.automatic)
             NextButton(isDisable: false, action: { page += 1 })
+                .disabled(selectedNote.isEmpty)
 
         }
         .padding(.top, 100)

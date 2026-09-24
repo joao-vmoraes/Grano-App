@@ -37,6 +37,7 @@ struct BeanSheet1: View {
             .presentationDetents([.fraction(0.9)])
             .presentationBackgroundInteraction(.automatic)
             NextButton(isDisable: false, action: { page += 1 })
+                .disabled(beanName == "" || beanBrand == "")
 
             
         }
