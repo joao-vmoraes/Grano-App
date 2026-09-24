@@ -13,22 +13,24 @@ struct CupCard: View {
             
             RoundedRectangle(cornerRadius: 20)
                 .frame(width: 176, height: 121)
-                .foregroundColor(Color.gray)
+                .foregroundColor(Color.accent)
             
             VStack (alignment: .leading, spacing: 10){
                 HStack (alignment: .center){
                     Image(systemName: "cup.and.saucer.fill")
-                        .foregroundStyle(Color.black)
+                        .foregroundStyle(Color.white)
                         .font(.system(size: 29))
 
                     Text("02")
                         .fontDesign(.serif)
                         .font(.title)
+                        .foregroundStyle(Color.white)
                         .padding(.leading, 50)
                 }
                
                 
                 Text("Xícaras\ntomadas hoje")
+                    .foregroundStyle(Color.white)
                     .font(.default)
                     .bold()
                 
