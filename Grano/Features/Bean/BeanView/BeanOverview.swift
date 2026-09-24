@@ -28,7 +28,7 @@ struct BeanOverview: View {
 
                     Text("\(bean.name)")
                         .font(.title)
-
+                    
                     // Colocar estrelas nesse campo
                     Rating(rating: 4.0)
 
@@ -36,8 +36,9 @@ struct BeanOverview: View {
                     Tags_overview(bean: bean)
                         .padding(.top, 10)
                 }
-                .padding(15)
 
+                .padding(15)
+                
                 VStack(spacing: 20) {
                     BeanUpdate(bean: bean)
 
@@ -51,9 +52,7 @@ struct BeanOverview: View {
                             .padding(20)
                             .frame(maxWidth: 370, alignment: .leading)
                             .background(.quinary)
-                            .clipShape(
-                                RoundedRectangle(cornerRadius: 20)
-                            )
+                            .clipShape(RoundedRectangle(cornerRadius: 20))
                     }
                 }
             }

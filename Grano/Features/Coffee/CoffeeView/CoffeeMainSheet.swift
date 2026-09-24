@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct CoffeeMainSheet: View {
     @State var otherIngredients: Bool = false
@@ -18,6 +19,7 @@ struct CoffeeMainSheet: View {
     @State var stars: Double = 3
     @State var page: Int = 1
     
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -42,6 +44,15 @@ struct CoffeeMainSheet: View {
                 )
             case 5:
                 CoffeeSheet5(photo: $photo, page: $page)
+            case 6:
+                EmptyView()
+                    .onAppear() {
+                        let newCoffee = Coffee(name: name, info: description, cup: cups, photo: photo, stars: stars, bean: selectedBean!)
+                        
+                        modelContext.insert(newCoffee)
+                        
+                        mostrarSheet = false
+                    }
             default:
                 EmptyView()
                     .onAppear() {

@@ -9,7 +9,7 @@ import SwiftUI
 
 struct Tags_overview: View {
     var bean: Bean
-    
+
     var body: some View {
         HStack {
             Text(bean.roast)
@@ -22,6 +22,7 @@ struct Tags_overview: View {
                     Capsule()
                         .stroke(Color("AccentColor"), lineWidth: 1)
                 )
+
             Text(bean.grind)
                 .font(.body)
                 .lineLimit(1)
@@ -32,6 +33,7 @@ struct Tags_overview: View {
                     Capsule()
                         .stroke(Color("AccentColor"), lineWidth: 1)
                 )
+
             Text(bean.notes[0])
                 .font(.body)
                 .lineLimit(1)

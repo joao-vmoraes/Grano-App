@@ -5,8 +5,10 @@
 // Created by Débora Lemos on 17/09/26.
 //
 import SwiftUI
+
 struct Tags: View {
     var bean: Bean
+
     var body: some View {
         HStack {
             Text(bean.roast)
@@ -19,6 +21,7 @@ struct Tags: View {
                     Capsule()
                         .stroke(Color("AccentColor"), lineWidth: 1)
                 )
+
             Text(bean.grind)
                 .font(.caption)
                 .lineLimit(1)
@@ -29,6 +32,7 @@ struct Tags: View {
                     Capsule()
                         .stroke(Color("AccentColor"), lineWidth: 1)
                 )
+
             Text(bean.notes[0])
                 .font(.caption)
                 .lineLimit(1)
