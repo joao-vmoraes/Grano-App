@@ -6,12 +6,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct GranoApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+        CoffeeMainSheet()
         }
+        .modelContainer(for: [Bean.self, Brew.self, Coffee.self])
     }
 }

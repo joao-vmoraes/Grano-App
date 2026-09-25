@@ -5,3 +5,90 @@
 //  Created by Luísa Simões on 15/09/26.
 //
 
+import SwiftUI
+import SwiftData
+
+struct BeanInfo: View {
+    init() {
+        let font = UIFont.systemFont(ofSize: 34, weight: .bold)
+        let descriptor =
+            font.fontDescriptor.withDesign(.serif) ?? font.fontDescriptor
+
+        UINavigationBar.appearance().largeTitleTextAttributes = [
+            .font: UIFont(descriptor: descriptor, size: 34)
+        ]
+    }
+    
+    @Query var coffees: [Coffee]
+    @Query var beans: [Bean]
+    
+    
+    @State var showSheet = false
+    
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 40) {
+                    
+                    VStack(alignment: .leading, spacing: 16) {
+                        
+                        if let coffe = coffees.last {
+                            Text("Grão Atual")
+                                .font(.title2)
+                                .fontDesign(.serif)
+                                .fontWeight(.semibold)
+                            Section{
+                                NavigationLink(destination: {
+                                    BeanOverview(bean: coffe.bean)
+                                }, label: {
+                                    MainBean(bean: coffe.bean)
+                                })
+                            }
+                        }
+                    }
+                    
+                    Section(header: Text("Seu Estoque")
+                        .font(.headline)
+                        .foregroundStyle(.black)
+                        .textCase(.uppercase) // Remove o padrão de letras maiúsculas automáticas, se desejar
+                    ) {
+                        ScrollView(.horizontal) {
+                            HStack(spacing: 20) {
+                                ForEach(beans, id: \.self) { bean in
+                                    NavigationLink {
+                                        BeanOverview(bean: bean)
+                                    } label: {
+                                        AllBeansCard()
+                                    }
+                                    
+                                }
+                            }
+                        }
+                    }
+                    
+                    
+                }
+                .padding(.horizontal, 32)
+                .padding(.top, 20)
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Grãos")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: {
+                        showSheet = true
+                    }) {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
+            .sheet(isPresented: $showSheet) {
+                BeanSheetMain()
+            }
+        }
+    }
+}
+
+#Preview {
+    BeanInfo()
+}

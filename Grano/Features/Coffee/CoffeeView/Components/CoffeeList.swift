@@ -10,28 +10,26 @@ import SwiftUI
 struct CoffeeList: View {
     var coffee : Coffee
     var body: some View {
-        List {
-            Section {
-                HStack {
-                    VStack (alignment : .leading){
-                        Label("\(coffee.name)", systemImage: "")
-                            .font(.system(size: 30, design: .serif))
-                            .bold()
-                        Text (coffee.bean.name)
-                        HStack {
-                            Tags(bean: coffee.bean)
-                                .scaledToFit()
-                        }
-                        
-                        
+        Section {
+            HStack {
+                VStack (alignment : .leading){
+                    Label("\(coffee.name)", systemImage: "")
+                        .font(.system(size: 30, design: .serif))
+                        .bold()
+                    Text (coffee.bean.name)
+                    HStack {
+                        Tags(bean: coffee.bean)
+                            .scaledToFit()
                     }
-                    Rating(rating : coffee.stars)
-                        .padding(.leading, 50)
-                        .padding(.bottom, 58)
+                    
+                    
                 }
+                Rating(rating : coffee.stars)
+                    .padding(.leading, 50)
+                    .padding(.bottom, 58)
             }
-            
         }
+        
         
     }
 }

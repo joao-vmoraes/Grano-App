@@ -8,7 +8,10 @@
 import Foundation
 
 extension Brew {
-    static let V60Brew : [Brew] = [
+    
+    static let brews = [V60Brew, PrensaFrancesaBrew, ChemexBrew]
+
+    static let V60Brew : Brew =
         Brew(
             recomended : true,
             name : "V60",
@@ -17,8 +20,8 @@ extension Brew {
             proportion : 1.15,
             steps : Step.V60
         )
-    ]
-    static let ChemexBrew : [Brew] = [
+    
+    static let ChemexBrew : Brew =
         Brew(
             recomended : true,
             name : "Chemex",
@@ -27,17 +30,17 @@ extension Brew {
             proportion : 1.16,
             steps : Step.Chemex
         )
-    ]
-    static let PrensaFrancesaBrew : [Brew] = [
+    
+    static let PrensaFrancesaBrew : Brew =
         Brew(
             recomended : true,
-            name : "Chemex",
+            name : "Prensa Francesa",
             coffee : 30,
             water : 450,
             proportion : 1.15,
             steps : Step.PrensaFrancesa
         )
-    ]
+
 }
 
 //var recomended : Bool

@@ -8,68 +8,33 @@
 import SwiftUI
 
 struct Brewlist: View {
+    var brew: Brew
+    
     var body: some View {
-
-        HStack{
-            VStack{
-                Text("Método de Voinha")
-                    .frame(width: 240, alignment: .leading)
+        HStack {
+            VStack(alignment: .leading, spacing: 20) {
+                Text(brew.name)
                     .font(.title2)
                     .fontWeight(.bold)
                     .fontDesign(.serif)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
                 
-                HStack{
-                    HStack {
-                        Text("\(Image(systemName: "clock")) 5 min")
-                            .font(.caption)
-                            .lineLimit(1)
-                            .fixedSize(horizontal: true, vertical: false)
-                                .padding(.horizontal, 9)
-                                .padding(.vertical, 4)
-                                .overlay(
-                                    Capsule()
-                                        .stroke(Color("AccentColor"), lineWidth: 1)
-                                )
-                        }
-                    HStack {
-                        Text("\(Image(systemName: "chart.pie")) 1 : 15.0")
-                            .font(.caption)
-                            .lineLimit(1)
-                            .fixedSize(horizontal: true, vertical: false)
-                                .padding(.horizontal, 9)
-                                .padding(.vertical, 4)
-                                .overlay(
-                                    Capsule()
-                                        .stroke(Color("AccentColor"), lineWidth: 1)
-                                )
-                        }
-                    HStack {
-                        Text("\(Image(systemName: "list.number")) 5 passos")
-                            .font(.caption)
-                            .lineLimit(1)
-                            .fixedSize(horizontal: true, vertical: false)
-                                .padding(.horizontal, 9)
-                                .padding(.vertical, 4)
-                                .overlay(
-                                    Capsule()
-                                        .stroke(Color("AccentColor"), lineWidth: 1)
-                                )
-                        }
-                }
+                BrewTagsList(brew: brew)
             }
-            .padding(30)
             
             Spacer()
             
             Image(systemName: "chevron.right")
-                .padding(30)
+                .font(.title)
         }
+        .padding(.vertical, 25)
+        .padding(.horizontal, 25)
         .background(.quaternary)
-        .cornerRadius(20)
-        
+        .clipShape(RoundedRectangle(cornerRadius: 30))
     }
 }
 
 #Preview {
-    Brewlist()
+    Brewlist(brew: Brew.brews[0])
 }
