@@ -12,10 +12,8 @@ import SwiftData
 struct GranoApp: App {
     var body: some Scene {
         WindowGroup {
-            StepTimerView(steps: Step.V60)
+        CoffeeMainSheet()
         }
-        .modelContainer(for: [Bean.self,
-                              Brew.self,
-                              Coffee.self])
+        .modelContainer(for: [Bean.self, Brew.self, Coffee.self])
     }
 }

@@ -10,6 +10,8 @@ import SwiftUI
 struct CoffeeSheet5: View {
     @Binding var photo: String
     @Binding var page: Int
+    
+    @Environment(\.dismiss) var dismiss
 
     var body: some View {
         VStack {
@@ -53,10 +55,7 @@ struct CoffeeSheet5: View {
             .tint(Color.init(white: 0.4))
             .buttonSizing(.flexible)
 
-            NextButton(isDisable: false, action: {
-                page += 1
-                
-            })
+            NextButton(isDisable: false, action: { dismiss();page = 1 })
 
         }
         .padding(.top, 100)

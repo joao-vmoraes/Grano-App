@@ -55,9 +55,6 @@ struct CoffeeMainSheet: View {
                     }
             default:
                 EmptyView()
-                    .onAppear() {
-                        dismiss()
-                    }
             }
         }
     }
