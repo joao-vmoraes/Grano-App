@@ -9,7 +9,23 @@ import SwiftUI
 
 struct tabBar: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        TabView {
+            BeanInfo()
+                .tabItem {
+                    Label("Bean", systemImage: "list.dash")
+                }
+
+            BrewOverview()
+                .tabItem {
+                    Label("Brew", systemImage: "square.and.pencil")
+                }
+
+            CoffeeOverview()
+                .tabItem {
+                    Label("Coffee", systemImage: "square.and.pencil")
+                }
+
+        }
     }
 }
 
