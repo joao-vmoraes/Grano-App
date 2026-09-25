@@ -12,7 +12,7 @@ import SwiftData
 struct GranoApp: App {
     var body: some Scene {
         WindowGroup {
-        CoffeeMainSheet()
+        tabBar()
         }
         .modelContainer(for: [Bean.self, Brew.self, Coffee.self])
     }

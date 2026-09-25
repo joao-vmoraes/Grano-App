@@ -51,17 +51,7 @@ struct BeanSheetMain: View {
     @Environment(\.modelContext) var modelContext
 
     var body: some View {
-        List {
-            Button("Show Sheet") {
-                showingSheet = true
 
-                // se o usuario sair da sheet ele volta pra primeira pagina
-                if page != 1 {
-                    page = 1
-                }
-            }
-        }
-        .sheet(isPresented: $showingSheet) {
             switch page {
             case 1:
                 BeanSheet1(
@@ -107,7 +97,6 @@ struct BeanSheetMain: View {
             default:
                 CoffeeMainSheet()
             }
-        }
     }
 }
 
