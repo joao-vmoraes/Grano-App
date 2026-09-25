@@ -77,6 +77,6 @@ struct BrewTagsOverview: View {
 
 #Preview {
     BrewTagsOverview(
-        brew: Brew.V60Brew[0]
+        brew: Brew.V60Brew
     )
 }

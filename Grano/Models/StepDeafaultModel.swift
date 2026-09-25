@@ -8,6 +8,7 @@
 import Foundation
 
 extension Step {
+    
     static let V60 : [Step] = [
         Step(
             name : "Preparar o filtro",
