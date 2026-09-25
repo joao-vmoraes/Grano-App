@@ -23,15 +23,15 @@ struct BeanInfo: View {
     @Query var beans: [Bean]
     
     
-    
+    @State var showSheet = false
     
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 40) {
-
+                    
                     VStack(alignment: .leading, spacing: 16) {
-
+                        
                         if let coffe = coffees.last {
                             Text("Grão Atual")
                                 .font(.title2)
@@ -46,7 +46,7 @@ struct BeanInfo: View {
                             }
                         }
                     }
-
+                    
                     Section(header: Text("Seu Estoque")
                         .font(.headline)
                         .foregroundStyle(.black)
@@ -60,13 +60,13 @@ struct BeanInfo: View {
                                     } label: {
                                         AllBeansCard()
                                     }
-
+                                    
                                 }
                             }
                         }
                     }
-
-
+                    
+                    
                 }
                 .padding(.horizontal, 32)
                 .padding(.top, 20)
@@ -76,11 +76,14 @@ struct BeanInfo: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: {
-                        
+                        showSheet = true
                     }) {
                         Image(systemName: "plus")
                     }
                 }
+            }
+            .sheet(isPresented: $showSheet) {
+                BeanSheetMain()
             }
         }
     }

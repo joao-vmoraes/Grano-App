@@ -18,20 +18,15 @@ struct BeanSheetMain: View {
     @State private var showingSheet: Bool = true
 
     var body: some View {
-        List {
-            Button("Show Sheet") {
-                showingSheet = true
-            }
-        }
-        .sheet(isPresented: $showingSheet) {
-            switch page {
-            case 1:
-                BeanSheet1()
-            case 2:
-                BeanSheet2()
-            default:
-                BeanSheet1()
-            }
+        Group{
+                switch page {
+                case 1:
+                    BeanSheet1()
+                case 2:
+                    BeanSheet2()
+                default:
+                    BeanSheet1()
+                }
         }
     }
 }
