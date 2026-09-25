@@ -6,9 +6,9 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct CoffeeMainSheet: View {
-    @State private var mostrarSheet: Bool = true
     @State var otherIngredients: Bool = false
     @State var description: String = ""
     @State var name: String = ""
@@ -18,16 +18,12 @@ struct CoffeeMainSheet: View {
     @State var cups: Int = 1
     @State var stars: Double = 3
     @State var page: Int = 1
+    
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        Button("Abrir Sheet") {
-            mostrarSheet = true
-            
-            if page != 1 {
-                page = 1
-            }
-        }
-        .sheet(isPresented: $mostrarSheet) {
+        Group {
             switch page {
             case 1:
                 CoffeeSheet1(page: $page, name: $name)
@@ -48,13 +44,20 @@ struct CoffeeMainSheet: View {
                 )
             case 5:
                 CoffeeSheet5(photo: $photo, page: $page)
+            case 6:
+                EmptyView()
+                    .onAppear() {
+                        let newCoffee = Coffee(name: name, info: description, cup: cups, photo: photo, stars: stars, bean: selectedBean!)
+                        
+                        modelContext.insert(newCoffee)
+                        
+//                        mostrarSheet = false
+                    }
             default:
                 EmptyView()
             }
         }
-
     }
-
 }
 
 #Preview {

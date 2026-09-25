@@ -15,27 +15,30 @@ struct ActiveBean: View {
             Rectangle()
                 .frame(width: 176, height: 121)
                 .cornerRadius(20)
-                .foregroundColor(Color.gray)
+                .foregroundColor(Color.accent)
             
             VStack{
                 VStack (alignment: .trailing){
                     
                     HStack (alignment: .top){
-                        Image("packageDefault")
+                        
+                        Image("packageDefaultWhite")
                             .resizable()
                             .scaledToFit()
                             .frame(width: 64, height: 60)
-                            .padding(.leading,2)
+                            .padding(.leading,4)
                         
                         
                         VStack (alignment: .trailing){
                             ZStack {
                                 Capsule()
                                     .frame(width: 76, height: 24)
+                                    .foregroundStyle(Color.white)
                                 Text("Grão Atual")
                                     .font(.caption)
                                     .bold()
-                                    .foregroundStyle(Color.white)
+                                    .foregroundStyle(Color.black)
+                                
                             }
                             
                             
@@ -43,6 +46,7 @@ struct ActiveBean: View {
                                 .font(.title3)
                                 .fontDesign(.serif)
                                 .padding(.top, 6)
+                                .foregroundStyle(Color.white)
                                 
                             
                         } .padding(.leading, 7)

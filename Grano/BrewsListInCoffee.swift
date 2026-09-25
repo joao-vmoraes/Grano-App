@@ -15,13 +15,13 @@ struct BrewsListInCoffee: View {
         
         ForEach(defaultBrews, id: \.self) { brew in
             Button {
-                selectedBrew = brew[0]
+                selectedBrew = brew
             } label: {
                 HStack {
-                    Text(brew[0].name)
+                    Text(brew.name)
                     Spacer()
 
-                    if selectedBrew == brew[0] {
+                    if selectedBrew == brew {
                         Image(systemName: "checkmark")
                             .foregroundStyle(.blue)
                             .fontWeight(.bold)
