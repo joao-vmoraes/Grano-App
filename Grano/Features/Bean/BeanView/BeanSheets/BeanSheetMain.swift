@@ -6,6 +6,7 @@
 //
 
 import PhotosUI
+import SwiftData
 //
 //  BeanSheet.swift
 //  Grano
@@ -26,13 +27,38 @@ struct BeanSheetMain: View {
     @State var selectedGrind: Grind?
     @State var selectedNote: [Notes] = []
     @State private var showingSheet: Bool = true
-    
-    @Environment(\.dismiss) var dismiss
-    
+
+    func salvarGrao(){
+        let newBean = Bean(
+            name: beanName,
+            brand: beanBrand,
+            info: info,
+            photo: "SEM FOTO",
+            initialGram: grams,
+            currentGram: grams,
+            stars: 5,
+            roast: selectedRoast!.rawValue,
+            grind: selectedGrind!.rawValue,
+            notes: selectedNote.map(\.rawValue)
+        )
+
+        modelContext.insert(newBean)
+        do {
+           try? modelContext.save()
+        }
+    }
+
+    @Environment(\.modelContext) var modelContext
+
     var body: some View {
         List {
             Button("Show Sheet") {
                 showingSheet = true
+
+                // se o usuario sair da sheet ele volta pra primeira pagina
+                if page != 1 {
+                    page = 1
+                }
             }
         }
         .sheet(isPresented: $showingSheet) {
@@ -43,44 +69,42 @@ struct BeanSheetMain: View {
                     beanBrand: $beanBrand,
                     page: $page
                 )
-                
+
             case 2:
                 BeanSheet2(
                     page: $page,
                     pickerItem: $pickerItem,
                     pickerImage: $pickerImage
                 )
-                
+
             case 3:
                 BeanSheet3(
                     page: $page,
                     selectedNote: $selectedNote
                 )
-                
+
             case 4:
                 BeanSheet4(
                     page: $page,
                     selectedRoast: $selectedRoast,
                     selectedGrind: $selectedGrind
                 )
-                
+
             case 5:
                 BeanSheet5(
                     page: $page,
                     grams: $grams
                 )
-                
+
             case 6:
                 BeanSheet6(
                     page: $page,
-                    info: $info
+                    info: $info,
+                    onSave: salvarGrao
                 )
-                
+
             default:
-                EmptyView()
-                    .onAppear {
-                        dismiss()
-                    }
+                CoffeeMainSheet()
             }
         }
     }

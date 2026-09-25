@@ -10,6 +10,7 @@ import SwiftUI
 struct BeanSheet6: View {
     @Binding var page: Int
     @Binding var info: String
+    var onSave: () -> Void
     
     @Environment(\.dismiss) private var dismiss
     
@@ -57,8 +58,9 @@ struct BeanSheet6: View {
             NextButton(
                 isDisable: false,
                 action: {
+                    onSave()
                     dismiss()
-                    page = 1
+                    page += 1
                 }
             )
         }
@@ -71,6 +73,7 @@ struct BeanSheet6: View {
 #Preview {
     BeanSheet6(
         page: .constant(6),
-        info: .constant("")
+        info: .constant(""),
+        onSave: {}
     )
 }
