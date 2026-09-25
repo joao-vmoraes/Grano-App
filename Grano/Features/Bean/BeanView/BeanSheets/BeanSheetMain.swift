@@ -82,6 +82,7 @@ struct BeanSheetMain: View {
                     page: $page,
                     selectedNote: $selectedNote
                 )
+                
 
             case 4:
                 BeanSheet4(
