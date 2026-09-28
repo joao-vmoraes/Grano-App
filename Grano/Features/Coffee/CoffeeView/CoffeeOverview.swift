@@ -25,9 +25,10 @@ struct CoffeeOverview: View {
     
     var body: some View {
         
-        NavigationStack {
-            List {
-                HStack(spacing: 15) {
+            NavigationStack {
+                List {
+                
+                HStack(spacing: 10) {
                     CupCard()
                     ActiveBean(
                         bean : Bean(
@@ -42,34 +43,42 @@ struct CoffeeOverview: View {
                         )
                     )
                 }
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
                 
-//                ForEach (Coffee.coffees, id: \.self) { coffee in // MOCK / PreviewData
-                ForEach (coffees, id: \.self) { coffee in
-                        NavigationLink {
-                            CoffeeInfo(coffee: coffee)
-                        } label: {
-                            CoffeeList(coffee: coffee)
+//                    List {
+                        Section {
+                            ForEach (coffees, id: \.self) { coffee in
+                                NavigationLink {
+                                    CoffeeInfo(coffee: coffee)
+                                } label: {
+                                    CoffeeList(coffee: coffee)
+                                }
+                            }
+                        }
+                        .listSectionSpacing(.compact)
+                    }
+                
+                
+                    .navigationTitle("Cafés")
+
+                    .navigationBarTitleDisplayMode(.large)
+                    .toolbar {
+                        ToolbarItem(placement: .navigationBarTrailing) {
+                            Button {
+                                showingAddCoffee = true
+                            } label: {
+                                Image(systemName: "plus")
+                            }
                         }
                     }
-                
-            }
-            .navigationTitle("Cafés")
-            .navigationBarTitleDisplayMode(.large)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        showingAddCoffee = true
-                    } label: {
-                        Image(systemName: "plus")
+                    .sheet(isPresented: $showingAddCoffee) {
+                        CoffeeMainSheet()
                     }
-                }
-            }
-            .sheet(isPresented: $showingAddCoffee) {
-                CoffeeMainSheet()
             }
         }
     }
-}
+//}
 
 #Preview {
     CoffeeOverview()

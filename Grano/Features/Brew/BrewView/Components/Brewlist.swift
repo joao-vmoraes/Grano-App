@@ -25,14 +25,10 @@ struct Brewlist: View {
                 }
                 
                 Spacer()
-                
-//                Image(systemName: "chevron.right")
-//                    .font(.title)
+
             }
-//        }
         .padding(.vertical, 25)
         .padding(.horizontal, 25)
-//        .background(.quaternary)
         .clipShape(RoundedRectangle(cornerRadius: 30))
     }
 }
