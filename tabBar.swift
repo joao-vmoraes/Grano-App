@@ -10,20 +10,19 @@ import SwiftUI
 struct tabBar: View {
     var body: some View {
         TabView {
-            BeanInfo()
-                .tabItem {
-                    Label("Bean", systemImage: "list.dash")
-                }
-
-            BrewOverview()
-                .tabItem {
-                    Label("Brew", systemImage: "square.and.pencil")
-                }
-
             CoffeeOverview()
                 .tabItem {
-                    Label("Coffee", systemImage: "square.and.pencil")
+                    Label("Coffee", systemImage: "cup.and.saucer")
                 }
+            BrewOverview()
+                .tabItem {
+                    Label("Brew", systemImage: "timer")
+                }
+            BeanInfo()
+                .tabItem {
+                    Label("Bean", systemImage: "bag")
+                }
+            
 
         }
     }
