@@ -51,6 +51,7 @@ struct BeanMainSheet: View {
                 BeanName(
                     beanName: $beanName,
                     beanBrand: $beanBrand,
+                    grams: $grams,
                     page: $page
                 )
 
@@ -75,13 +76,8 @@ struct BeanMainSheet: View {
                     selectedGrind: $selectedGrind
                 )
 
+                
             case 5:
-                BeanSheet5(
-                    page: $page,
-                    grams: $grams
-                )
-
-            case 6:
                 BeanDescription(
                     page: $page,
                     info: $info,
