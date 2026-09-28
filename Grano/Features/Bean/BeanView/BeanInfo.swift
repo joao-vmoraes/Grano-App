@@ -5,8 +5,8 @@
 //  Created by Luísa Simões on 15/09/26.
 //
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct BeanInfo: View {
     init() {
@@ -21,7 +21,6 @@ struct BeanInfo: View {
     
     @Query var coffees: [Coffee]
     @Query var beans: [Bean]
-    
     
     @State var showSheet = false
     
@@ -65,8 +64,6 @@ struct BeanInfo: View {
                             }
                         }
                     }
-                    
-                    
                 }
                 .padding(.horizontal, 32)
                 .padding(.top, 20)

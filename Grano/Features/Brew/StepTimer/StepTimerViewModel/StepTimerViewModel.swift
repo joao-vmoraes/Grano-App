@@ -5,11 +5,9 @@
 //  Created by Luísa Simões on 15/09/26.
 //
 
-import SwiftUI
 import AudioToolbox
+import SwiftUI
 import UIKit
-
-
 
 @Observable
 final class StepTimerViewModel {

@@ -1,5 +1,5 @@
 //
-//  Brewlist.swift
+//  BrewList.swift
 //  Grano
 //
 //  Created by Débora Lemos on 17/09/26.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct Brewlist: View {
+struct BrewList: View {
     var brew: Brew
     
     var body: some View {
@@ -34,5 +34,5 @@ struct Brewlist: View {
 }
 
 #Preview {
-    Brewlist(brew: Brew.brews[0])
+    BrewList(brew: Brew.brews[0])
 }

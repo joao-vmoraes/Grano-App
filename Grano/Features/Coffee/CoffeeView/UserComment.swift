@@ -9,13 +9,13 @@ import SwiftUI
 
 struct UserComment: View {
     
-    @State var coffee : Coffee
+    @State var coffee: Coffee
     
     var body: some View {
         VStack {
 //            RoundedRectangle(cornerRadius: 20)
 //                .frame(width: 355, height: 200)
-//                .foregroundColor(Color.secondary)
+//                .foregroundStyle(Color.secondary)
             
             Text(coffee.info!)
                 .padding(20)
@@ -31,13 +31,30 @@ struct UserComment: View {
 //        .background(
 //            RoundedRectangle(cornerRadius: 20)
 //            
-//            .foregroundColor(Color.secondary)
+//            .foregroundStyle(Color.secondary)
 //            )
            
     }
 }
 
 #Preview {
-    UserComment(coffee : Coffee(name: "",info: "jdgajdgkjasdjksagkdkjagsd" ,photo: "", stars: 3, bean: Bean(name: "", brand: "", info: "", initialGram: 3, currentGram: 4, roast: "", grind: "", notes: [""])))
+    UserComment(
+        coffee: Coffee(
+            name: "",
+            info: "jdgajdgkjasdjksagkdkjagsd" ,
+            photo: "",
+            stars: 3,
+            bean: Bean(
+                name: "",
+                brand: "",
+                info: "",
+                initialGram: 3,
+                currentGram: 4,
+                roast: "",
+                grind: "",
+                notes: [""]
+            )
+        )
+    )
 }
 // algo a melhorar é colocar essa capsula ou rounded rect para ocupar x% da tela, dessa forma ela seria adaptável.
