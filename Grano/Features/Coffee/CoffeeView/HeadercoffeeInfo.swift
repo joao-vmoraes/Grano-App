@@ -27,7 +27,7 @@ struct HeadercoffeeInfo: View {
                 .font(.title)
                 .fontWeight(.semibold)
             
-            Rating(rating: 4)
+            Rating(rating: coffee.stars)
         }
     }
 }
