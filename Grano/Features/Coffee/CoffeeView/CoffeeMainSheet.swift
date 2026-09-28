@@ -5,8 +5,8 @@
 //  Created by João vitor moraes de andrade on 22/09/26.
 //
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct CoffeeMainSheet: View {
     @State var otherIngredients: Bool = false
@@ -18,7 +18,25 @@ struct CoffeeMainSheet: View {
     @State var cups: Int = 1
     @State var stars: Double = 3
     @State var page: Int = 1
-    
+
+    func salvarCoffee() {
+        let coffee = Coffee(
+            name: name,
+            info: description,
+            cup: cups,
+            photo: "",
+            stars: stars,
+            bean: selectedBean!,
+            brew: selectedBrew
+        )
+
+        do {
+            modelContext.insert(coffee)
+
+            try? modelContext.save()
+        }
+    }
+
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
@@ -43,16 +61,9 @@ struct CoffeeMainSheet: View {
                     page: $page
                 )
             case 5:
-                CoffeeSheet5(photo: $photo, page: $page)
+                CoffeeSheet5(photo: $photo, page: $page, onSave: salvarCoffee)
             case 6:
                 EmptyView()
-                    .onAppear() {
-                        let newCoffee = Coffee(name: name, info: description, cup: cups, photo: photo, stars: stars, bean: selectedBean!)
-                        
-                        modelContext.insert(newCoffee)
-                        
-//                        mostrarSheet = false
-                    }
             default:
                 EmptyView()
             }
