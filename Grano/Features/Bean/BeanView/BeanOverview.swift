@@ -33,7 +33,7 @@ struct BeanOverview: View {
                     Rating(rating: 4.0)
 
                     // Colocar notas do grão nesse campo
-                    Tags_overview(bean: bean)
+                    TagsOverview(bean: bean)
                         .padding(.top, 10)
                 }
 

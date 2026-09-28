@@ -32,14 +32,12 @@ struct BrewOverview: View {
                         NavigationLink {
                             BrewInfo(brew: brew)
                         } label: {
-                            Brewlist(brew: brew)
+                            BrewList(brew: brew)
                         }
                         .buttonStyle(.plain)
                         .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 10))
                     }
                 }
-               
-                
             }
             .listSectionSpacing(.compact)
             .navigationTitle("Preparo")

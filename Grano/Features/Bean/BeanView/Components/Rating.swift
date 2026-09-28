@@ -1,3 +1,10 @@
+//
+//  Rating.swift
+//  Grano
+//
+//  Created by Débora Lemos on 17/09/26.
+//
+
 import SwiftUI
 
 struct Rating: View {
@@ -9,9 +16,7 @@ struct Rating: View {
                 Image(systemName: imageName(for: star))
                     .foregroundStyle(.accent)
             }
-            
         }
-        
     }
 
     func imageName(for star: Int) -> String {
