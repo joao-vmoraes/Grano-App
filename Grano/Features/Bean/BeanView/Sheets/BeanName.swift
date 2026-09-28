@@ -6,7 +6,7 @@
 //
 import SwiftUI
 
-struct BeanSheet1: View {
+struct BeanName: View {
     @Binding var beanName: String
     @Binding var beanBrand: String
     @Binding var page: Int
@@ -46,7 +46,7 @@ struct BeanSheet1: View {
 }
 
 #Preview {
-    BeanSheet1(
+    BeanName(
         beanName: .constant("Bolo de Chocolate"),
         beanBrand: .constant("Versado"),
         page: .constant(1)

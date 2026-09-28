@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct BeanSheet6: View {
+struct BeanDescription: View {
     @Binding var page: Int
     @Binding var info: String
     var onSave: () -> Void
@@ -71,7 +71,7 @@ struct BeanSheet6: View {
 }
 
 #Preview {
-    BeanSheet6(
+    BeanDescription(
         page: .constant(6),
         info: .constant(""),
         onSave: {}

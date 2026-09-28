@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct BeanSheet4: View {
+struct BeanRoast: View {
     @Binding var page: Int
     @Binding var selectedRoast: Roast?
     @Binding var selectedGrind: Grind?
@@ -53,7 +53,7 @@ struct BeanSheet4: View {
 }
 
 #Preview {
-    BeanSheet4(
+    BeanRoast(
         page: .constant(4),
         selectedRoast: .constant(Roast(rawValue: "")),
         selectedGrind: .constant(Grind(rawValue: ""))

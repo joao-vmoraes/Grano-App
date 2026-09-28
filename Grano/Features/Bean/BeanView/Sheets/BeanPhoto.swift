@@ -9,7 +9,7 @@
 import PhotosUI
 import SwiftUI
 
-struct BeanSheet2: View {
+struct BeanPhoto: View {
     @Binding var page: Int
     @Binding var pickerItem: PhotosPickerItem?
     @Binding var pickerImage: Image?
@@ -65,7 +65,7 @@ struct BeanSheet2: View {
 }
 
 #Preview {
-    BeanSheet2(
+    BeanPhoto(
         page: .constant(2),
         pickerItem: .constant(nil),
         pickerImage: .constant(nil)

@@ -80,7 +80,7 @@ struct BeanInfo: View {
                 }
             }
             .sheet(isPresented: $showSheet) {
-                BeanSheetMain()
+                BeanMainSheet()
             }
         }
     }

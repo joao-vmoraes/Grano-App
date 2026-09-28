@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-struct BeanSheet3: View {
+struct BeanNotes: View {
     @Binding var page: Int
     @Binding var selectedNote: [Notes]
 
@@ -49,5 +49,5 @@ struct BeanSheet3: View {
 }
 
 #Preview {
-    BeanSheet3(page: .constant(3), selectedNote: .constant([]))
+    BeanNotes(page: .constant(3), selectedNote: .constant([]))
 }
