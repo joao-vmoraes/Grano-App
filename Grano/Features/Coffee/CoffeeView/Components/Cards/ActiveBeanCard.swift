@@ -21,12 +21,15 @@ struct ActiveBeanCard: View {
                         Image("packageDefaultWhite")
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 64, height: 60)
+                            .frame(
+                                width: UIDevice.current.isIPhoneSE ? 44 : 64,
+                                height: UIDevice.current.isIPhoneSE ? 40 : 60
+                            )
                         
                         Spacer() // melhor para dinamizar largura do que os pontos fixos de 50 leading
                         
                         VStack(alignment: .trailing, spacing: 6) {
-                            Text("Grão Atual")
+                            Text(bean.name) 
                                 .font(UIDevice.current.isIPhoneSE ? .caption2 : .caption)
                                 .bold()
                                 .foregroundStyle(.black)
@@ -35,7 +38,7 @@ struct ActiveBeanCard: View {
                                 .background(.white, in: Capsule())
                             
                             Text("\(bean.currentGram)/\(bean.initialGram)g")
-                            font(UIDevice.current.isIPhoneSE ? .headline : .title3)
+                                .font(UIDevice.current.isIPhoneSE ? .headline : .title3)
                                 .fontDesign(.serif)
                                 .foregroundStyle(.white)
                         }
@@ -47,7 +50,6 @@ struct ActiveBeanCard: View {
                     total: Double(bean.initialGram)
                 )
                 .tint(.green)
-                .frame(width: .infinity)
             }
             .padding(10)
         }

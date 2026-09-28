@@ -20,7 +20,7 @@ struct CupCard: View {
                 HStack {
                     Image(systemName: "cup.and.saucer.fill")
                         .foregroundStyle(Color.white)
-                        .font(.system(size: 20))
+                        .font(.system(size: 24))
 
                     Spacer()
                     
