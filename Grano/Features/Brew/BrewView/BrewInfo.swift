@@ -50,7 +50,9 @@ struct BrewInfo: View {
                         .foregroundStyle(.secondary)
                         .padding(.leading, 10)
 
-                    StepsList(steps: brew.steps)
+//                    List {
+                        StepsList(steps: brew.steps)
+//                    }
                 }
             }
             .padding()
