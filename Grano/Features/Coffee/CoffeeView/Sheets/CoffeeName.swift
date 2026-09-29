@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct CoffeeSheet1: View {
+struct CoffeeName: View {
     @Binding var page: Int
     @Binding var name: String
 
@@ -46,5 +46,5 @@ struct CoffeeSheet1: View {
 }
 
 #Preview {
-    CoffeeSheet1(page: .constant(1), name: .constant(""))
+    CoffeeName(page: .constant(1), name: .constant(""))
 }
