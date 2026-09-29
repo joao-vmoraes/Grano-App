@@ -41,11 +41,14 @@ class Coffee {
     var stars: Double
     var bean: Bean
     var brew: Brew?
+    var ingredients: [String] = []
+
     
     init(name: String,
          info: String? = "",
          cup: Int? = nil,
          photo: String?,
+         ingredients: [String] = [],
          photoData: Data? = nil,
          stars: Double,
          bean: Bean,
@@ -54,6 +57,7 @@ class Coffee {
         self.info = info
         self.cup = cup
         self.photo = photo
+        self.ingredients = ingredients
         self.photoData = photoData
         self.stars = stars
         self.bean = bean

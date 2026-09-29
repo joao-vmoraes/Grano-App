@@ -27,8 +27,7 @@ struct HeadercoffeeInfo: View {
                 }
             }
             .frame(width: 150, height: 160)
-//            .clipped()
-//            .padding()
+            .clipped()
 //            .background(.quinary)
             .cornerRadius(20)
             

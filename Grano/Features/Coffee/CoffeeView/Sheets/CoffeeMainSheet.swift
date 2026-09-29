@@ -19,6 +19,8 @@ struct CoffeeMainSheet: View {
     @State var cups: Int = 1
     @State var stars: Double = 3
     @State var page: Int = 1
+    @State var selectedIngredients: Set<String> = []
+
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -31,6 +33,7 @@ struct CoffeeMainSheet: View {
             info: description,
             cup: cups,
             photo: nil,
+            ingredients: selectedIngredients.sorted(),
             photoData: photoData,
             stars: stars,
             bean: selectedBean,
@@ -55,6 +58,7 @@ struct CoffeeMainSheet: View {
                 CoffeeBean(
                     selectedBean: $selectedBean,
                     otherIngredients: $otherIngredients,
+                    selectedIngredients: $selectedIngredients,
                     page: $page
                 )
             case 3:
