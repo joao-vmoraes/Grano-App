@@ -17,7 +17,7 @@ struct TabBar: View {
                 BrewOverview()
             }
             Tab("Bean", systemImage: "bag") {
-                BeanInfo()
+                BeanOverview()
             }
         }
     }
