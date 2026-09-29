@@ -1,5 +1,5 @@
 //
-//  CoffeeSheet3.swift
+//  BrewSheet1.swift
 //  Grano
 //
 //  Created by João Vitor Moraes de Andrade on 22/09/26.
@@ -7,13 +7,13 @@
 
 import SwiftUI
 
-struct CoffeeSheet3: View {
-    @Binding var selectedBrew: Brew?
+struct CoffeeName: View {
     @Binding var page: Int
+    @Binding var name: String
 
     var body: some View {
         VStack {
-            Image("brewreciple")
+            Image("coffeecup")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 72, height: 72)
@@ -21,11 +21,9 @@ struct CoffeeSheet3: View {
 
             Form {
                 Section {
-
-                    BrewsList(selectedBrew: $selectedBrew)
-
+                    TextField("Nome do Preparo", text: $name)
                 } header: {
-                    Text("Método de Preparo Utilizado")
+                    Text("O Que Você Preparou")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)
@@ -44,8 +42,9 @@ struct CoffeeSheet3: View {
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
 
     }
+
 }
 
 #Preview {
-    CoffeeSheet3(selectedBrew: .constant(nil), page: .constant(5))
+    CoffeeName(page: .constant(1), name: .constant(""))
 }

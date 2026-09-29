@@ -44,24 +44,24 @@ struct CoffeeMainSheet: View {
         Group {
             switch page {
             case 1:
-                CoffeeSheet1(page: $page, name: $name)
+                CoffeeName(page: $page, name: $name)
             case 2:
-                CoffeeSheet2(
+                CoffeeBean(
                     selectedBean: $selectedBean,
                     otherIngredients: $otherIngredients,
                     page: $page
                 )
             case 3:
-                CoffeeSheet3(selectedBrew: $selectedBrew, page: $page)
+                CoffeeBrew(selectedBrew: $selectedBrew, page: $page)
             case 4:
-                CoffeeSheet4(
+                CoffeeRating(
                     cups: $cups,
                     stars: $stars,
                     description: $description,
                     page: $page
                 )
             case 5:
-                CoffeeSheet5(photo: $photo, page: $page, onSave: salvarCoffee)
+                CoffeePhoto(photo: $photo, page: $page, onSave: salvarCoffee)
             case 6:
                 EmptyView()
             default:

@@ -8,7 +8,7 @@
 import SwiftData
 import SwiftUI
 
-struct CoffeeSheet2: View {
+struct CoffeeBean: View {
     @Query var beans: [Bean]
     
     @Binding var selectedBean: Bean?
@@ -65,7 +65,7 @@ struct CoffeeSheet2: View {
 }
 
 #Preview {
-    CoffeeSheet2(
+    CoffeeBean(
         selectedBean: .constant(nil),
         otherIngredients: .constant(false),
         page: .constant(5)

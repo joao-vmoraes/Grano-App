@@ -9,7 +9,7 @@ import PhotosUI
 import SwiftData
 import SwiftUI
 
-struct BeanSheetMain: View {
+struct BeanMainSheet: View {
     @State var page: Int = 1
     @State var grams: Int = 250
     @State var beanName: String = ""
@@ -48,41 +48,37 @@ struct BeanSheetMain: View {
 
             switch page {
             case 1:
-                BeanSheet1(
+                BeanName(
                     beanName: $beanName,
                     beanBrand: $beanBrand,
+                    grams: $grams,
                     page: $page
                 )
 
             case 2:
-                BeanSheet2(
+                BeanPhoto(
                     page: $page,
                     pickerItem: $pickerItem,
                     pickerImage: $pickerImage
                 )
 
             case 3:
-                BeanSheet3(
+                BeanNotes(
                     page: $page,
                     selectedNote: $selectedNote
                 )
                 
 
             case 4:
-                BeanSheet4(
+                BeanRoast(
                     page: $page,
                     selectedRoast: $selectedRoast,
                     selectedGrind: $selectedGrind
                 )
 
+                
             case 5:
-                BeanSheet5(
-                    page: $page,
-                    grams: $grams
-                )
-
-            case 6:
-                BeanSheet6(
+                BeanDescription(
                     page: $page,
                     info: $info,
                     onSave: salvarGrao
@@ -95,5 +91,5 @@ struct BeanSheetMain: View {
 }
 
 #Preview {
-    BeanSheetMain()
+    BeanMainSheet()
 }

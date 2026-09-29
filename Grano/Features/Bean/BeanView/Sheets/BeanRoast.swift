@@ -2,18 +2,19 @@
 //  BeanSheet5.swift
 //  Grano
 //
-//  Created by João Vitor Moraes de Andrade on 24/09/26.
+//  Created by Débora Lemos on 23/09/26.
 //
 
 import SwiftUI
 
-struct BeanSheet5: View {
+struct BeanRoast: View {
     @Binding var page: Int
-    @Binding var grams: Int
-    
+    @Binding var selectedRoast: Roast?
+    @Binding var selectedGrind: Grind?
+
     var body: some View {
         VStack {
-            Image("proportionimage")
+            Image("roastImage")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 72, height: 72)
@@ -21,21 +22,28 @@ struct BeanSheet5: View {
 
             Form {
                 Section {
-                    TextField("Gramatura do Pacote", value: $grams, format: .number)
+                    RoastCases(selectedRoast: $selectedRoast)
+
                 } header: {
-                    Text("Quantos Gramas Tem o Pacote Cheio")
+                    Text("Escolha as notas do grão")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)
                         .foregroundStyle(.black)
                         .padding(.bottom, 20)
+
+                }
+                Section("Seu Café é em Grão ou é Moido?") {
+
+                    GrindCases(selectedGrind: $selectedGrind)
+
                 }
                 .listRowBackground(Color.white)
             }
             .presentationDetents([.fraction(0.9)])
             .presentationBackgroundInteraction(.automatic)
             NextButton(isDisable: false, action: { page += 1 })
-                .disabled(grams <= 0 || grams >= 5000 )
+                .disabled(selectedRoast == nil || selectedGrind == nil)
 
         }
         .padding(.top, 100)
@@ -45,5 +53,9 @@ struct BeanSheet5: View {
 }
 
 #Preview {
-    BeanSheet5(page: .constant(0), grams: .constant(500))
+    BeanRoast(
+        page: .constant(4),
+        selectedRoast: .constant(Roast(rawValue: "")),
+        selectedGrind: .constant(Grind(rawValue: ""))
+    )
 }

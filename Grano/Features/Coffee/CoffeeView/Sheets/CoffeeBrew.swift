@@ -1,20 +1,19 @@
 //
-//  BeanSheet5.swift
+//  CoffeeSheet3.swift
 //  Grano
 //
-//  Created by Débora Lemos on 23/09/26.
+//  Created by João Vitor Moraes de Andrade on 22/09/26.
 //
 
 import SwiftUI
 
-struct BeanSheet4: View {
+struct CoffeeBrew: View {
+    @Binding var selectedBrew: Brew?
     @Binding var page: Int
-    @Binding var selectedRoast: Roast?
-    @Binding var selectedGrind: Grind?
 
     var body: some View {
         VStack {
-            Image("roastImage")
+            Image("brewreciple")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 72, height: 72)
@@ -22,40 +21,31 @@ struct BeanSheet4: View {
 
             Form {
                 Section {
-                    RoastCases(selectedRoast: $selectedRoast)
+
+                    BrewsList(selectedBrew: $selectedBrew)
 
                 } header: {
-                    Text("Escolha as notas do grão")
+                    Text("Método de Preparo Utilizado")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)
                         .foregroundStyle(.black)
                         .padding(.bottom, 20)
-
-                }
-                Section("Seu Café é em Grão ou é Moido?") {
-
-                    GrindCases(selectedGrind: $selectedGrind)
-
                 }
                 .listRowBackground(Color.white)
             }
             .presentationDetents([.fraction(0.9)])
-            .presentationBackgroundInteraction(.automatic)
+
             NextButton(isDisable: false, action: { page += 1 })
-                .disabled(selectedRoast == nil || selectedGrind == nil)
 
         }
         .padding(.top, 100)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
+
     }
 }
 
 #Preview {
-    BeanSheet4(
-        page: .constant(4),
-        selectedRoast: .constant(Roast(rawValue: "")),
-        selectedGrind: .constant(Grind(rawValue: ""))
-    )
+    CoffeeBrew(selectedBrew: .constant(nil), page: .constant(5))
 }
