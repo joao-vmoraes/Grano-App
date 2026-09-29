@@ -26,7 +26,7 @@ struct HeadercoffeeInfo: View {
                         .scaledToFill()
                 }
             }
-            .frame(width: 150, height: 145)
+            .frame(width: 150, height: 160)
 //            .clipped()
 //            .padding()
 //            .background(.quinary)

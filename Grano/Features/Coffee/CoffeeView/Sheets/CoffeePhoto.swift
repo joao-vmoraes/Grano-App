@@ -64,7 +64,7 @@ struct CoffeePhoto: View {
             .presentationDetents([.fraction(0.9)])
             .presentationBackgroundInteraction(.automatic)
 
-            NextButton(isDisable: false, action: { page += 1 })
+//            NextButton(isDisable: false, action: { page += 1 })
 
             Spacer()
 
