@@ -5,6 +5,7 @@
 //  Created by Luísa Simões on 15/09/26.
 //
 
+import Foundation
 import SwiftData
 
 enum FlavorIssue: String {
@@ -36,6 +37,7 @@ class Coffee {
     var info: String?
     var cup: Int?
     var photo: String? = "cupDefault"
+    @Attribute(.externalStorage) var photoData: Data?
     var stars: Double
     var bean: Bean
     var brew: Brew?
@@ -44,6 +46,7 @@ class Coffee {
          info: String? = "",
          cup: Int? = nil,
          photo: String?,
+         photoData: Data? = nil,
          stars: Double,
          bean: Bean,
          brew: Brew? = nil) {
@@ -51,9 +54,9 @@ class Coffee {
         self.info = info
         self.cup = cup
         self.photo = photo
+        self.photoData = photoData
         self.stars = stars
         self.bean = bean
         self.brew = brew
     }
 }
-

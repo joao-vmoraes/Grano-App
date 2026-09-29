@@ -13,32 +13,38 @@ struct CoffeeMainSheet: View {
     @State var description: String = ""
     @State var name: String = ""
     @State var photo: String = ""
+    @State var photoData: Data?
     @State var selectedBrew: Brew?
     @State var selectedBean: Bean?
     @State var cups: Int = 1
     @State var stars: Double = 3
     @State var page: Int = 1
 
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+
     func salvarCoffee() {
+        guard let selectedBean else { return }
+
         let coffee = Coffee(
             name: name,
             info: description,
             cup: cups,
-            photo: "",
+            photo: nil,
+            photoData: photoData,
             stars: stars,
-            bean: selectedBean!,
+            bean: selectedBean,
             brew: selectedBrew
         )
 
-        do {
-            modelContext.insert(coffee)
+        modelContext.insert(coffee)
+        try? modelContext.save()
 
-            try? modelContext.save()
-        }
+        // limpa para o próximo registro
+        photoData = nil
+        name = ""
+        description = ""
     }
-
-    @Environment(\.modelContext) private var modelContext
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         Group {
@@ -61,9 +67,12 @@ struct CoffeeMainSheet: View {
                     page: $page
                 )
             case 5:
-                CoffeePhoto(photo: $photo, page: $page, onSave: salvarCoffee)
-            case 6:
-                EmptyView()
+                CoffeePhoto(
+                    photo: $photo,
+                    page: $page,
+                    photoData: $photoData,
+                    onSave: salvarCoffee
+                )
             default:
                 EmptyView()
             }

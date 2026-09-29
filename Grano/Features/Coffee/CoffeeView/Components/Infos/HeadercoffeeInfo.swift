@@ -13,14 +13,24 @@ struct HeadercoffeeInfo: View {
     
     var body: some View {
         
-        VStack (spacing: 10){
+        VStack(spacing: 10) {
             
-            Image(coffee.photo ?? "coffeecup")
-                .resizable()
-                .frame(width: 150, height: 145)
-                .padding()
-                .background(.quinary)
-                .cornerRadius(20)
+            Group {
+                if let data = coffee.photoData, let uiImage = UIImage(data: data) {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    Image(coffee.photo ?? "coffeecup")
+                        .resizable()
+                        .scaledToFill()
+                }
+            }
+            .frame(width: 150, height: 145)
+//            .clipped()
+//            .padding()
+//            .background(.quinary)
+            .cornerRadius(20)
             
             Text(coffee.name)
                 .fontDesign(.serif)
