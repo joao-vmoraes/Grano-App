@@ -24,11 +24,11 @@ struct AllBeansCard: View {
                            let uiImage = UIImage(data: data) {
                             Image(uiImage: uiImage)
                                 .resizable()
-                                .scaledToFill()
+                                .scaledToFit()
                         } else {
                             Image(.packageDefault)
                                 .resizable()
-                                .scaledToFill()
+                                .scaledToFit()
                         }
                     }
                     .frame(width: 160, height: 150)

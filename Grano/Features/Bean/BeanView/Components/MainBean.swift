@@ -25,11 +25,11 @@ struct MainBean: View {
                                    let uiImage = UIImage(data: data) {
                                     Image(uiImage: uiImage)
                                         .resizable()
-                                        .scaledToFill()
+                                        .scaledToFit()
                                 } else {
                                     Image(.packageDefault)
                                         .resizable()
-                                        .scaledToFill()
+                                        .scaledToFit()
                                 }
                         }
                             .cornerRadius(20)
