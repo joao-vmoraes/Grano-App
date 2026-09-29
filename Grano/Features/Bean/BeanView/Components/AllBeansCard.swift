@@ -56,6 +56,6 @@ struct AllBeansCard: View {
 
 
 #Preview {
-    AllBeansCard(bean: Bean(name: "Bolo", brand: "Versado", info: "", photo: "", initialGram: 23, currentGram: 23, stars: 4, roast: "Claro", grind: "Moído", notes: [""]))
+    AllBeansCard(bean: Bean(name: "Bolo", brand: "Versado", info: "", initialGram: 23, currentGram: 23, stars: 4, roast: "Claro", grind: "Moído", notes: [""]))
 
 }
