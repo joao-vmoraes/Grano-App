@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct AllBeansCard: View {
-//    @State var bean: Bean
+    @Bindable var bean: Bean
     
     var body: some View {
             ZStack(alignment: .top){
@@ -18,7 +18,7 @@ struct AllBeansCard: View {
                     .foregroundStyle(Color.white)
                 
                 VStack(alignment: .leading){
-                    Image("beancardtest")
+                    Image(bean.photo ?? "packageDefault")
                         .resizable()
                         .scaledToFill()
                         .frame(width: 160, height: 150)
@@ -32,10 +32,10 @@ struct AllBeansCard: View {
                                 )
 
                     VStack(alignment: .leading){
-                        Text("Marca")
+                        Text("\(bean.brand)")
                             .foregroundStyle(Color.black)
                             .font(.subheadline)
-                        Text("Nome")
+                        Text("\(bean.name)")
                             .foregroundStyle(Color.black)
                             .font(.title3)
                             .fontWeight(.semibold)
@@ -56,6 +56,6 @@ struct AllBeansCard: View {
 
 
 #Preview {
-    AllBeansCard()
-    //    AllBeansCard(bean: Bean(name: "Bolo de Chocolate", brand: "Versado", info: "Versado", initialGram: 300, currentGram: 300, roast: String, grind: "escura", notes: [achocolatadas]))
+    AllBeansCard(bean: Bean(name: "Bolo", brand: "Versado", info: "", photo: "", initialGram: 23, currentGram: 23, stars: 4, roast: "Claro", grind: "Moído", notes: [""]))
+
 }
