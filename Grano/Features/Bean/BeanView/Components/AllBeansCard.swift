@@ -24,14 +24,14 @@ struct AllBeansCard: View {
                            let uiImage = UIImage(data: data) {
                             Image(uiImage: uiImage)
                                 .resizable()
-                                .scaledToFit()
+                                .scaledToFill()
                         } else {
                             Image(.packageDefault)
                                 .resizable()
-                                .scaledToFit()
+                                .scaledToFill()
                         }
                     }
-                    .frame(width: 160, height: 150)
+                    .frame(width: 155, height: 150, alignment: .center)
                     .clipShape(
                         UnevenRoundedRectangle(
                             topLeadingRadius: 20,
@@ -45,10 +45,12 @@ struct AllBeansCard: View {
                         Text("\(bean.brand)")
                             .foregroundStyle(Color.black)
                             .font(.subheadline)
+                            .frame(width: 140, height: 15, alignment: .leading)
                         Text("\(bean.name)")
                             .foregroundStyle(Color.black)
                             .font(.title3)
                             .fontWeight(.semibold)
+                            .frame(width: 140, height: 15, alignment: .leading)
                     } .padding(.leading)
                         .padding(.top, 5)
                     
