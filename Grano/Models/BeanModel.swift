@@ -37,7 +37,8 @@ class Bean: Hashable, Identifiable {
     var brand: String
     var info: String?
     
-    var photo: Image?
+    @Attribute(.externalStorage)
+    var photo: Data?
     
     var initialGram: Int
     var currentGram: Int
@@ -52,7 +53,8 @@ class Bean: Hashable, Identifiable {
         name: String,
         brand: String,
         info: String?,
-        photo: Image? = nil,
+        
+        photo: Data? = nil,
         
         initialGram: Int,
         currentGram: Int,
