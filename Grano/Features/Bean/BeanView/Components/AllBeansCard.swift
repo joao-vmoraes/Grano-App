@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct AllBeansCard: View {
     @Bindable var bean: Bean
@@ -18,18 +19,27 @@ struct AllBeansCard: View {
                     .foregroundStyle(Color.white)
                 
                 VStack(alignment: .leading){
-                    Image(bean.photo ?? "packageDefault")
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 160, height: 150)
-                        .clipShape(
-                            UnevenRoundedRectangle(
-                                topLeadingRadius: 20,
-                                bottomLeadingRadius: 0,
-                                bottomTrailingRadius: 0,
-                                topTrailingRadius: 20
-                                )
-                                )
+                    Group {
+                        if let data = bean.photo,
+                           let uiImage = UIImage(data: data) {
+                            Image(uiImage: uiImage)
+                                .resizable()
+                                .scaledToFill()
+                        } else {
+                            Image(.packageDefault)
+                                .resizable()
+                                .scaledToFill()
+                        }
+                    }
+                    .frame(width: 160, height: 150)
+                    .clipShape(
+                        UnevenRoundedRectangle(
+                            topLeadingRadius: 20,
+                            bottomLeadingRadius: 0,
+                            bottomTrailingRadius: 0,
+                            topTrailingRadius: 20
+                        )
+                    )
 
                     VStack(alignment: .leading){
                         Text("\(bean.brand)")

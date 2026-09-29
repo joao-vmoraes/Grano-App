@@ -20,15 +20,20 @@ struct MainBean: View {
                 .cornerRadius(20)
                 .overlay(
                     HStack {
-                        Image("\(bean.photo ?? "packageExample")")
-                            .resizable()
-                            .frame(width: 130, height: 135)
+                        Group{
+                            if let data = bean.photo,
+                                   let uiImage = UIImage(data: data) {
+                                    Image(uiImage: uiImage)
+                                        .resizable()
+                                        .scaledToFill()
+                                } else {
+                                    Image(.packageDefault)
+                                        .resizable()
+                                        .scaledToFill()
+                                }
+                        }
                             .cornerRadius(20)
-                        //                                    .padding(20)
 
-                        //                                Spacer()
-
-                        // INFOS DO GRAO
 
                         VStack {
                             VStack {

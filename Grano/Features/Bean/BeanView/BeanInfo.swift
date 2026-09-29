@@ -14,8 +14,18 @@ struct BeanInfo: View {
         ScrollView {
             VStack {
                 VStack(spacing: 10) {
-                    Image("\(bean.photo ?? "packageExample")")
-                        .resizable()
+                    Group{
+                        if let data = bean.photo,
+                               let uiImage = UIImage(data: data) {
+                                Image(uiImage: uiImage)
+                                    .resizable()
+                                    .scaledToFit()
+                            } else {
+                                Image(.packageDefault)
+                                    .resizable()
+                                    .scaledToFit()
+                            }
+                    }
                         .frame(width: 150, height: 145)
                         .padding()
                         .background(.quinary)

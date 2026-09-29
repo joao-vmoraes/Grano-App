@@ -1,4 +1,3 @@
-
 //
 //  BeanSheetImage1.swift
 //  Grano
@@ -12,7 +11,7 @@ import SwiftUI
 struct BeanPhoto: View {
     @Binding var page: Int
     @Binding var pickerItem: PhotosPickerItem?
-    @Binding var pickerImage: Image?
+    @Binding var pickerImage: Data?
 
     var body: some View {
         VStack {
@@ -30,11 +29,12 @@ struct BeanPhoto: View {
                         matching: .images
                     )
 
-                    if let pickerImage {
-                        pickerImage
+                    if let pickerImage, let uiImage = UIImage(data: pickerImage)
+                    {
+                        Image(uiImage: uiImage)
                             .resizable()
-                            .scaledToFill()
-                            .frame(width: 300, height: 450)
+                            .scaledToFit()
+                            .frame(height: 150)
                     }
                 } header: {
                     Text("Adicione uma foto de seu pacote")
@@ -57,7 +57,7 @@ struct BeanPhoto: View {
         .task(id: pickerItem) {
             if let pickerItem {
                 pickerImage = try? await pickerItem.loadTransferable(
-                    type: Image.self
+                    type: Data.self
                 )
             }
         }
