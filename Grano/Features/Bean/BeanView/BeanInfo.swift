@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct BeanInfo: View {
-    @State var bean: Bean
+    let bean: Bean
 
     var body: some View {
         ScrollView {
