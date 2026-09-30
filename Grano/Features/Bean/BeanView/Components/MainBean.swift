@@ -65,8 +65,13 @@ struct MainBean: View {
                                         .font(.title3)
                                         .fontWeight(.bold)
                                         .fontDesign(.serif)
+                                } else if bean.currentGram >= 1000{
+                                    Text("\(String(format: "%.1f", Double(bean.currentGram) / 1000))kg/\(String(format: "%.1f", Double(bean.initialGram) / 1000))kg")
+                                        .font(.title3)
+                                        .fontWeight(.bold)
+                                        .fontDesign(.serif)
                                 } else {
-                                    Text("\(bean.currentGram)g/\(String(format: "%.1f", Double(bean.initialGram) / 1000))Kg")
+                                    Text("\(bean.currentGram)g/\(String(format: "%.1f", Double(bean.initialGram) / 1000))kg")
                                         .font(.title3)
                                         .fontWeight(.bold)
                                         .fontDesign(.serif)
@@ -99,7 +104,7 @@ struct MainBean: View {
             brand: "Versado",
             info: "Muito top",
             initialGram: 1600,
-            currentGram: 130,
+            currentGram: 1300,
             roast: "Média",
             grind: "Moído",
             notes: ["Chocolate", "Rosas"]
