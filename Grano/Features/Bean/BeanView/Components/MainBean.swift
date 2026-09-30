@@ -58,11 +58,19 @@ struct MainBean: View {
                                     .frame(width: 40, height: 40)
 
                                 Spacer()
-
-                                Text("\(bean.currentGram)/\(bean.initialGram)g")
-                                    .font(.title3)
-                                    .fontWeight(.bold)
-                                    .fontDesign(.serif)
+                                
+                                // Adiciona logica de g e Kg na View
+                                if bean.initialGram < 1000{
+                                    Text("\(bean.currentGram)/\(bean.initialGram)g")
+                                        .font(.title3)
+                                        .fontWeight(.bold)
+                                        .fontDesign(.serif)
+                                } else {
+                                    Text("\(bean.currentGram)g/\(String(format: "%.1f", Double(bean.initialGram) / 1000))Kg")
+                                        .font(.title3)
+                                        .fontWeight(.bold)
+                                        .fontDesign(.serif)
+                                }
 
                             }
                             .padding()
@@ -90,7 +98,7 @@ struct MainBean: View {
             name: "Morango chocolatado",
             brand: "Versado",
             info: "Muito top",
-            initialGram: 200,
+            initialGram: 1600,
             currentGram: 130,
             roast: "Média",
             grind: "Moído",
