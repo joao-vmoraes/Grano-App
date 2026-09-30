@@ -46,16 +46,18 @@ struct CoffeeOverview: View {
                         } label: {
                             CoffeeList(coffee: coffee)
                         }
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             Button(role: .destructive) {
                                 coffeeToDelete = coffee
+                                apagarCafe(coffee)
                             } label: {
-                                Label("Apagar", systemImage: "trash")
+                                Label("", systemImage: "trash")
                             }
                         }
                         .contextMenu {
                             Button(role: .destructive) {
                                 coffeeToDelete = coffee
+                                apagarCafe(coffee)
                             } label: {
                                 Label("Apagar \(coffee.name)", systemImage: "trash")
                             }
@@ -63,26 +65,7 @@ struct CoffeeOverview: View {
                     }
                 }
             }
-            .confirmationDialog(
-                "Apagar \(coffeeToDelete?.name ?? "café")?",
-                isPresented: Binding(
-                    get: { coffeeToDelete != nil },
-                    set: { if !$0 { coffeeToDelete = nil } }
-                ),
-                titleVisibility: .visible
-            ) {
-                Button("Apagar", role: .destructive) {
-                    if let coffee = coffeeToDelete {
-                        apagarCafe(coffee)
-                    }
-                    coffeeToDelete = nil
-                }
-                Button("Cancelar", role: .cancel) {
-                    coffeeToDelete = nil
-                }
-            } message: {
-                Text("Essa ação não pode ser desfeita.")
-            }
+//
             .listSectionSpacing(.compact)
             .navigationTitle("Cafés")
             .navigationBarTitleDisplayMode(.large)
