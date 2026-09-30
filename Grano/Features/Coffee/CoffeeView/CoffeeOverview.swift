@@ -18,10 +18,10 @@ struct CoffeeOverview: View {
     var body: some View {
         NavigationStack {
             List {
-                HStack(spacing: 20) {
+                HStack(spacing: 15) {
                     CupCard()
                         .containerRelativeFrame(.horizontal) { largura, _ in
-                            largura * 0.45
+                            largura * 0.47
                         }
 
                     ActiveBeanCard(
@@ -37,7 +37,7 @@ struct CoffeeOverview: View {
                         )
                     )
                     .containerRelativeFrame(.horizontal) { largura, _ in
-                        largura * 0.45
+                        largura * 0.47
                     }
                 }
                 .frame(height: 121)
