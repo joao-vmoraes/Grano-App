@@ -6,9 +6,10 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct AllBeansCard: View {
-//    @State var bean: Bean
+    @Bindable var bean: Bean
     
     var body: some View {
             ZStack(alignment: .top){
@@ -18,27 +19,38 @@ struct AllBeansCard: View {
                     .foregroundStyle(Color.white)
                 
                 VStack(alignment: .leading){
-                    Image("beancardtest")
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 160, height: 150)
-                        .clipShape(
-                            UnevenRoundedRectangle(
-                                topLeadingRadius: 20,
-                                bottomLeadingRadius: 0,
-                                bottomTrailingRadius: 0,
-                                topTrailingRadius: 20
-                                )
-                                )
+                    Group {
+                        if let data = bean.photo,
+                           let uiImage = UIImage(data: data) {
+                            Image(uiImage: uiImage)
+                                .resizable()
+                                .scaledToFill()
+                        } else {
+                            Image(.packageDefault)
+                                .resizable()
+                                .scaledToFill()
+                        }
+                    }
+                    .frame(width: 155, height: 150, alignment: .center)
+                    .clipShape(
+                        UnevenRoundedRectangle(
+                            topLeadingRadius: 20,
+                            bottomLeadingRadius: 0,
+                            bottomTrailingRadius: 0,
+                            topTrailingRadius: 20
+                        )
+                    )
 
                     VStack(alignment: .leading){
-                        Text("Marca")
+                        Text("\(bean.brand)")
                             .foregroundStyle(Color.black)
                             .font(.subheadline)
-                        Text("Nome")
+                            .frame(width: 140, height: 15, alignment: .leading)
+                        Text("\(bean.name)")
                             .foregroundStyle(Color.black)
                             .font(.title3)
                             .fontWeight(.semibold)
+                            .frame(width: 140, height: 15, alignment: .leading)
                     } .padding(.leading)
                         .padding(.top, 5)
                     
@@ -56,6 +68,6 @@ struct AllBeansCard: View {
 
 
 #Preview {
-    AllBeansCard()
-    //    AllBeansCard(bean: Bean(name: "Bolo de Chocolate", brand: "Versado", info: "Versado", initialGram: 300, currentGram: 300, roast: String, grind: "escura", notes: [achocolatadas]))
+    AllBeansCard(bean: Bean(name: "Bolo", brand: "Versado", info: "", initialGram: 23, currentGram: 23, stars: 4, roast: "Claro", grind: "Moído", notes: [""]))
+
 }

@@ -16,7 +16,7 @@ struct BeanMainSheet: View {
     @State var beanBrand: String = ""
     @State var info: String = ""
     @State var pickerItem: PhotosPickerItem?
-    @State var pickerImage: Image?
+    @State var pickerImage: Data?
     @State var selectedRoast: Roast?
     @State var selectedGrind: Grind?
     @State var selectedNote: [Notes] = []
@@ -27,7 +27,7 @@ struct BeanMainSheet: View {
             name: beanName,
             brand: beanBrand,
             info: info,
-            photo: "SEM FOTO",
+            photo: pickerImage,
             initialGram: grams,
             currentGram: grams,
             stars: 5,

@@ -64,7 +64,6 @@ struct BeanUpdate: View {
             name: "Morango platinado",
             brand: "Versado",
             info: "Muito top",
-            photo: "coffeEmoji",
             initialGram: 200,
             currentGram: 10,
             roast: "Média",
