@@ -1,77 +1,91 @@
 //
-//  Tags.swift
+//  BeanInfo.swift
 //  Grano
 //
-//  Created by Débora Lemos on 17/09/26.
+//  Created by Luísa Simões on 15/09/26.
 //
 
+import SwiftData
 import SwiftUI
 
 struct BeanOverview: View {
-    @State var bean: Bean
+    init() {
+        let font = UIFont.systemFont(ofSize: 34, weight: .bold)
+        let descriptor =
+            font.fontDescriptor.withDesign(.serif) ?? font.fontDescriptor
 
+        UINavigationBar.appearance().largeTitleTextAttributes = [
+            .font: UIFont(descriptor: descriptor, size: 34)
+        ]
+    }
+    
+    @Query var coffees: [Coffee]
+    @Query var beans: [Bean]
+    
+    @State var showSheet = false
+    
     var body: some View {
-        ScrollView {
-            VStack {
-                VStack(spacing: 10) {
-                    Image("\(bean.photo ?? "packageExample")")
-                        .resizable()
-                        .frame(width: 150, height: 145)
-                        .padding()
-                        .background(.quinary)
-                        .cornerRadius(20)
-
-                    Text("\(bean.brand)")
-                        .foregroundStyle(.gray)
-                        .font(.title3)
-                        .fontWeight(.semibold)
-
-                    Text("\(bean.name)")
-                        .font(.title)
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 40) {
                     
-                    // Colocar estrelas nesse campo
-                    Rating(rating: 4.0)
-
-                    // Colocar notas do grão nesse campo
-                    Tags_overview(bean: bean)
-                        .padding(.top, 10)
+                    VStack(alignment: .leading, spacing: 16) {
+                        
+                        if let coffe = coffees.last {
+                            Text("Grão Atual")
+                                .font(.title2)
+                                .fontDesign(.serif)
+                                .fontWeight(.semibold)
+                            Section{
+                                NavigationLink(destination: {
+                                    BeanInfo(bean: coffe.bean)
+                                }, label: {
+                                    MainBean(bean: coffe.bean)
+                                })
+                            }
+                        }
+                    }
+                    
+                    Section(header: Text("Seu Estoque")
+                        .font(.headline)
+                        .foregroundStyle(.black)
+                        .textCase(.uppercase) // Remove o padrão de letras maiúsculas automáticas, se desejar
+                    ) {
+                        ScrollView(.horizontal) {
+                            HStack(spacing: 20) {
+                                ForEach(beans, id: \.self) { bean in
+                                    NavigationLink {
+                                        BeanInfo(bean: bean)
+                                    } label: {
+                                        AllBeansCard()
+                                    }
+                                    
+                                }
+                            }
+                        }
+                    }
                 }
-
-                .padding(15)
-                
-                VStack(spacing: 20) {
-                    BeanUpdate(bean: bean)
-
-                    // Colocar detalhes
-                    if bean.info != nil {
-                        Text("Detalhes")
-                            .foregroundStyle(.secondary)
-                            .frame(width: 350, alignment: .leading)
-
-                        Text(bean.info!)
-                            .padding(20)
-                            .frame(maxWidth: 370, alignment: .leading)
-                            .background(.quinary)
-                            .clipShape(RoundedRectangle(cornerRadius: 20))
+                .padding(.horizontal, 32)
+                .padding(.top, 20)
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Grãos")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: {
+                        showSheet = true
+                    }) {
+                        Image(systemName: "plus")
                     }
                 }
             }
-            .navigationTitle("Ola")
+            .sheet(isPresented: $showSheet) {
+                BeanMainSheet()
+            }
         }
     }
 }
 
 #Preview {
-    BeanOverview(
-        bean: Bean(
-            name: "oi",
-            brand: "oi",
-            info: "oi",
-            initialGram: 5,
-            currentGram: 5,
-            roast: "Torra média",
-            grind: "Em grão",
-            notes: ["Chocolate"]
-        )
-    )
+    BeanOverview()
 }

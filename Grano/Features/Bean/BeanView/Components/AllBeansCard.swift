@@ -8,14 +8,14 @@
 import SwiftUI
 
 struct AllBeansCard: View {
-//    @State var bean : Bean
+//    @State var bean: Bean
     
     var body: some View {
             ZStack(alignment: .top){
                 Rectangle()
                     .frame(width: 160, height: 240)
                     .cornerRadius(20)
-                    .foregroundColor(Color.white)
+                    .foregroundStyle(Color.white)
                 
                 VStack(alignment: .leading){
                     Image("beancardtest")
@@ -57,5 +57,5 @@ struct AllBeansCard: View {
 
 #Preview {
     AllBeansCard()
-    //    AllBeansCard(bean : Bean(name: "Bolo de Chocolate", brand: "Versado", info: "Versado", initialGram: 300, currentGram: 300, roast: String, grind: "escura", notes: [achocolatadas]))
+    //    AllBeansCard(bean: Bean(name: "Bolo de Chocolate", brand: "Versado", info: "Versado", initialGram: 300, currentGram: 300, roast: String, grind: "escura", notes: [achocolatadas]))
 }

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ProportionElements: View {
-    let brew : Brew
+    let brew: Brew
     
     var body: some View {
         VStack {
@@ -91,6 +91,12 @@ struct ProportionElements: View {
 
 #Preview {
     ProportionElements(
-        brew : Brew (name: "V60", coffee: 30, water: 200, proportion: 1.10, steps: Step.V60)
+        brew: Brew (
+            name: "V60",
+            coffee: 30,
+            water: 200,
+            proportion: 1.10,
+            steps: Step.V60
+        )
     )
 }

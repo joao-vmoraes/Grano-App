@@ -23,11 +23,7 @@ struct StepTimerView: View {
     }
     
     var body: some View {
-//        Spacer()
-//        Spacer()
-//        Spacer()
-//        Spacer()
-//        Spacer()
+
         VStack(spacing: 24) {
             if viewModel.isFinished {
                 VStack(spacing: 12) {
@@ -105,7 +101,6 @@ struct StepTimerView: View {
                             Text(viewModel.currentStep.info ?? "")
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .font(.body)
-                                
                             //                                .padding(20)
                         }
                     }

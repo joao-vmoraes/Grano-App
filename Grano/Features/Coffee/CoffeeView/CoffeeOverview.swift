@@ -35,7 +35,14 @@ struct CoffeeOverview: View {
                             notes: ["Chocolate", "Rosas"]
                         )
                     )
+                    .containerRelativeFrame(.horizontal) {
+                        largura, _ in
+                        largura * 0.45
+                        //pega largura do container pai
+                    }
+
                 }
+                .frame(height: 121) // foi melhor definir uma altura comum e tornar dinamico a largura
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
 
