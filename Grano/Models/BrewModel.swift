@@ -16,6 +16,7 @@ class Brew {
     var proportion: Double
     var amount_steps: Int
     var steps: [Step]
+    var details: String?
     
     init(
         recomended: Bool = false,
@@ -23,7 +24,8 @@ class Brew {
         coffee: Int,
         water: Int,
         proportion: Double,
-        steps: [Step]
+        steps: [Step],
+        details: String? = nil
 
     ) {
         self.recomended = recomended
@@ -33,5 +35,7 @@ class Brew {
         self.proportion = proportion
         self.steps = steps
         self.amount_steps = steps.count
+        self.details = details
+        
     }
 }
