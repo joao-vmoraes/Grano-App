@@ -57,7 +57,7 @@ struct BeanOverview: View {
                                     NavigationLink {
                                         BeanInfo(bean: bean)
                                     } label: {
-                                        AllBeansCard()
+                                        AllBeansCard(bean: bean)
                                     }
                                     
                                 }

@@ -1,18 +1,11 @@
-//
-//  CoffeeInfo.swift
-//  Grano
-//
-//  Created by Luísa Simões on 15/09/26.
-//
-
 import SwiftData
 import SwiftUI
 
 struct CoffeeOverview: View {
-    
+    @Environment(\.modelContext) private var modelContext
     @State var showingAddCoffee = false
     @Query var coffees: [Coffee]
-    
+
     init() {
         let font = UIFont.systemFont(ofSize: 34, weight: .bold)
         let descriptor =
@@ -21,21 +14,17 @@ struct CoffeeOverview: View {
             .font: UIFont(descriptor: descriptor, size: 34)
         ]
     }
-    
+
     var body: some View {
-        
         NavigationStack {
-            
             List {
-                HStack(spacing: 20) {
+                HStack(spacing: 15) {
                     CupCard()
-                        .containerRelativeFrame(.horizontal) {
-                            largura, _ in
-                            largura * 0.45
-                            //pega largura do container pai
+                        .containerRelativeFrame(.horizontal) { largura, _ in
+                            largura * 0.47
                         }
-                    
-                    ActiveBeanCard( //isso vai mudar né está hardcorded
+
+                    ActiveBeanCard(
                         bean: Bean(
                             name: "Morango chocolatado",
                             brand: "Versado",
@@ -47,28 +36,38 @@ struct CoffeeOverview: View {
                             notes: ["Chocolate", "Rosas"]
                         )
                     )
-                    .containerRelativeFrame(.horizontal) {
-                        largura, _ in
-                        largura * 0.45
-                        //pega largura do container pai
+                    .containerRelativeFrame(.horizontal) { largura, _ in
+                        largura * 0.47
                     }
-
                 }
-                .frame(height: 121) // foi melhor definir uma altura comum e tornar dinamico a largura
+                .frame(height: 121)
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
-                
+
                 Section {
-                    ForEach (coffees, id: \.self) { coffee in
+                    ForEach(coffees, id: \.self) { coffee in
                         NavigationLink {
                             CoffeeInfo(coffee: coffee)
                         } label: {
                             CoffeeList(coffee: coffee)
                         }
-                    }
+                        .contextMenu {
+                            Button(role: .destructive) {
+                                apagarCafe(coffee)
+                            } label: {
+                                Label("Apagar \(coffee.name)", systemImage: "trash")
+                            }
+                        }
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                            Button(role: .destructive) {
+                                apagarCafe(coffee)
+                            } label: {
+                                Label("Apagar", systemImage: "trash")
+                            }
+                        }                    }
                 }
-                .listSectionSpacing(.compact)
             }
+            .listSectionSpacing(.compact)
             .navigationTitle("Cafés")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
@@ -85,10 +84,14 @@ struct CoffeeOverview: View {
             }
         }
     }
+
+    private func apagarCafe(_ coffee: Coffee) {
+        withAnimation {
+            modelContext.delete(coffee)
+        }
+    }
 }
 
 #Preview {
     CoffeeOverview()
 }
-
-
