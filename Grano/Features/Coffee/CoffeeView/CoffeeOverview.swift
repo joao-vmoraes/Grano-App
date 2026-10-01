@@ -38,7 +38,8 @@ struct CoffeeOverview: View {
                         }
                     }
                     
-                } else {
+                }
+                else {
                     
                     List {
                         
