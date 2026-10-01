@@ -97,7 +97,7 @@ struct CoffeeInfo: View {
                 notes: ["frutadas"]
                 ),
             brew: Brew(
-                    name: "",
+                    name: "Prensa Francesa",
                     coffee: 02,
                     water: 04,
                     proportion: 5,
