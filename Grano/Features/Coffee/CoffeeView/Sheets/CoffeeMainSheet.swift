@@ -19,8 +19,10 @@ struct CoffeeMainSheet: View {
     @State var cups: Int = 1
     @State var stars: Double = 3
     @State var page: Int = 1
+    @State var selectedGram: Int = 13
     @State var selectedIngredients: Set<String> = []
-
+    @State var selectedWater: Int = 200
+    @State var brewName: String? = nil
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -28,6 +30,20 @@ struct CoffeeMainSheet: View {
     func salvarCoffee() {
         guard let selectedBean else { return }
 
+        // Cria uma receita própria para este café. ( codex )
+        let brewUtilizado = selectedBrew.map { brew in
+            Brew(
+                recomended: brew.recomended,
+                name: brew.name,
+                coffee: selectedGram ?? brew.coffee,
+                water: selectedWater ?? brew.water,
+                proportion: brew.proportion,
+                steps: brew.steps.map { step in
+                    Step(name: step.name, timer: step.timer, info: step.info)
+                }
+            )
+        }
+        // salvar café
         let coffee = Coffee(
             name: name,
             info: description,
@@ -37,8 +53,14 @@ struct CoffeeMainSheet: View {
             photoData: photoData,
             stars: stars,
             bean: selectedBean,
-            brew: selectedBrew
+            brew: brewUtilizado
         )
+        
+        // logica de retirar do grao quantidade utilizada
+        coffee.bean.currentGram -= selectedGram
+        if coffee.bean.currentGram < 0 {
+            coffee.bean.currentGram = 0
+        }
 
         modelContext.insert(coffee)
         try? modelContext.save()
@@ -62,7 +84,13 @@ struct CoffeeMainSheet: View {
                     page: $page
                 )
             case 3:
-                CoffeeBrew(selectedBrew: $selectedBrew, page: $page)
+                CoffeeBrew(
+                    selectedBrew: $selectedBrew,
+                    page: $page,
+                    selectedGram: $selectedGram,
+                    selectedWater: $selectedWater,
+                    brewName: $brewName
+                )
             case 4:
                 CoffeeRating(
                     cups: $cups,
