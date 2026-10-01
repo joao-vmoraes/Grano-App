@@ -11,7 +11,7 @@ import UIKit
 
 @Observable
 final class StepTimerViewModel {
-    
+
     private let countdownSoundID: SystemSoundID = 1000
     private let hapticGenerator = UINotificationFeedbackGenerator()
 
@@ -28,10 +28,12 @@ final class StepTimerViewModel {
         steps[currentIndex]
     }
 
-    /// Progresso (0 a 1) dentro da etapa atual, para uma barra/anel de progresso
     var progress: Double {
         guard currentStep.timer > 0 else { return 1 }
-        return 1 - (Double(remainingTime) / Double(currentStep.timer))
+
+        return 1 - (
+            Double(remainingTime) / Double(currentStep.timer)
+        )
     }
 
     init(steps: [Step]) {
@@ -40,11 +42,15 @@ final class StepTimerViewModel {
     }
 
     func start() {
-        guard !isFinished else { return }
+        guard !isFinished, !isRunning else { return }
+
         isRunning = true
         hapticGenerator.prepare()
 
-        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+        timer = Timer.scheduledTimer(
+            withTimeInterval: 1,
+            repeats: true
+        ) { [weak self] _ in
             self?.tick()
         }
     }
@@ -76,29 +82,30 @@ final class StepTimerViewModel {
             advance()
             return
         }
+
         remainingTime -= 1
-        
+
         if remainingTime < 3 {
             playCountdownSound()
             triggerHaptic()
-
         }
     }
 
     private func playCountdownSound() {
-        AudioServicesPlaySystemSound(countdownSoundID)}
-    
+        AudioServicesPlaySystemSound(countdownSoundID)
+    }
+
     private func triggerHaptic() {
         hapticGenerator.notificationOccurred(.warning)
-
     }
 
     private func advance() {
+        pause()
+
         if currentIndex + 1 < steps.count {
             currentIndex += 1
             remainingTime = steps[currentIndex].timer
         } else {
-            pause()
             isFinished = true
         }
     }

@@ -48,9 +48,9 @@ struct BrewTagsList: View {
             HStack {
                 Image(systemName: "chart.pie")
                 
-                Text("1:\(Int(brew.proportion))")
+                Text(String(format: "%.2f", brew.proportion))
                     .font(.caption)
-                    .lineLimit(1)
+                    .lineLimit(2)
                     .fixedSize(horizontal: true, vertical: false)
             }
             .padding(.horizontal, 9)

@@ -13,29 +13,18 @@ struct FinishedCoffee: View {
             Image(systemName: "cup.and.heat.waves.fill")
                 .font(.system(size: 52))
                 .foregroundStyle(.accent)
-            
+
             Text("Pronto!")
                 .font(.largeTitle.bold())
-            
-            Text("Seu café está pronto para servir.")
+
+            Text("Seu café está pronto para servir. \n Faça o registro dele na aba de Cafés!")
                 .font(.title3)
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.center)
-            
-            NavigationLink(destination:
-                            BrewOverview()) { Text("Voltar para tela de preparo")
-            }
-                            .frame(maxWidth: 340)
-                            .buttonStyle(.glassProminent)
-                            .controlSize(.extraLarge)
-                            .tint(.accent)
-                            .padding(.bottom)
-            
         }
+        .padding(24)
     }
 }
-
-
 
 #Preview {
     FinishedCoffee()
