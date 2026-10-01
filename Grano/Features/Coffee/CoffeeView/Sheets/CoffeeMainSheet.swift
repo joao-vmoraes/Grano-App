@@ -21,8 +21,8 @@ struct CoffeeMainSheet: View {
     @State var page: Int = 1
     @State var selectedGram: Int? = 13
     @State var selectedIngredients: Set<String> = []
-    @State var selectedWater: Int? = 200
-    @State var brewName: String? = ""
+    @State var selectedWater: Int? = nil
+    @State var brewName: String? = nil
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -36,7 +36,7 @@ struct CoffeeMainSheet: View {
                 recomended: brew.recomended,
                 name: brew.name,
                 coffee: selectedGram ?? brew.coffee,
-                water: brew.water,
+                water: selectedWater ?? brew.water,
                 proportion: brew.proportion,
                 steps: brew.steps.map { step in
                     Step(name: step.name, timer: step.timer, info: step.info)

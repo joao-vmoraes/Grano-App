@@ -21,7 +21,7 @@ struct CoffeeBrew: View {
                 .scaledToFit()
                 .frame(width: 72, height: 72)
                 .padding(.bottom, 25)
-
+            //campo de metodo de preparo
             Form {
                 Section {
 
@@ -42,12 +42,26 @@ struct CoffeeBrew: View {
 
                 Section("Quantidades utilizadas") {
 
+                    //campo de cafe
                     HStack {
                         Text("Gramas de Café")
 
                         TextField(
                             "Gramas de café",
                             value: $selectedGram,
+                            format: .number
+                        )
+                        .keyboardType(.numberPad)
+                        .multilineTextAlignment(.trailing)
+                    }
+                    
+                    //campo de agua
+                    HStack {
+                        Text("Ml de água")
+
+                        TextField(
+                            "Gramas de café",
+                            value: $selectedWater,
                             format: .number
                         )
                         .keyboardType(.numberPad)
