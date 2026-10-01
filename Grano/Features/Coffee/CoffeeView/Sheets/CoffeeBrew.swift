@@ -10,8 +10,8 @@ import SwiftUI
 struct CoffeeBrew: View {
     @Binding var selectedBrew: Brew?
     @Binding var page: Int
-    @Binding var selectedGram: Int?
-    @Binding var selectedWater: Int?
+    @Binding var selectedGram: Int
+    @Binding var selectedWater: Int
     @Binding var brewName: String?
 
     var body: some View {
@@ -27,8 +27,8 @@ struct CoffeeBrew: View {
 
                     BrewsList(selectedBrew: $selectedBrew)
                         .onChange(of: selectedBrew) { _, brew in
-                            selectedGram = brew?.coffee
-                            selectedWater = brew?.water
+                            selectedGram = brew!.coffee
+                            selectedWater = brew!.water
                         }
 
                 } header: {
@@ -55,7 +55,7 @@ struct CoffeeBrew: View {
                         .keyboardType(.numberPad)
                         .multilineTextAlignment(.trailing)
                     }
-                    
+
                     //campo de agua
                     HStack {
                         Text("Ml de água")
@@ -76,6 +76,10 @@ struct CoffeeBrew: View {
                 .presentationDetents([.fraction(0.9)])
 
             NextButton(isDisable: false, action: { page += 1 })
+                .disabled(
+                    selectedGram <= 0 || selectedWater <= 0
+                        || selectedWater >= 2000
+                )
 
         }
         .padding(.top, 100)

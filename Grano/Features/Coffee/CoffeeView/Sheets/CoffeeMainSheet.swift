@@ -19,9 +19,9 @@ struct CoffeeMainSheet: View {
     @State var cups: Int = 1
     @State var stars: Double = 3
     @State var page: Int = 1
-    @State var selectedGram: Int? = 13
+    @State var selectedGram: Int = 13
     @State var selectedIngredients: Set<String> = []
-    @State var selectedWater: Int? = 200
+    @State var selectedWater: Int = 200
     @State var brewName: String? = nil
 
     @Environment(\.modelContext) private var modelContext
@@ -57,7 +57,7 @@ struct CoffeeMainSheet: View {
         )
         
         // logica de retirar do grao quantidade utilizada
-        coffee.bean.currentGram -= selectedGram!
+        coffee.bean.currentGram -= selectedGram
         if coffee.bean.currentGram < 0 {
             coffee.bean.currentGram = 0
         }
