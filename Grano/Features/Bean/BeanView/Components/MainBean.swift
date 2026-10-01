@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct MainBean: View {
-    @State var bean: Bean
+    let bean: Bean
 
     var body: some View {
 
@@ -20,15 +20,21 @@ struct MainBean: View {
                 .cornerRadius(20)
                 .overlay(
                     HStack {
-                        Image("\(bean.photo ?? "packageExample")")
-                            .resizable()
-                            .frame(width: 130, height: 135)
+                        Group{
+                            if let data = bean.photo,
+                                   let uiImage = UIImage(data: data) {
+                                    Image(uiImage: uiImage)
+                                        .resizable()
+                                        .scaledToFill()
+                                } else {
+                                    Image(.packageDefault)
+                                        .resizable()
+                                        .scaledToFill()
+                                }
+                        }
+                        .frame(width: 160, height: 170)
                             .cornerRadius(20)
-                        //                                    .padding(20)
 
-                        //                                Spacer()
-
-                        // INFOS DO GRAO
 
                         VStack {
                             VStack {
@@ -47,16 +53,29 @@ struct MainBean: View {
                             //                                    Spacer()
 
                             HStack {
-                                Image("beanEmoji")
+                                Image("beanDefault")
                                     .resizable()
                                     .frame(width: 40, height: 40)
 
                                 Spacer()
-
-                                Text("\(bean.currentGram)/\(bean.initialGram)g")
-                                    .font(.title3)
-                                    .fontWeight(.bold)
-                                    .fontDesign(.serif)
+                                
+                                // Adiciona logica de g e Kg na View
+                                if bean.initialGram < 1000{
+                                    Text("\(bean.currentGram)/\(bean.initialGram)g")
+                                        .font(.title3)
+                                        .fontWeight(.bold)
+                                        .fontDesign(.serif)
+                                } else if bean.currentGram >= 1000{
+                                    Text("\(String(format: "%.1f", Double(bean.currentGram) / 1000))kg/\(String(format: "%.1f", Double(bean.initialGram) / 1000))kg")
+                                        .font(.title3)
+                                        .fontWeight(.bold)
+                                        .fontDesign(.serif)
+                                } else {
+                                    Text("\(bean.currentGram)g/\(String(format: "%.1f", Double(bean.initialGram) / 1000))kg")
+                                        .font(.title3)
+                                        .fontWeight(.bold)
+                                        .fontDesign(.serif)
+                                }
 
                             }
                             .padding()
@@ -84,8 +103,8 @@ struct MainBean: View {
             name: "Morango chocolatado",
             brand: "Versado",
             info: "Muito top",
-            initialGram: 200,
-            currentGram: 130,
+            initialGram: 1600,
+            currentGram: 1300,
             roast: "Média",
             grind: "Moído",
             notes: ["Chocolate", "Rosas"]

@@ -6,6 +6,7 @@
 //
 
 import SwiftData
+import SwiftUI
 
 enum Roast: String, CaseIterable {
     case clara = "Torra Clara"
@@ -28,18 +29,6 @@ enum Notes: String, CaseIterable {
     case especiarias = "Especiarias"
     case citricas = "Cítricas"
     
-//    var selected: Bool {
-//        switch self {
-//        case .frutadas: return false
-//        case .doces: return false
-//        case .florais:  return false
-//        case .castanhaSementes: return false
-//        case .achocolatadas: return false
-//        case .herbais: return false
-//        case .especiarias: return false
-//        case .citricas: return false
-//        }
-//    }
 }
 
 @Model
@@ -47,7 +36,9 @@ class Bean: Hashable, Identifiable {
     var name: String
     var brand: String
     var info: String?
-    var photo: String?
+    
+    @Attribute(.externalStorage)
+    var photo: Data?
     
     var initialGram: Int
     var currentGram: Int
@@ -62,7 +53,8 @@ class Bean: Hashable, Identifiable {
         name: String,
         brand: String,
         info: String?,
-        photo: String? = "packageDefault",
+        
+        photo: Data? = nil,
         
         initialGram: Int,
         currentGram: Int,
