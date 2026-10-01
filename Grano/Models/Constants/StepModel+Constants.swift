@@ -10,7 +10,7 @@
             Step(
                 name: "Preparar o filtro",
                 timer: 30,
-                info: "Coloque o filtro no V60 e enxágue com água quente. Isso ajuda a remover o gosto de papel e aquece o equipamento. Descarte a água."
+                info: "Coloque o filtro no V60 e enxágue com água quente. Isso ajuda a remover o gosto de papel e aquece o equipamento. Descarte a água.",
             ),
             Step(
                 name: "Adicionar café",

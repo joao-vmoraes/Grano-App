@@ -12,35 +12,72 @@ struct BrewMethodDetails: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                
-                Text(brew.name)
-                    .font(
-                        .system(
-                            size: 30,
-                            weight: .bold,
-                            design: .serif
+            VStack(alignment: .leading, spacing: 32) {
+                VStack(spacing: 10) {
+                    Text(brew.name)
+                        .font(
+                            .system(
+                                size: 34,
+                                weight: .bold,
+                                design: .serif
+                            )
                         )
-                    )
-                    .frame(maxWidth: .infinity)
-                    .multilineTextAlignment(.center)
-                    .padding(.top, 50)
-                
-                Text("Sobre o método")
-                    .font(.headline)
-                
-                Text("")
-                    .font(.body)
-                    .foregroundStyle(.primary)
-                
-                Spacer()
+
+                    Text("SOBRE O MÉTODO")
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                        .tracking(1.5)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.top, 40)
+
+                if let details = brew.details {
+                    let paragraphs = details
+                        .components(separatedBy: "\n\n")
+
+                    VStack(alignment: .leading, spacing: 24) {
+                        ForEach(
+                            Array(paragraphs.dropLast()),
+                            id: \.self
+                        ) { paragraph in
+                            Text(paragraph)
+                                .font(.body)
+                                .foregroundStyle(.primary)
+                                .lineSpacing(6)
+                        }
+
+                        if let lastParagraph = paragraphs.last {
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack(spacing: 10) {
+                                    Image(systemName: "person.2")
+                                        .font(.subheadline)
+
+                                    Text("Para quem é?")
+                                        .font(.headline)
+                                }
+
+                                Text(
+                                    lastParagraph.replacingOccurrences(
+                                        of: "Para quem é: ",
+                                        with: ""
+                                    )
+                                )
+                                .font(.body)
+                                .foregroundStyle(.secondary)
+                                .lineSpacing(6)
+                            }
+                            .padding(.top, 8)
+
+                            Divider()
+                                .padding(.top, 4)
+                        }
+                    }
+                }
             }
-            .padding(24)
+            .padding(.horizontal, 28)
+            .padding(.bottom, 40)
         }
-        .frame(
-            maxWidth: .infinity,
-            maxHeight: .infinity
-        )
         .background(Color(.systemGray6))
         .ignoresSafeArea()
     }

@@ -82,7 +82,7 @@ struct BrewInfo: View {
         }
         .sheet(isPresented: $showBrewDetails) {
             BrewMethodDetails(brew: brew)
-                .presentationDetents([.medium, .large])
+                .presentationDetents([.fraction(0.7)])
                 .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showTimer) {
@@ -95,6 +95,6 @@ struct BrewInfo: View {
 
 #Preview {
     BrewInfo(
-        brew: Brew.V60Brew
+        brew: Brew.AeropressBrew
     )
 }
