@@ -28,6 +28,7 @@ struct CoffeeBrew: View {
                     BrewsList(selectedBrew: $selectedBrew)
                         .onChange(of: selectedBrew) { _, brew in
                             selectedGram = brew?.coffee
+                            selectedWater = brew?.water
                         }
 
                 } header: {
@@ -60,7 +61,7 @@ struct CoffeeBrew: View {
                         Text("Ml de água")
 
                         TextField(
-                            "Gramas de café",
+                            "Ml de água",
                             value: $selectedWater,
                             format: .number
                         )

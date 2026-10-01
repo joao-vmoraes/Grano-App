@@ -21,7 +21,7 @@ struct CoffeeMainSheet: View {
     @State var page: Int = 1
     @State var selectedGram: Int? = 13
     @State var selectedIngredients: Set<String> = []
-    @State var selectedWater: Int? = nil
+    @State var selectedWater: Int? = 200
     @State var brewName: String? = nil
 
     @Environment(\.modelContext) private var modelContext
