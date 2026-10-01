@@ -35,8 +35,8 @@ struct CoffeeMainSheet: View {
             Brew(
                 recomended: brew.recomended,
                 name: brew.name,
-                coffee: selectedGram ?? brew.coffee,
-                water: selectedWater ?? brew.water,
+                coffee: selectedGram,
+                water: selectedWater,
                 proportion: brew.proportion,
                 steps: brew.steps.map { step in
                     Step(name: step.name, timer: step.timer, info: step.info)
