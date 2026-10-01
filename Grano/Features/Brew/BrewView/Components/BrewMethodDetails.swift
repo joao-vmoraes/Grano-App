@@ -8,11 +8,46 @@
 import SwiftUI
 
 struct BrewMethodDetails: View {
+    let brew: Brew
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                
+                Text(brew.name)
+                    .font(
+                        .system(
+                            size: 30,
+                            weight: .bold,
+                            design: .serif
+                        )
+                    )
+                    .frame(maxWidth: .infinity)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 50)
+                
+                Text("Sobre o método")
+                    .font(.headline)
+                
+                Text("")
+                    .font(.body)
+                    .foregroundStyle(.primary)
+                
+                Spacer()
+            }
+            .padding(24)
+        }
+        .frame(
+            maxWidth: .infinity,
+            maxHeight: .infinity
+        )
+        .background(Color(.systemGray6))
+        .ignoresSafeArea()
     }
 }
 
 #Preview {
-    BrewMethodDetails()
+    BrewMethodDetails(
+        brew: Brew.V60Brew
+    )
 }
