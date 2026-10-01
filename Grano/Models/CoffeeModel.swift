@@ -8,6 +8,13 @@
 import Foundation
 import SwiftData
 
+enum CoffeeDateGroup {
+    case today
+    case thisWeek
+    case lastMonth
+    case older
+}
+
 enum FlavorIssue: String {
     case tooBitter = "Muito amargo"
     case tooAcidic = "Muito ácido"
@@ -43,6 +50,8 @@ class Coffee {
     var brew: Brew?
     var ingredients: [String] = []
 
+    var dateCreated: Date
+
     
     init(name: String,
          info: String? = "",
@@ -52,7 +61,8 @@ class Coffee {
          photoData: Data? = nil,
          stars: Double,
          bean: Bean,
-         brew: Brew? = nil) {
+         brew: Brew? = nil,
+         dateCreated: Date = Date()) {
         self.name = name
         self.info = info
         self.cup = cup
@@ -62,5 +72,6 @@ class Coffee {
         self.stars = stars
         self.bean = bean
         self.brew = brew
+        self.dateCreated = dateCreated
     }
 }

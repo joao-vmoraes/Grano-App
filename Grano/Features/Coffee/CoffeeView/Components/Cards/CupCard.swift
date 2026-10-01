@@ -6,14 +6,20 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct CupCard: View {
+    @Query private var coffees: [Coffee]
+    private var todayCoffees: [Coffee] {
+        coffees.filter {
+            Calendar.current.isDateInToday($0.dateCreated)
+        }
+    }
     var body: some View {
         
         ZStack (alignment: .leading){
             
-            RoundedRectangle(cornerRadius: 20) //modificador ja interno de borda
-                .foregroundStyle(Color.accent)
+            RoundedRectangle(cornerRadius: 20)                 .foregroundStyle(Color.accent)
             
             VStack (alignment: .leading, spacing: 10){
                 
@@ -24,7 +30,7 @@ struct CupCard: View {
 
                     Spacer()
                     
-                    Text("02")
+                    Text("\(todayCoffees.count)")
                         .foregroundStyle(Color.white)
                         .fontDesign(.serif)
                         .font(.title)
