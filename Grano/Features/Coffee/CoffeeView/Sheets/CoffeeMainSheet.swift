@@ -62,7 +62,7 @@ struct CoffeeMainSheet: View {
                     page: $page
                 )
             case 3:
-                CoffeeBrew(selectedBrew: $selectedBrew, page: $page)
+                CoffeeBrew(selectedBrew: $selectedBrew, page: $page, teste: "")
             case 4:
                 CoffeeRating(
                     cups: $cups,

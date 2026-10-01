@@ -10,6 +10,7 @@ import SwiftUI
 struct CoffeeBrew: View {
     @Binding var selectedBrew: Brew?
     @Binding var page: Int
+    @State var teste: String
 
     var body: some View {
         VStack {
@@ -33,7 +34,23 @@ struct CoffeeBrew: View {
                         .padding(.bottom, 20)
                 }
                 .listRowBackground(Color.white)
+                
+                
+                Section("Quantidades utilizadas") {
+                
+                    HStack {
+                        Text("Gramas de Café")
+
+                        TextField("sdaSDdas".lowercased(), text: $teste)
+                            .multilineTextAlignment(.trailing)
+                    }
+                }
             }
+            
+            
+            Spacer()
+
+            
             .presentationDetents([.fraction(0.9)])
 
             NextButton(isDisable: false, action: { page += 1 })
@@ -47,5 +64,5 @@ struct CoffeeBrew: View {
 }
 
 #Preview {
-    CoffeeBrew(selectedBrew: .constant(nil), page: .constant(5))
+    CoffeeBrew(selectedBrew: .constant(nil), page: .constant(5), teste: "")
 }
