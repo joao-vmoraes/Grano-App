@@ -30,7 +30,7 @@ struct CoffeeMainSheet: View {
     func salvarCoffee() {
         guard let selectedBean else { return }
 
-        // Cria uma receita própria para este café.
+        // Cria uma receita própria para este café. ( codex )
         let brewUtilizado = selectedBrew.map { brew in
             Brew(
                 recomended: brew.recomended,
@@ -43,7 +43,7 @@ struct CoffeeMainSheet: View {
                 }
             )
         }
-
+        // salvar café
         let coffee = Coffee(
             name: name,
             info: description,
@@ -55,6 +55,12 @@ struct CoffeeMainSheet: View {
             bean: selectedBean,
             brew: brewUtilizado
         )
+        
+        // logica de retirar do grao quantidade utilizada
+        coffee.bean.currentGram -= selectedGram!
+        if coffee.bean.currentGram < 0 {
+            coffee.bean.currentGram = 0
+        }
 
         modelContext.insert(coffee)
         try? modelContext.save()
