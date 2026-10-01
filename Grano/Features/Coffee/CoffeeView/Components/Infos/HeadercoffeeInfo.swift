@@ -13,21 +13,30 @@ struct HeadercoffeeInfo: View {
     
     var body: some View {
         
-        VStack (spacing: 10){
+        VStack(spacing: 10) {
             
-            Image(coffee.photo ?? "coffeecup")
-                .resizable()
-                .frame(width: 150, height: 145)
-                .padding()
-                .background(.quinary)
-                .cornerRadius(20)
+            Group {
+                if let data = coffee.photoData, let uiImage = UIImage(data: data) {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    Image(coffee.photo ?? "coffeecup")
+                        .resizable()
+                        .scaledToFill()
+                }
+            }
+            .frame(width: 150, height: 160)
+            .clipped()
+//            .background(.quinary)
+            .cornerRadius(20)
             
             Text(coffee.name)
                 .fontDesign(.serif)
                 .font(.title)
                 .fontWeight(.semibold)
             
-            Rating(rating: 4)
+            Rating(rating: coffee.stars)
         }
     }
 }

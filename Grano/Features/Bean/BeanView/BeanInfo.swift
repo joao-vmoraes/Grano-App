@@ -8,17 +8,27 @@
 import SwiftUI
 
 struct BeanInfo: View {
-    @State var bean: Bean
+    let bean: Bean
 
     var body: some View {
         ScrollView {
             VStack {
                 VStack(spacing: 10) {
-                    Image("\(bean.photo ?? "packageExample")")
-                        .resizable()
-                        .frame(width: 150, height: 145)
-                        .padding()
-                        .background(.quinary)
+                    Group{
+                        if let data = bean.photo,
+                               let uiImage = UIImage(data: data) {
+                                Image(uiImage: uiImage)
+                                    .resizable()
+                                    .scaledToFill()
+                            } else {
+                                Image(.packageDefault)
+                                    .resizable()
+                                    .scaledToFill()
+                            }
+                    }
+                        .frame(width: 150, height: 160)
+                        .clipped()
+//                        .background(.quinary)
                         .cornerRadius(20)
 
                     Text("\(bean.brand)")

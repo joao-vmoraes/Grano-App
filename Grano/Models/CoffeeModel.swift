@@ -5,7 +5,15 @@
 //  Created by Luísa Simões on 15/09/26.
 //
 
+import Foundation
 import SwiftData
+
+enum CoffeeDateGroup {
+    case today
+    case thisWeek
+    case lastMonth
+    case older
+}
 
 enum FlavorIssue: String {
     case tooBitter = "Muito amargo"
@@ -36,24 +44,34 @@ class Coffee {
     var info: String?
     var cup: Int?
     var photo: String? = "cupDefault"
+    @Attribute(.externalStorage) var photoData: Data?
     var stars: Double
     var bean: Bean
     var brew: Brew?
+    var ingredients: [String] = []
+
+    var dateCreated: Date
+
     
     init(name: String,
          info: String? = "",
          cup: Int? = nil,
          photo: String?,
+         ingredients: [String] = [],
+         photoData: Data? = nil,
          stars: Double,
          bean: Bean,
-         brew: Brew? = nil) {
+         brew: Brew? = nil,
+         dateCreated: Date = Date()) {
         self.name = name
         self.info = info
         self.cup = cup
         self.photo = photo
+        self.ingredients = ingredients
+        self.photoData = photoData
         self.stars = stars
         self.bean = bean
         self.brew = brew
+        self.dateCreated = dateCreated
     }
 }
-
