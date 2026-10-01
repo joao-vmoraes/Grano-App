@@ -53,7 +53,7 @@ struct MainBean: View {
                             //                                    Spacer()
 
                             HStack {
-                                Image("beanEmoji")
+                                Image("beanDefault")
                                     .resizable()
                                     .frame(width: 40, height: 40)
 
