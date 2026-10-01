@@ -97,11 +97,12 @@ struct CoffeeInfo: View {
                 notes: ["frutadas"]
             ),
             brew: Brew(
-                name: "",
-                coffee: 02,
-                water: 04,
-                proportion: 5,
-                steps: [Step(name: "", timer: 4, info: "")]
+                    name: "Prensa Francesa",
+                    coffee: 02,
+                    water: 04,
+                    proportion: 5,
+                    steps: [Step(name: "", timer: 4, info: "")]
+                
             )
         )
     )
