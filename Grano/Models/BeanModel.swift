@@ -5,10 +5,9 @@
 //  Created by Luísa Simões on 15/09/26.
 //
 
-import Foundation
 import SwiftData
 
-enum Roast : String, CaseIterable {
+enum Roast: String, CaseIterable {
     case clara = "Torra Clara"
     case média = "Torra Média"
     case escura = "Torra Escura"
@@ -44,35 +43,35 @@ enum Notes: String, CaseIterable {
 }
 
 @Model
-class Bean : Hashable, Identifiable {
-    var name : String
-    var brand : String
-    var info : String?
-    var photo : String?
+class Bean: Hashable, Identifiable {
+    var name: String
+    var brand: String
+    var info: String?
+    var photo: String?
     
-    var initialGram : Int
-    var currentGram : Int
+    var initialGram: Int
+    var currentGram: Int
     
-    var stars : Double?
+    var stars: Double?
     
-    var roast : String
-    var grind : String
-    var notes : [String]
+    var roast: String
+    var grind: String
+    var notes: [String]
     
     init(
-        name : String,
-        brand : String,
-        info : String?,
-        photo : String? = "packageDefault",
+        name: String,
+        brand: String,
+        info: String?,
+        photo: String? = "packageDefault",
         
-        initialGram : Int,
-        currentGram : Int,
+        initialGram: Int,
+        currentGram: Int,
         
-        stars : Double? = nil,
+        stars: Double? = nil,
         
-        roast : String,
-        grind : String,
-        notes : [String]
+        roast: String,
+        grind: String,
+        notes: [String]
     ){
         self.name = name
         self.brand = brand

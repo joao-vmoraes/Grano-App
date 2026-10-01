@@ -5,12 +5,11 @@
 //  Created by Luísa Simões on 15/09/26.
 //
 
-import Foundation
 import SwiftData
 
 @Model
 class Brew {
-    var recomended : Bool
+    var recomended: Bool
     var name: String
     var coffee: Int
     var water: Int

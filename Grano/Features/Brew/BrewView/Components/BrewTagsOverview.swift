@@ -44,8 +44,7 @@ struct BrewTagsOverview: View {
                 Image(systemName: "chart.pie")
                     .font(.body)
                 
-                Text("1:\(Int(brew.proportion))")
-                    .font(.body)
+                Text(String(format: "%.2f", brew.proportion)) .font(.body)
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
             }

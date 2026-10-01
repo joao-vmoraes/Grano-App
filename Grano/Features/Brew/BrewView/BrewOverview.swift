@@ -17,31 +17,31 @@ struct BrewOverview: View {
             .font: UIFont(descriptor: descriptor, size: 34)
         ]
     }
-    
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Text("Selecione seu método de preparo!")
-                        .font(.body)
-                        .padding(.leading, 10)
-                        .foregroundStyle(.secondary)
-                        .bold()
-                    
-                    VStack(spacing: 20) {
-                        ForEach(Brew.brews) { brew in
-                            NavigationLink {
-                                BrewInfo(brew: brew)
-                            } label: {
-                                Brewlist(brew: brew)
-                            }
-                            .buttonStyle(.plain)
+            List {
+                Text("Selecione seu método de preparo!")
+                    .font(.system(size: 20))
+                    .foregroundStyle(.secondary)
+                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+
+                Section {
+                    ForEach(Brew.brews) { brew in
+                        NavigationLink {
+                            BrewInfo(brew: brew)
+                        } label: {
+                            BrewList(brew: brew)
                         }
+                        .buttonStyle(.plain)
+                        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 10))
                     }
                 }
-                .padding()
             }
+            .listSectionSpacing(.compact)
             .navigationTitle("Preparo")
+            .scrollContentBackground(.hidden)
             .background(
                 Color(.systemGroupedBackground)
                     .ignoresSafeArea()

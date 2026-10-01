@@ -4,6 +4,7 @@
 //
 // Created by Débora Lemos on 17/09/26.
 //
+
 import SwiftUI
 
 struct BeanUpdate: View {

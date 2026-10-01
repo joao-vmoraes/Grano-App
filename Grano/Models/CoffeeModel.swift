@@ -32,13 +32,13 @@ enum FlavorIssue: String {
 
 @Model
 class Coffee {
-    var name : String
-    var info : String?
-    var cup : Int?
-    var photo : String? = "cupDefault"
-    var stars : Double
-    var bean : Bean
-    var brew : Brew?
+    var name: String
+    var info: String?
+    var cup: Int?
+    var photo: String? = "cupDefault"
+    var stars: Double
+    var bean: Bean
+    var brew: Brew?
     
     init(name: String,
          info: String? = "",

@@ -26,7 +26,7 @@ struct CoffeeInfo: View {
                         BeanUsed(bean: coffee.bean)
                         
                         HStack{
-                            Tags_overview(bean: coffee.bean)
+                            TagsOverview(bean: coffee.bean)
                             
                            
                         }
@@ -97,7 +97,7 @@ struct CoffeeInfo: View {
                 notes: ["frutadas"]
                 ),
             brew: Brew(
-                    name: "",
+                    name: "Prensa Francesa",
                     coffee: 02,
                     water: 04,
                     proportion: 5,

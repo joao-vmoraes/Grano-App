@@ -2,7 +2,7 @@
 //  NextButton.swift
 //  Grano
 //
-//  Created by João vitor moraes de andrade on 16/09/26.
+//  Created by João Vitor Moraes de Andrade on 16/09/26.
 //
 
 import SwiftUI
