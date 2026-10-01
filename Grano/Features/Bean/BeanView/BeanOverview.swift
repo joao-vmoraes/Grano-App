@@ -27,7 +27,7 @@ struct BeanOverview: View {
     var body: some View {
         NavigationStack {
             Group {
-                if beans.isEmpty{
+                if beans.isEmpty {
                     ContentUnavailableView {
                         Label(
                             "Nenhum grão foi registrado",
@@ -36,9 +36,14 @@ struct BeanOverview: View {
                     } description: {
                         Text("Adicione seu primeiro grão!")
                     } actions: {
-                        Button("Adicionar grão") {
+                        Button {
                             showSheet = true
+                        } label: {
+                            Label("Adicionar grão", systemImage: "plus")
+                                .bold()
                         }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
                     }
                 }
                 else {
