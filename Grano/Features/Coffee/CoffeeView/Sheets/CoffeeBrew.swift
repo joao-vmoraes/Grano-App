@@ -10,7 +10,9 @@ import SwiftUI
 struct CoffeeBrew: View {
     @Binding var selectedBrew: Brew?
     @Binding var page: Int
-    @State var teste: String
+    @Binding var selectedGram: Int?
+    @Binding var selectedWater: Int?
+    @Binding var brewName: String?
 
     var body: some View {
         VStack {
@@ -24,6 +26,9 @@ struct CoffeeBrew: View {
                 Section {
 
                     BrewsList(selectedBrew: $selectedBrew)
+                        .onChange(of: selectedBrew) { _, brew in
+                            selectedGram = brew?.coffee
+                        }
 
                 } header: {
                     Text("Método de Preparo Utilizado")
@@ -34,24 +39,26 @@ struct CoffeeBrew: View {
                         .padding(.bottom, 20)
                 }
                 .listRowBackground(Color.white)
-                
-                
+
                 Section("Quantidades utilizadas") {
-                
+
                     HStack {
                         Text("Gramas de Café")
 
-                        TextField("sdaSDdas".lowercased(), text: $teste)
-                            .multilineTextAlignment(.trailing)
+                        TextField(
+                            "Gramas de café",
+                            value: $selectedGram,
+                            format: .number
+                        )
+                        .keyboardType(.numberPad)
+                        .multilineTextAlignment(.trailing)
                     }
                 }
             }
-            
-            
+
             Spacer()
 
-            
-            .presentationDetents([.fraction(0.9)])
+                .presentationDetents([.fraction(0.9)])
 
             NextButton(isDisable: false, action: { page += 1 })
 
@@ -64,5 +71,11 @@ struct CoffeeBrew: View {
 }
 
 #Preview {
-    CoffeeBrew(selectedBrew: .constant(nil), page: .constant(5), teste: "")
+    CoffeeBrew(
+        selectedBrew: .constant(nil),
+        page: .constant(5),
+        selectedGram: .constant(15),
+        selectedWater: .constant(200),
+        brewName: .constant("")
+    )
 }

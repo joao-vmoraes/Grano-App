@@ -19,14 +19,30 @@ struct CoffeeMainSheet: View {
     @State var cups: Int = 1
     @State var stars: Double = 3
     @State var page: Int = 1
+    @State var selectedGram: Int? = 13
     @State var selectedIngredients: Set<String> = []
-
+    @State var selectedWater: Int? = 200
+    @State var brewName: String? = ""
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
     func salvarCoffee() {
         guard let selectedBean else { return }
+
+        // Cria uma receita própria para este café.
+        let brewUtilizado = selectedBrew.map { brew in
+            Brew(
+                recomended: brew.recomended,
+                name: brew.name,
+                coffee: selectedGram ?? brew.coffee,
+                water: brew.water,
+                proportion: brew.proportion,
+                steps: brew.steps.map { step in
+                    Step(name: step.name, timer: step.timer, info: step.info)
+                }
+            )
+        }
 
         let coffee = Coffee(
             name: name,
@@ -37,7 +53,7 @@ struct CoffeeMainSheet: View {
             photoData: photoData,
             stars: stars,
             bean: selectedBean,
-            brew: selectedBrew
+            brew: brewUtilizado
         )
 
         modelContext.insert(coffee)
@@ -62,7 +78,13 @@ struct CoffeeMainSheet: View {
                     page: $page
                 )
             case 3:
-                CoffeeBrew(selectedBrew: $selectedBrew, page: $page, teste: "")
+                CoffeeBrew(
+                    selectedBrew: $selectedBrew,
+                    page: $page,
+                    selectedGram: $selectedGram,
+                    selectedWater: $selectedWater,
+                    brewName: $brewName
+                )
             case 4:
                 CoffeeRating(
                     cups: $cups,
