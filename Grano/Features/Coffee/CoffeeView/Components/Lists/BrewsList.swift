@@ -9,10 +9,17 @@ import SwiftUI
 
 struct BrewsList: View {
     @Binding var selectedBrew: Brew?
-    let defaultBrews = [Brew.V60Brew, Brew.ChemexBrew, Brew.PrensaFrancesaBrew]
+    let defaultBrews = [
+        Brew.V60Brew,
+        Brew.ChemexBrew,
+        Brew.PrensaFrancesaBrew,
+        Brew.AeropressBrew,
+        Brew.CleverDripperBrew,
+        Brew.KalitaWaveBrew,
+    ]
 
     var body: some View {
-        
+
         ForEach(defaultBrews, id: \.self) { brew in
             Button {
                 selectedBrew = brew
