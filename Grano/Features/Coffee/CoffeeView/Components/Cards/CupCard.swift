@@ -41,7 +41,7 @@ struct CupCard: View {
                     .font(.default)
                     .bold()
                 
-            } .padding(10)
+            } .padding(15)
         }
     }
 }

@@ -23,25 +23,25 @@ struct CoffeeOverview: View {
     var body: some View {
         NavigationStack {
             Group {
-                if coffees.isEmpty {
-                    
-                    ContentUnavailableView {
-                        Label(
-                            "Nenhum café registrado",
-                            systemImage: "cup.and.saucer"
-                        )
-                    } description: {
-                        Text("Adicione seu primeiro café!")
-                    } actions: {
-                        Button("Adicionar café") {
-                            showingAddCoffee = true
-                        }
-                    }
-                    
-                    .background(Color(.systemGroupedBackground))
-                }
+//                if coffees.isEmpty {
+//                    
+//                    ContentUnavailableView {
+//                        Label(
+//                            "Nenhum café registrado",
+//                            systemImage: "cup.and.saucer"
+//                        )
+//                    } description: {
+//                        Text("Adicione seu primeiro café!")
+//                    } actions: {
+//                        Button("Adicionar café") {
+//                            showingAddCoffee = true
+//                        }
+//                    }
+//                    
+//                    .background(Color(.systemGroupedBackground))
+//                }
 
-                else {
+//                else {
                     
                     List {
                         
@@ -96,7 +96,7 @@ struct CoffeeOverview: View {
                         }
                     }
                     .listSectionSpacing(.compact)
-                }
+//                }
             }
             .navigationTitle("Cafés")
             .navigationBarTitleDisplayMode(.large)
