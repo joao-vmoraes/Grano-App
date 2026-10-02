@@ -29,7 +29,8 @@ extension Brew {
             O método costuma resultar em uma bebida mais limpa e com maior definição das características do café. Moagem, ritmo de despejo e outras variáveis podem ser ajustados de acordo com o resultado desejado.
 
             Para quem é: para quem gosta de preparo manual, experimentação e de explorar as características do café.
-            """
+            """,
+            image: "v60"
         )
 
     static let ChemexBrew: Brew =
@@ -46,7 +47,8 @@ extension Brew {
             Seu formato permite preparar diferentes quantidades e favorece uma xícara em que as características do café aparecem com clareza. O resultado pode variar conforme o café e a forma de preparo.
 
             Para quem é: para quem aprecia bebidas limpas, gosta de métodos manuais e quer preparar mais de uma xícara.
-            """
+            """,
+            image: "chemex"
         )
 
     static let PrensaFrancesaBrew: Brew =
@@ -63,7 +65,8 @@ extension Brew {
             O filtro metálico permite a passagem de mais óleos e pequenas partículas, contribuindo para uma bebida com mais corpo e textura. É um método simples, com poucas etapas de preparo.
 
             Para quem é: para quem prefere uma bebida mais encorpada e procura um preparo simples.
-            """
+            """,
+            image: "frenchPress"
         )
 
     static let AeropressBrew: Brew =
@@ -80,7 +83,8 @@ extension Brew {
             O método permite variar moagem, tempo, temperatura, quantidade de água e pressão, produzindo resultados diferentes conforme o preparo. Não existe uma única receita que defina a AeroPress.
 
             Para quem é: para quem gosta de experimentar variáveis e adaptar o preparo ao café e ao resultado desejado.
-            """
+            """,
+            image: "aeropress"
         )
 
     static let KalitaWaveBrew: Brew =
@@ -97,7 +101,8 @@ extension Brew {
             Essa estrutura pode tornar a extração mais previsível e facilitar a repetição do preparo. Ainda assim, o resultado pode variar conforme o café, a moagem e a forma de despejo.
 
             Para quem é: para quem gosta de café filtrado e procura um método mais estável e fácil de repetir.
-            """
+            """,
+            image: "kalitaWave"
         )
 
     static let CleverDripperBrew: Brew =
@@ -114,6 +119,7 @@ extension Brew {
             Esse sistema permite controlar o tempo de contato antes da filtragem, resultando em um preparo simples e fácil de repetir. O filtro de papel também contribui para uma bebida com poucos sedimentos.
 
             Para quem é: para quem gosta da simplicidade da imersão, mas prefere uma bebida filtrada e um preparo fácil de repetir.
-            """
+            """,
+            image: "cleverDripper"
         )
 }
