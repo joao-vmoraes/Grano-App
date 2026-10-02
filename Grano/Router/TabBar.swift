@@ -10,13 +10,13 @@ import SwiftUI
 struct TabBar: View {
     var body: some View {
         TabView {
-            Tab("Coffee", systemImage: "cup.and.saucer") {
+            Tab("Café", systemImage: "cup.and.saucer") {
                 CoffeeOverview()
             }
-            Tab("Brew", systemImage: "timer") {
+            Tab("Preparo", systemImage: "timer") {
                 BrewOverview()
             }
-            Tab("Bean", systemImage: "bag") {
+            Tab("Grão", systemImage: "bag") {
                 BeanOverview()
             }
         }
