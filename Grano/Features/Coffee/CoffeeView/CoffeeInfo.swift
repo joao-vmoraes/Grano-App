@@ -69,7 +69,7 @@ struct CoffeeInfo: View {
                     Text("Xícaras servidas")
                         .padding(.leading)
                         .foregroundStyle(.secondary)
-//                    HowManyCups(coffee: coffee)
+                    HowManyCups(coffee: coffee)
                 
                 }
 
@@ -91,6 +91,7 @@ struct CoffeeInfo: View {
         coffee: Coffee(
             name: "nome",
             info: "",
+            cup: 4,
             photo: "packageExample",
             ingredients: ["Leite", "Canela", "Mel"],
             stars: 4.5,

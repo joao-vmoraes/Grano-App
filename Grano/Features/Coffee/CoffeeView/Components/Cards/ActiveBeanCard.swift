@@ -17,7 +17,7 @@ struct ActiveBeanCard: View {
 
             VStack {
                 VStack(spacing: 8) {
-                    HStack(alignment: .top) {
+                    HStack(alignment: .bottom) {
                         Image("packageDefaultWhite")
                             .resizable()
                             .scaledToFit()
@@ -29,18 +29,20 @@ struct ActiveBeanCard: View {
                         Spacer() // melhor para dinamizar largura do que os pontos fixos de 50 leading
                         
                         VStack(alignment: .trailing, spacing: 6) {
-                            Text(bean.name) 
+                            Text("Grão Ativo") 
                                 .font(UIDevice.current.isIPhoneSE ? .caption2 : .caption)
                                 .bold()
                                 .foregroundStyle(.black)
-                                .padding(.horizontal, 10)
+                                .padding(.horizontal, 5)
                                 .padding(.vertical, 5)
                                 .background(.white, in: Capsule())
+                                .padding(.bottom)
                             
                             Text("\(bean.currentGram)/\(bean.initialGram)g")
-                                .font(UIDevice.current.isIPhoneSE ? .headline : .title3)
+                                .font(UIDevice.current.isIPhoneSE ? .headline : .default)
                                 .fontDesign(.serif)
                                 .foregroundStyle(.white)
+                                .multilineTextAlignment(.leading)
                         }
                     }
                 }
@@ -51,7 +53,7 @@ struct ActiveBeanCard: View {
                 )
                 .tint(.green)
             }
-            .padding(10)
+            .padding(15)
         }
     }
 }
