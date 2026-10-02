@@ -55,7 +55,7 @@ struct AllBeansCard: View {
                         .padding(.top, 5)
                     
                     
-                        ProgressView(value: 1)
+                    ProgressView(value: Double(bean.currentGram)/Double(bean.initialGram))
                             .frame(width: 130)
                             .padding(.leading, 15)
                             
