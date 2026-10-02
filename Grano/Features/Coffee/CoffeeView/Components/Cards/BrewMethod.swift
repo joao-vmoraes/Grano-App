@@ -23,7 +23,7 @@ struct BrewMethod: View {
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .frame(width: 130)
-//                Image(brew.image)
+                
                 Image(systemName: "drop.fill")
                     .foregroundStyle(Color.black)
                     .font(.system(size: 29))
