@@ -71,15 +71,14 @@ struct BeanOverview: View {
                                 .foregroundStyle(.black)
                                 .textCase(.uppercase) // Remove o padrão de letras maiúsculas automáticas, se desejar
                             ) {
-                                ScrollView(.horizontal) {
-                                    HStack(spacing: 20) {
+                                ScrollView(.vertical) {
+                                    LazyVGrid(columns: Array(repeating: .init(.flexible(), spacing: 16.0), count: 2), spacing: 16.0) {
                                         ForEach(beans, id: \.self) { bean in
-                                            NavigationLink {
-                                                BeanInfo(bean: bean)
+                                            Button {
+                                                NavigationLink( destination: BeanInfo(bean: bean))
                                             } label: {
                                                 AllBeansCard(bean: bean)
                                             }
-                                            
                                         }
                                     }
                                 }
