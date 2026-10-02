@@ -39,11 +39,10 @@ struct BeanOverview: View {
                         Button {
                             showSheet = true
                         } label: {
-                            Label("Adicionar grão", systemImage: "plus")
-                                .bold()
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
+                            Label("Adicionar grão", systemImage: "")
+                                                        }
+//                        .buttonStyle(.borderedProminent)
+//                        .controlSize(.large)
                     }
                 }
                 else {

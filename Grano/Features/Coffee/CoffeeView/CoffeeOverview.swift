@@ -38,7 +38,9 @@ struct CoffeeOverview: View {
                         }
                     }
                     
+                    .background(Color(.systemGroupedBackground))
                 }
+
                 else {
                     
                     List {
