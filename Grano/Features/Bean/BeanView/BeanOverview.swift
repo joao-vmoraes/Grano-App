@@ -26,47 +26,68 @@ struct BeanOverview: View {
     
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 40) {
-                    
-                    VStack(alignment: .leading, spacing: 16) {
-                        
-                        if let coffe = coffees.last {
-                            Text("Grão Atual")
-                                .font(.title2)
-                                .fontDesign(.serif)
-                                .fontWeight(.semibold)
-                            Section{
-                                NavigationLink(destination: {
-                                    BeanInfo(bean: coffe.bean)
-                                }, label: {
-                                    MainBean(bean: coffe.bean)
-                                })
-                            }
-                        }
+            Group {
+                if beans.isEmpty {
+                    ContentUnavailableView {
+                        Label(
+                            "Nenhum grão foi registrado",
+                            systemImage: "bag"
+                        )
+                    } description: {
+                        Text("Adicione seu primeiro grão!")
+                    } actions: {
+                        Button {
+                            showSheet = true
+                        } label: {
+                            Label("Adicionar grão", systemImage: "")
+                                                        }
+//                        .buttonStyle(.borderedProminent)
+//                        .controlSize(.large)
                     }
-                    
-                    Section(header: Text("Seu Estoque")
-                        .font(.headline)
-                        .foregroundStyle(.black)
-                        .textCase(.uppercase) // Remove o padrão de letras maiúsculas automáticas, se desejar
-                    ) {
-                        ScrollView(.horizontal) {
-                            HStack(spacing: 20) {
-                                ForEach(beans, id: \.self) { bean in
-                                    NavigationLink {
-                                        BeanInfo(bean: bean)
-                                    } label: {
-                                        AllBeansCard(bean: bean)
+                }
+                else {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 40) {
+                            
+                            VStack(alignment: .leading, spacing: 16) {
+                                
+                                if let coffe = coffees.last {
+                                    Text("Grão Atual")
+                                        .font(.title2)
+                                        .fontDesign(.serif)
+                                        .fontWeight(.semibold)
+                                    Section{
+                                        NavigationLink(destination: {
+                                            BeanInfo(bean: coffe.bean)
+                                        }, label: {
+                                            MainBean(bean: coffe.bean)
+                                        })
                                     }
-                                    
+                                }
+                            }
+                            
+                            Section(header: Text("Seu Estoque")
+                                .font(.headline)
+                                .foregroundStyle(.black)
+                                .textCase(.uppercase) // Remove o padrão de letras maiúsculas automáticas, se desejar
+                            ) {
+                                ScrollView(.vertical) {
+                                    LazyVGrid(columns: Array(repeating: .init(.flexible(), spacing: 16.0), count: 2), spacing: 16.0) {
+                                        ForEach(beans, id: \.self) { bean in
+                                            NavigationLink{
+                                                BeanInfo(bean: bean)
+                                            }label: {
+                                                AllBeansCard(bean: bean)
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
+                        .padding(.horizontal, 32)
+                        .padding(.top, 20)
                     }
                 }
-                .padding(.horizontal, 32)
-                .padding(.top, 20)
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Grãos")

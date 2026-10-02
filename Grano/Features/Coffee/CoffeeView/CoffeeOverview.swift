@@ -22,62 +22,84 @@ struct CoffeeOverview: View {
     
     var body: some View {
         NavigationStack {
-            List {
-                HStack(spacing: 15) {
-                    CupCard()
-                        .containerRelativeFrame(.horizontal) { largura, _ in
-                            largura * 0.47
-                        }
+            Group {
+                if coffees.isEmpty {
                     
-                    ActiveBeanCard(
-                        bean: Bean(
-                            name: "Morango chocolatado",
-                            brand: "Versado",
-                            info: "Muito top",
-                            initialGram: 200,
-                            currentGram: 130,
-                            roast: "Média",
-                            grind: "Moído",
-                            notes: ["Chocolate", "Rosas"]
+                    ContentUnavailableView {
+                        Label(
+                            "Nenhum café registrado",
+                            systemImage: "cup.and.saucer"
                         )
-                    )
-                    .containerRelativeFrame(.horizontal) { largura, _ in
-                        largura * 0.47
+                    } description: {
+                        Text("Adicione seu primeiro café!")
+                    } actions: {
+                        Button("Adicionar café") {
+                            showingAddCoffee = true
+                        }
                     }
+                    
+                    .background(Color(.systemGroupedBackground))
                 }
-                .frame(height: 121)
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
-                
-        
-                if !todayCoffees.isEmpty {
-                    Section("Hoje") {
-                        coffeeRows(todayCoffees)
+
+                else {
+                    
+                    List {
+                        
+                        HStack(spacing: 15) {
+                            CupCard()
+                                .containerRelativeFrame(.horizontal) { largura, _ in
+                                    largura * 0.47
+                                }
+                            
+                            ActiveBeanCard(
+                                bean: Bean(
+                                    name: "Morango chocolatado",
+                                    brand: "Versado",
+                                    info: "Muito top",
+                                    initialGram: 200,
+                                    currentGram: 130,
+                                    roast: "Média",
+                                    grind: "Moído",
+                                    notes: ["Chocolate", "Rosas"]
+                                )
+                            )
+                            .containerRelativeFrame(.horizontal) { largura, _ in
+                                largura * 0.47
+                            }
+                        }
+                        .frame(height: 121)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                        
+                        if !todayCoffees.isEmpty {
+                            Section("Hoje") {
+                                coffeeRows(todayCoffees)
+                            }
+                        }
+                        
+                        if !thisWeekCoffees.isEmpty {
+                            Section("Esta semana") {
+                                coffeeRows(thisWeekCoffees)
+                            }
+                        }
+                        
+                        if !lastMonthCoffees.isEmpty {
+                            Section("Mês passado") {
+                                coffeeRows(lastMonthCoffees)
+                            }
+                        }
+                        
+                        if !olderCoffees.isEmpty {
+                            Section("Anteriormente") {
+                                coffeeRows(olderCoffees)
+                            }
+                        }
                     }
-                }
-                
-                if !thisWeekCoffees.isEmpty {
-                    Section("Esta semana") {
-                        coffeeRows(thisWeekCoffees)
-                    }
-                }
-                
-                if !lastMonthCoffees.isEmpty {
-                    Section("Mês passado") {
-                        coffeeRows(lastMonthCoffees)
-                    }
-                }
-                
-                if !olderCoffees.isEmpty {
-                    Section("Anteriormente") {
-                        coffeeRows(olderCoffees)
-                    }
+                    .listSectionSpacing(.compact)
                 }
             }
-            .listSectionSpacing(.compact)
             .navigationTitle("Cafés")
             .navigationBarTitleDisplayMode(.large)
-            
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
@@ -86,8 +108,8 @@ struct CoffeeOverview: View {
                         Image(systemName: "plus")
                     }
                 }
-            }
             
+            }
             .sheet(isPresented: $showingAddCoffee) {
                 CoffeeMainSheet()
             }

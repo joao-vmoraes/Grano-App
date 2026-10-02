@@ -23,7 +23,7 @@ struct HeadercoffeeInfo: View {
                 } else {
                     Image(coffee.photo ?? "coffeecup")
                         .resizable()
-                        .scaledToFill()
+                        .scaledToFit()
                 }
             }
             .frame(width: 150, height: 160)

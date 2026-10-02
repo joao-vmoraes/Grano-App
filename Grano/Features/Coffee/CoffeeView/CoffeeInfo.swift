@@ -64,6 +64,14 @@ struct CoffeeInfo: View {
                             .frame(maxWidth: .infinity)
                     }
                 }
+                
+                VStack(alignment: .leading, spacing: 15) {
+                    Text("Xícaras servidas")
+                        .padding(.leading)
+                        .foregroundStyle(.secondary)
+//                    HowManyCups(coffee: coffee)
+                
+                }
 
                 VStack(alignment: .leading) {
                     Text("Minhas considerações")

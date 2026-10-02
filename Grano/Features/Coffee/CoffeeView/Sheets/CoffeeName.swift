@@ -37,6 +37,7 @@ struct CoffeeName: View {
             NextButton(isDisable: false, action: { page += 1 })
 
         }
+        
         .padding(.top, 100)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(.systemGroupedBackground).ignoresSafeArea())

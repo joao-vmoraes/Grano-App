@@ -16,7 +16,7 @@ struct BeanDescription: View {
     
     var body: some View {
         VStack {
-            Image("infoImage")
+            Image("beanConversation")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 72, height: 72)
