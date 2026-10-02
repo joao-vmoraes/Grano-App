@@ -17,7 +17,8 @@ class Brew {
     var amount_steps: Int
     var steps: [Step]
     var details: String?
-    
+    var image: String?
+
     init(
         recomended: Bool = false,
         name: String,
@@ -25,8 +26,8 @@ class Brew {
         water: Int,
         proportion: Double,
         steps: [Step],
-        details: String? = nil
-
+        details: String? = nil,
+        image: String? = nil
     ) {
         self.recomended = recomended
         self.name = name
@@ -36,6 +37,6 @@ class Brew {
         self.steps = steps
         self.amount_steps = steps.count
         self.details = details
-        
+        self.image = image
     }
 }

@@ -44,9 +44,8 @@ struct CoffeeInfo: View {
                             WaterUsed(brew: brew)
                         }
                     }
-
                     VStack(alignment: .leading, spacing: 15) {
-                        Text("Método de Preparo")
+                        Text("Método de Preparo Grano")
                             .padding(.leading)
                             .foregroundStyle(.secondary)
                         BrewMethod(brew: brew)
