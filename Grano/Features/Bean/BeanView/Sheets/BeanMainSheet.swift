@@ -45,48 +45,60 @@ struct BeanMainSheet: View {
     @Environment(\.modelContext) var modelContext
 
     var body: some View {
+        NavigationStack {
+            Group {
+                switch page {
+                case 1:
+                    BeanName(
+                        beanName: $beanName,
+                        beanBrand: $beanBrand,
+                        grams: $grams,
+                        page: $page
+                    )
 
-            switch page {
-            case 1:
-                BeanName(
-                    beanName: $beanName,
-                    beanBrand: $beanBrand,
-                    grams: $grams,
-                    page: $page
-                )
+                case 2:
+                    BeanPhoto(
+                        page: $page,
+                        pickerItem: $pickerItem,
+                        pickerImage: $pickerImage
+                    )
 
-            case 2:
-                BeanPhoto(
-                    page: $page,
-                    pickerItem: $pickerItem,
-                    pickerImage: $pickerImage
-                )
+                case 3:
+                    BeanNotes(
+                        page: $page,
+                        selectedNote: $selectedNote
+                    )
 
-            case 3:
-                BeanNotes(
-                    page: $page,
-                    selectedNote: $selectedNote
-                )
-                
+                case 4:
+                    BeanRoast(
+                        page: $page,
+                        selectedRoast: $selectedRoast,
+                        selectedGrind: $selectedGrind
+                    )
 
-            case 4:
-                BeanRoast(
-                    page: $page,
-                    selectedRoast: $selectedRoast,
-                    selectedGrind: $selectedGrind
-                )
+                case 5:
+                    BeanDescription(
+                        page: $page,
+                        info: $info,
+                        onSave: salvarGrao
+                    )
 
-                
-            case 5:
-                BeanDescription(
-                    page: $page,
-                    info: $info,
-                    onSave: salvarGrao
-                )
-
-            default:
-                CoffeeMainSheet()
+                default:
+                    EmptyView()
+                }
             }
+            .toolbar {
+                if page > 1 {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button {
+                            page -= 1
+                        } label: {
+                            Image(systemName: "chevron.left")
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
