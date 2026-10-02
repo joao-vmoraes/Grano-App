@@ -108,6 +108,7 @@ struct CoffeeOverview: View {
                         Image(systemName: "plus")
                     }
                 }
+            
             }
             .sheet(isPresented: $showingAddCoffee) {
                 CoffeeMainSheet()

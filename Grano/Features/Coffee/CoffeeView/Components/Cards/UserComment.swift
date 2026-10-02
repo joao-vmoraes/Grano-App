@@ -20,7 +20,9 @@ struct UserComment: View {
             Text(coffee.info!)
                 .padding(20)
                 .multilineTextAlignment(.leading)
-                .frame(width: 355)
+                .containerRelativeFrame(.horizontal) { largura, _ in
+                    largura * 0.90
+                }
 //                .foregroundStyle(.white)
 //
                 .background(.quinary)

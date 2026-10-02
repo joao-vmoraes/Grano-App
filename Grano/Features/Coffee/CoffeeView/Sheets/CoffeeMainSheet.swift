@@ -72,41 +72,62 @@ struct CoffeeMainSheet: View {
     }
 
     var body: some View {
-        Group {
-            switch page {
-            case 1:
-                CoffeeName(page: $page, name: $name)
-            case 2:
-                CoffeeBean(
-                    selectedBean: $selectedBean,
-                    otherIngredients: $otherIngredients,
-                    selectedIngredients: $selectedIngredients,
-                    page: $page
-                )
-            case 3:
-                CoffeeBrew(
-                    selectedBrew: $selectedBrew,
-                    page: $page,
-                    selectedGram: $selectedGram,
-                    selectedWater: $selectedWater,
-                    brewName: $brewName
-                )
-            case 4:
-                CoffeeRating(
-                    cups: $cups,
-                    stars: $stars,
-                    description: $description,
-                    page: $page
-                )
-            case 5:
-                CoffeePhoto(
-                    photo: $photo,
-                    page: $page,
-                    photoData: $photoData,
-                    onSave: salvarCoffee
-                )
-            default:
-                EmptyView()
+        NavigationStack {
+            Group {
+                switch page {
+                case 1:
+                    CoffeeName(
+                        page: $page,
+                        name: $name
+                    )
+
+                case 2:
+                    CoffeeBean(
+                        selectedBean: $selectedBean,
+                        otherIngredients: $otherIngredients,
+                        selectedIngredients: $selectedIngredients,
+                        page: $page
+                    )
+
+                case 3:
+                    CoffeeBrew(
+                        selectedBrew: $selectedBrew,
+                        page: $page,
+                        selectedGram: $selectedGram,
+                        selectedWater: $selectedWater,
+                        brewName: $brewName
+                    )
+
+                case 4:
+                    CoffeeRating(
+                        cups: $cups,
+                        stars: $stars,
+                        description: $description,
+                        page: $page
+                    )
+
+                case 5:
+                    CoffeePhoto(
+                        photo: $photo,
+                        page: $page,
+                        photoData: $photoData,
+                        onSave: salvarCoffee
+                    )
+
+                default:
+                    EmptyView()
+                }
+            }
+            .toolbar {
+                if page > 1 {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button {
+                            page -= 1
+                        } label: {
+                            Image(systemName: "chevron.left")
+                        }
+                    }
+                }
             }
         }
     }
