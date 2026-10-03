@@ -8,44 +8,48 @@
 import SwiftUI
 
 struct BeanUpdateSheet: View {
-    @State var teste: Int = 0
-    
-    
+    @Environment(\.dismiss) private var dismiss
+    @State var gram: Int? = nil
+
     var body: some View {
-            
-            VStack{
-                Image("BeanSheetIcon")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 72, height: 72)
-                    .padding(.bottom, 25)
 
-                Form{
-                    Section {
-                        
-                        HStack{
-                            TextField(
-                                "Ml de água",
-                                value: $teste,
-                                format: .number
-                            )
-                        }
-                        
-                    } header: {
-                        Text("sdsds")
+        VStack {
+            Image("BeanSheetIcon")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 72, height: 72)
+                .padding(.bottom, 25)
+
+            Form {
+                Section {
+
+                    HStack {
+                        TextField(
+                            "\(gram ?? 100)g",
+                            value: $gram,
+                            format: .number
+                        )
                     }
-                    
-                }
-                .presentationDetents([.fraction(0.9)])
-                .presentationBackgroundInteraction(.automatic)
-            }
-            .padding(.top, 100)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color(.systemGroupedBackground).ignoresSafeArea())
-        }
-    }
 
+                } header: {
+                    Text("Adicione a Quantidade Atual")
+                }
+
+            }
+            NextButton(isDisable: false, action: { dismiss() })
+                .presentationDetents([.fraction(0.6)])
+                .presentationBackgroundInteraction(.automatic)
+        }
+        .padding(.top, 100)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+    }
+}
 
 #Preview {
-    BeanUpdateSheet()
+    Color(.systemGroupedBackground)
+        .ignoresSafeArea()
+        .sheet(isPresented: .constant(true)) {
+            BeanUpdateSheet()
+        }
 }
