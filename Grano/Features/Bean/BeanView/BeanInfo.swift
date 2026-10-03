@@ -40,7 +40,6 @@ struct BeanInfo: View {
                         .font(.title)
                     
                     // Colocar estrelas nesse campo
-                    Rating(rating: 4.0)
 
                     // Colocar notas do grão nesse campo
                     TagsOverview(bean: bean)
@@ -66,7 +65,7 @@ struct BeanInfo: View {
                     }
                 }
             }
-            .navigationTitle("Ola")
+            .navigationTitle("\(bean.name)")
         }
     }
 }
