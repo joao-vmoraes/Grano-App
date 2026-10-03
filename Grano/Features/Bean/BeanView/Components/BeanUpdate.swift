@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct BeanUpdate: View {
-    @State var showingSheet: Bool = false
+    @State var showingSheet: Bool = true
     var bean: Bean
     
     var body: some View {

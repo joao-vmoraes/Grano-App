@@ -8,8 +8,10 @@
 import SwiftUI
 
 struct BeanUpdateSheet: View {
+    @State var teste: Int = 0
+    
+    
     var body: some View {
-        NavigationStack {
             
             VStack{
                 Image("BeanSheetIcon")
@@ -19,12 +21,30 @@ struct BeanUpdateSheet: View {
                     .padding(.bottom, 25)
 
                 Form{
+                    Section {
+                        
+                        HStack{
+                            TextField(
+                                "Ml de água",
+                                value: $teste,
+                                format: .number
+                            )
+                        }
+                        
+                    } header: {
+                        Text("sdsds")
+                    }
                     
                 }
+                .presentationDetents([.fraction(0.9)])
+                .presentationBackgroundInteraction(.automatic)
             }
+            .padding(.top, 100)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color(.systemGroupedBackground).ignoresSafeArea())
         }
     }
-}
+
 
 #Preview {
     BeanUpdateSheet()
