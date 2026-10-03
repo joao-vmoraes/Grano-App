@@ -9,8 +9,8 @@ import SwiftUI
 
 struct BeanUpdate: View {
     @State var showingSheet: Bool = true
-    var bean: Bean
-    
+    @Bindable var bean: Bean
+
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 20)
@@ -21,8 +21,7 @@ struct BeanUpdate: View {
                     Spacer()
                     Button {
                         showingSheet.toggle()
-                    }
-                    label: {
+                    } label: {
                         HStack {
                             Image(systemName: "arrow.triangle.2.circlepath")
                             Text("Repor Pacote")
@@ -35,39 +34,38 @@ struct BeanUpdate: View {
                         )
                     }
                     .sheet(isPresented: $showingSheet) {
-                                BeanUpdateSheet()
-                            }
-                    
+                        BeanUpdateSheet(bean: bean)
+                    }
 
-                    }
-                    Spacer()
-                    HStack {
-                        Image("beanDefault")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 60, height: 60)
-                        Spacer()
-                        Text("\(bean.currentGram)")
-                            .font(.system(size: 50, weight: .bold, design: .serif))
-                        
-                        Text("/\(bean.initialGram)g")
-                            .font(.system(size: 25, weight: .bold, design: .serif))
-                    }
-                    Spacer()
-                    ProgressView(
-                        value: Double(bean.currentGram) / Double(bean.initialGram)
-                    )
-                    .padding(.top, 15)
-                    .padding(.bottom, 20)
                 }
-                .frame(width: 300, height: 150)
+                Spacer()
+                HStack {
+                    Image("beanDefault")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 60, height: 60)
+                    Spacer()
+                    Text("\(bean.currentGram)")
+                        .font(.system(size: 50, weight: .bold, design: .serif))
+
+                    Text("/\(bean.initialGram)g")
+                        .font(.system(size: 25, weight: .bold, design: .serif))
+                }
+                Spacer()
+                ProgressView(
+                    value: Double(bean.currentGram) / Double(bean.initialGram)
+                )
+                .padding(.top, 15)
+                .padding(.bottom, 20)
             }
+            .frame(width: 300, height: 150)
         }
     }
+}
 
 #Preview {
-    BeanUpdate(
-        bean: Bean(
+    BeanUpdate(bean: 
+        Bean(
             name: "Morango platinado",
             brand: "Versado",
             info: "Muito top",
@@ -79,7 +77,3 @@ struct BeanUpdate: View {
         )
     )
 }
-    
-
-
-

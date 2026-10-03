@@ -6,10 +6,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct BeanUpdateSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
+    
     @State var gram: Int? = nil
+    @Bindable var bean: Bean
 
     var body: some View {
 
@@ -36,8 +40,11 @@ struct BeanUpdateSheet: View {
                 }
 
             }
-            NextButton(isDisable: false, action: { dismiss() })
-                .disabled(gram == nil || gram! <= 0)
+            NextButton(isDisable: false, action: {
+                dismiss()
+                
+            })
+                .disabled(gram == nil || gram! <= 0 || gram! > bean.initialGram)
                 .presentationDetents([.fraction(0.6)])
                 .presentationBackgroundInteraction(.automatic)
         }
@@ -51,6 +58,17 @@ struct BeanUpdateSheet: View {
     Color(.systemGroupedBackground)
         .ignoresSafeArea()
         .sheet(isPresented: .constant(true)) {
-            BeanUpdateSheet()
+            BeanUpdateSheet(
+                bean: Bean(
+                    name: "",
+                    brand: "",
+                    info: "",
+                    initialGram: 0,
+                    currentGram: 0,
+                    roast: "",
+                    grind: "",
+                    notes: [""]
+                )
+            )
         }
 }
