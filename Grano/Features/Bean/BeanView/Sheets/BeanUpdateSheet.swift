@@ -37,6 +37,7 @@ struct BeanUpdateSheet: View {
 
             }
             NextButton(isDisable: false, action: { dismiss() })
+                .disabled(gram == nil || gram! <= 0)
                 .presentationDetents([.fraction(0.6)])
                 .presentationBackgroundInteraction(.automatic)
         }
