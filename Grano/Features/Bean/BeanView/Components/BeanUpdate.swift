@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct BeanUpdate: View {
+    @State var showingSheet: Bool = false
     var bean: Bean
     
     var body: some View {
@@ -19,8 +20,9 @@ struct BeanUpdate: View {
                 HStack {
                     Spacer()
                     Button {
-                        
-                    } label: {
+                        showingSheet.toggle()
+                    }
+                    label: {
                         HStack {
                             Image(systemName: "arrow.triangle.2.circlepath")
                             Text("Repor Pacote")
@@ -32,31 +34,36 @@ struct BeanUpdate: View {
                                 .fill(Color.gray.opacity(0.15))
                         )
                     }
-                }
-                Spacer()
-                HStack {
-                    Image("beanDefault")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 60, height: 60)
-                    Spacer()
-                    Text("\(bean.currentGram)")
-                        .font(.system(size: 50, weight: .bold, design: .serif))
+                    .sheet(isPresented: $showingSheet) {
+                                BeanUpdateSheet()
+                            }
                     
-                    Text("/\(bean.initialGram)g")
-                        .font(.system(size: 25, weight: .bold, design: .serif))
-                }
+
+                    }
                     Spacer()
-                ProgressView(
-                    value: Double(bean.currentGram) / Double(bean.initialGram)
-                )
-                .padding(.top, 15)
-                .padding(.bottom, 20)
+                    HStack {
+                        Image("beanDefault")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 60, height: 60)
+                        Spacer()
+                        Text("\(bean.currentGram)")
+                            .font(.system(size: 50, weight: .bold, design: .serif))
+                        
+                        Text("/\(bean.initialGram)g")
+                            .font(.system(size: 25, weight: .bold, design: .serif))
+                    }
+                    Spacer()
+                    ProgressView(
+                        value: Double(bean.currentGram) / Double(bean.initialGram)
+                    )
+                    .padding(.top, 15)
+                    .padding(.bottom, 20)
+                }
+                .frame(width: 300, height: 150)
             }
-            .frame(width: 300, height: 150)
         }
     }
-}
 
 #Preview {
     BeanUpdate(
@@ -72,6 +79,7 @@ struct BeanUpdate: View {
         )
     )
 }
+    
 
 
 
