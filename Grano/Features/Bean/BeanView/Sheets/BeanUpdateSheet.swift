@@ -41,8 +41,14 @@ struct BeanUpdateSheet: View {
 
             }
             NextButton(isDisable: false, action: {
-                dismiss()
                 
+                do {
+                    bean.currentGram = gram!
+                    try modelContext.save()
+                    dismiss()
+                } catch {
+                    print("ERROR; \(error)")
+                }
             })
                 .disabled(gram == nil || gram! <= 0 || gram! > bean.initialGram)
                 .presentationDetents([.fraction(0.6)])
