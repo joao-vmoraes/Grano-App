@@ -38,6 +38,8 @@ struct BeanUpdateSheet: View {
                 } header: {
                     Text("Adicione a Quantidade Atual")
                 }
+                .listRowBackground(Color.white)
+
 
             }
             NextButton(isDisable: false, action: {
