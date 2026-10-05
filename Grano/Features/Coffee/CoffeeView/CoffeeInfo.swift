@@ -44,6 +44,16 @@ struct CoffeeInfo: View {
                             WaterUsed(brew: brew)
                         }
                     }
+                    if !coffee.ingredients.isEmpty {
+                        VStack(alignment: .leading, spacing: 15) {
+                            Text("Ingredientes Extras")
+                                .padding(.leading, 38)
+                                .foregroundStyle(.secondary)
+                            
+                            IngredientTags(ingredients: coffee.ingredients)
+                                .frame(maxWidth: .infinity)
+                        }
+                    }
                     VStack(alignment: .leading, spacing: 15) {
                         Text("Método de Preparo Grano")
                             .padding(.leading)
@@ -53,16 +63,6 @@ struct CoffeeInfo: View {
                 }
 
                 
-                if !coffee.ingredients.isEmpty {
-                    VStack(alignment: .leading, spacing: 15) {
-                        Text("Ingredientes Extras")
-                            .padding(.leading, 38)
-                            .foregroundStyle(.secondary)
-                            
-                        IngredientTags(ingredients: coffee.ingredients)
-                            .frame(maxWidth: .infinity)
-                    }
-                }
                 
                 VStack(alignment: .leading) {
                     Text("Xícaras servidas")
