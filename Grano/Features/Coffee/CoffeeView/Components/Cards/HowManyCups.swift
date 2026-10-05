@@ -27,7 +27,8 @@ struct HowManyCups: View {
                 Text(String(coffee.cup!))
                     .fontDesign(.serif)
                     .font(.title)
-            }.padding(40)
+            }.padding(.leading, 40)
+                .padding(.trailing, 40)
         }
         
         .containerRelativeFrame(.horizontal) { largura, _ in

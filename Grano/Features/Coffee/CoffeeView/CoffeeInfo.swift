@@ -64,7 +64,7 @@ struct CoffeeInfo: View {
                     }
                 }
                 
-                VStack(alignment: .leading, spacing: 15) {
+                VStack(alignment: .leading) {
                     Text("Xícaras servidas")
                         .padding(.leading)
                         .foregroundStyle(.secondary)
