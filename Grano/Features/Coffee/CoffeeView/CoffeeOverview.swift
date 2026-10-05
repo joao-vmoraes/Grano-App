@@ -33,9 +33,11 @@ struct CoffeeOverview: View {
                     } description: {
                         Text("Adicione seu primeiro café!")
                     } actions: {
-                        Button("Adicionar café") {
+                        Button("Adicionar café",  systemImage: "plus") {
                             showingAddCoffee = true
                         }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
                     }
                     
                     .background(Color(.systemGroupedBackground))
