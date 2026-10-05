@@ -12,6 +12,17 @@ struct BeanUpdate: View {
     @Bindable var bean: Bean
 
     var body: some View {
+        let percentage = Double(bean.currentGram)/Double(bean.initialGram)
+
+        let progressColor: Color = {
+            if percentage <= 0.30 {
+                return .red
+            } else if percentage <= 0.60 {
+                return .yellow
+            } else {
+                return .green
+            }
+        }()
         ZStack {
             RoundedRectangle(cornerRadius: 20)
                 .foregroundStyle(.white)
@@ -54,6 +65,12 @@ struct BeanUpdate: View {
                 Spacer()
                 ProgressView(
                     value: Double(bean.currentGram) / Double(bean.initialGram)
+                ).tint(
+                    percentage <= 0.30
+                        ? .red
+                        : percentage <= 0.60
+                            ? .yellow
+                            : .green
                 )
                 .padding(.top, 15)
                 .padding(.bottom, 20)
