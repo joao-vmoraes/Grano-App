@@ -3,13 +3,6 @@ import SwiftData
 import SwiftUI
 
 struct CoffeeOverview: View {
-    
-    @Environment(\.modelContext) private var modelContext
-    @State var showingAddCoffee = false
-    
-    @Query(sort: \Coffee.dateCreated, order: .reverse)
-    private var coffees: [Coffee]
-    
     init() {
         let font = UIFont.systemFont(ofSize: 34, weight: .bold)
         let descriptor =
@@ -19,6 +12,12 @@ struct CoffeeOverview: View {
             .font: UIFont(descriptor: descriptor, size: 34)
         ]
     }
+    
+    @Environment(\.modelContext) private var modelContext
+    @State var showingAddCoffee = false
+    
+    @Query(sort: \Coffee.dateCreated, order: .reverse)
+    private var coffees: [Coffee]
     
     var body: some View {
         NavigationStack {
@@ -54,16 +53,7 @@ struct CoffeeOverview: View {
                                 }
                             
                             ActiveBeanCard(
-                                bean: Bean(
-                                    name: "Morango chocolatado",
-                                    brand: "Versado",
-                                    info: "Muito top",
-                                    initialGram: 200,
-                                    currentGram: 130,
-                                    roast: "Média",
-                                    grind: "Moído",
-                                    notes: ["Chocolate", "Rosas"]
-                                )
+                                bean: coffees[0].bean
                             )
                             .containerRelativeFrame(.horizontal) { largura, _ in
                                 largura * 0.47

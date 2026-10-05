@@ -43,8 +43,8 @@ struct MainBean: View {
                                         .scaledToFill()
                                 }
                         }
-                        .frame(width: 160, height: 170)
-                            .cornerRadius(20)
+                        .frame(width: 150, height: 160)
+                            .cornerRadius(18)
 
 
                         VStack {
@@ -91,7 +91,9 @@ struct MainBean: View {
                             }
                             .padding()
                             .frame(width: 190, alignment: .leading)
-
+                            
+                            
+                            //MARK: PROGRESSVIEW
                             ProgressView(
                                 value: (Double(bean.currentGram)
                                     / Double(bean.initialGram))
@@ -102,6 +104,7 @@ struct MainBean: View {
                                         ? .yellow
                                         : .green
                             )
+                            .frame(width: 160)
                             // view model
 
                         }
