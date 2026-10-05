@@ -69,6 +69,7 @@ struct CoffeeBrew: View {
                         .multilineTextAlignment(.trailing)
                     }
                 }
+                .listRowBackground(Color.white)
             }
 
             Spacer()

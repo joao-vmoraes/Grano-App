@@ -49,6 +49,8 @@ struct CoffeeRating: View {
                         )
                     }
                 }
+                .listRowBackground(Color.white)
+
 
                 Section("Quantas Estrelas Você Daria?") {
                     HStack {
@@ -64,6 +66,8 @@ struct CoffeeRating: View {
 
                     }
                 }
+                .listRowBackground(Color.white)
+
                 Section("O Que Você Achou Desse Café?") {
                     TextField(
                         "Nenhuma Descrição do Barista",
@@ -72,6 +76,8 @@ struct CoffeeRating: View {
                     )
                     .lineLimit(3...8)
                 }
+                .listRowBackground(Color.white)
+
             }
             .presentationDetents([.fraction(0.9)])
 

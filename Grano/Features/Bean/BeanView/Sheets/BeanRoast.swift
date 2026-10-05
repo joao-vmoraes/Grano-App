@@ -33,6 +33,8 @@ struct BeanRoast: View {
                         .padding(.bottom, 20)
 
                 }
+                .listRowBackground(Color.white)
+
                 Section("Seu Café é em Grão ou é Moido?") {
 
                     GrindCases(selectedGrind: $selectedGrind)
