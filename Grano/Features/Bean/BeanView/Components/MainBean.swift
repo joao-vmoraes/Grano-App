@@ -33,7 +33,7 @@ struct MainBean: View {
                                 }
                         }
                         .frame(width: 150, height: 160)
-                            .cornerRadius(20)
+                            .cornerRadius(18)
 
 
                         VStack {
