@@ -25,7 +25,7 @@ struct BeanRoast: View {
                     RoastCases(selectedRoast: $selectedRoast)
 
                 } header: {
-                    Text("Escolha as notas do grão")
+                    Text("Escolha As Notas Do Grão")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)
