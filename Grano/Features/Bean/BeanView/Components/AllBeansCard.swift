@@ -12,6 +12,17 @@ struct AllBeansCard: View {
     @Bindable var bean: Bean
     
     var body: some View {
+        let percentage = Double(bean.currentGram)/Double(bean.initialGram)
+
+        let progressColor: Color = {
+            if percentage <= 0.30 {
+                return .red
+            } else if percentage <= 0.60 {
+                return .yellow
+            } else {
+                return .green
+            }
+        }()
             ZStack(alignment: .top){
                 Rectangle()
                     .frame(width: 160, height: 240)
@@ -58,6 +69,13 @@ struct AllBeansCard: View {
                     ProgressView(value: Double(bean.currentGram)/Double(bean.initialGram))
                             .frame(width: 130)
                             .padding(.leading, 15)
+                            .tint(
+                                    percentage <= 0.30
+                                        ? .red
+                                        : percentage <= 0.60
+                                            ? .yellow
+                                            : .green
+                                )
                             
                     
                 }
