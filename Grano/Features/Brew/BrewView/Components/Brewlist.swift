@@ -14,12 +14,20 @@ struct BrewList: View {
 //        Section {
             HStack {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text(brew.name)
-                        .font(.title2)
-                        .fontWeight(.bold)
-                        .fontDesign(.serif)
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
+                    HStack{
+                        if let image = brew.image{
+                            Image(image)
+                                .resizable()
+                                .frame(width: 30, height: 30)
+                        }
+                        
+                        Text(brew.name)
+                            .font(.title2)
+                            .fontWeight(.bold)
+                            .fontDesign(.serif)
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
+                    }
                     
                     BrewTagsList(brew: brew)
                 }
