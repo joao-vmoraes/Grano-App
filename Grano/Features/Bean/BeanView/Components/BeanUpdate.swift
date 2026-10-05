@@ -8,8 +8,9 @@
 import SwiftUI
 
 struct BeanUpdate: View {
-    var bean: Bean
-    
+    @State var showingSheet: Bool = false
+    @Bindable var bean: Bean
+
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 20)
@@ -19,7 +20,7 @@ struct BeanUpdate: View {
                 HStack {
                     Spacer()
                     Button {
-                        
+                        showingSheet.toggle()
                     } label: {
                         HStack {
                             Image(systemName: "arrow.triangle.2.circlepath")
@@ -32,6 +33,10 @@ struct BeanUpdate: View {
                                 .fill(Color.gray.opacity(0.15))
                         )
                     }
+                    .sheet(isPresented: $showingSheet) {
+                        BeanUpdateSheet(bean: bean)
+                    }
+
                 }
                 Spacer()
                 HStack {
@@ -42,11 +47,11 @@ struct BeanUpdate: View {
                     Spacer()
                     Text("\(bean.currentGram)")
                         .font(.system(size: 50, weight: .bold, design: .serif))
-                    
+
                     Text("/\(bean.initialGram)g")
                         .font(.system(size: 25, weight: .bold, design: .serif))
                 }
-                    Spacer()
+                Spacer()
                 ProgressView(
                     value: Double(bean.currentGram) / Double(bean.initialGram)
                 )
@@ -59,8 +64,8 @@ struct BeanUpdate: View {
 }
 
 #Preview {
-    BeanUpdate(
-        bean: Bean(
+    BeanUpdate(bean: 
+        Bean(
             name: "Morango platinado",
             brand: "Versado",
             info: "Muito top",
@@ -72,6 +77,3 @@ struct BeanUpdate: View {
         )
     )
 }
-
-
-
