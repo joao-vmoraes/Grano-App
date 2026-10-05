@@ -37,7 +37,7 @@ struct BeanPhoto: View {
                             .frame(height: 150)
                     }
                 } header: {
-                    Text("Adicione uma foto de seu pacote")
+                    Text("Adicione Uma Foto Do Grão")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)
