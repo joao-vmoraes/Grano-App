@@ -15,10 +15,6 @@ struct BrewOverview: View {
     @Query(sort: \Brew.name)
     private var brews: [Brew]
     
-    private var recomendedBrews: [Brew] {
-        brews.filter{ $0.recomended }
-    }
-    
     private var personalizedBrews: [Brew] {
         brews.filter { !$0.recomended }
     }

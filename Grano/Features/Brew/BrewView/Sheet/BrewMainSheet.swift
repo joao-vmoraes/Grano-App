@@ -31,7 +31,7 @@ struct BrewMainSheet: View {
 
     private func salvarBrew() {
         let newBrew = Brew(
-            recomended: true,
+            recomended: false,
             name: name,
             coffee: gram ?? 0,
             water: water ?? 0,

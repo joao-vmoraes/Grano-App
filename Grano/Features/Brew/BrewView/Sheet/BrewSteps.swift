@@ -118,11 +118,12 @@ struct BrewSteps: View {
             .presentationDetents([.fraction(0.9)])
 
             NextButton(
-                isDisable: steps.isEmpty,
+                isDisable: false,
                 action: {
                     page += 1
                 }
             )
+            .disabled(steps.isEmpty)
         }
         .padding(.top, 100)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

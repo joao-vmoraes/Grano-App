@@ -112,11 +112,13 @@ struct BrewNameAndProportion: View {
             }
 
             NextButton(
-                isDisable: !isValid,
+                isDisable: false,
                 action: {
                     salvarDados()
                 }
             )
+            .disabled(!isValid)
+            
         }
         .padding(.top, 100)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
