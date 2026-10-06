@@ -18,6 +18,8 @@ struct BrewMainSheet: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
+    var onSave: () -> Void
+
     private var proportion: Double {
         guard let gram,
               gram > 0,
@@ -43,6 +45,7 @@ struct BrewMainSheet: View {
 
         do {
             try modelContext.save()
+            onSave()
             dismiss()
         } catch {
             print("Erro ao salvar método: \(error)")
@@ -96,5 +99,7 @@ struct BrewMainSheet: View {
 }
 
 #Preview {
-    BrewMainSheet()
+    BrewMainSheet(
+        onSave: {}
+    )
 }
