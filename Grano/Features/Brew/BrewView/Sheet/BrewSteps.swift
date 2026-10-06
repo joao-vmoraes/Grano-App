@@ -12,21 +12,19 @@ struct BrewSteps: View {
     @Binding var page: Int
 
     @State private var stepName: String = ""
-    @State private var stepTimerText: String = ""
+    @State private var stepMinutes: Int = 0
+    @State private var stepSeconds: Int = 0
     @State private var stepInfo: String = ""
 
-    private var stepTimer: Int? {
-        Int(stepTimerText)
+    private var stepTimer: Int {
+        (stepMinutes * 60) + stepSeconds
     }
 
     private var isStepValid: Bool {
-        guard !stepName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-              let stepTimer,
-              stepTimer > 0 else {
-            return false
-        }
-
-        return true
+        !stepName
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .isEmpty &&
+        stepTimer > 0
     }
 
     var body: some View {
@@ -45,18 +43,41 @@ struct BrewSteps: View {
                     )
 
                     TextField(
-                        "Tempo em segundos",
-                        text: $stepTimerText
-                    )
-                    .keyboardType(.numberPad)
-
-                    TextField(
-                        "Informações",
+                        "Descrição da etapa",
                         text: $stepInfo,
                         axis: .vertical
                     )
                     .lineLimit(1...4)
-                    
+
+                    HStack {
+                        Text("Tempo")
+
+                        Spacer()
+
+                        Picker("Minutos", selection: $stepMinutes) {
+                            ForEach(0..<60, id: \.self) { minute in
+                                Text("\(minute) min")
+                                    .tag(minute)
+                            }
+                        }
+                        .pickerStyle(.wheel)
+                        .frame(width: 100)
+
+                        Text(":")
+                            .font(.title3)
+                            .fontWeight(.medium)
+
+                        Picker("Segundos", selection: $stepSeconds) {
+                            ForEach(0..<60, id: \.self) { second in
+                                Text("\(second) seg")
+                                    .tag(second)
+                            }
+                        }
+                        .pickerStyle(.wheel)
+                        .frame(width: 100)
+                    }
+                    .frame(height: 80)
+
                     Button {
                         adicionarEtapa()
                     } label: {
@@ -66,7 +87,7 @@ struct BrewSteps: View {
                         )
                     }
                     .disabled(!isStepValid)
-                    
+
                 } header: {
                     Text("Adicione uma etapa")
                         .font(.title)
@@ -87,7 +108,7 @@ struct BrewSteps: View {
                                 Text(step.name)
                                     .font(.body)
 
-                                Text("\(step.timer) segundos")
+                                Text(formatTime(step.timer))
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
 
@@ -102,8 +123,6 @@ struct BrewSteps: View {
                             .padding(.vertical, 4)
                         }
                     }
-
-                    
 
                 } header: {
                     Text("Etapas adicionadas")
@@ -134,23 +153,34 @@ struct BrewSteps: View {
     }
 
     private func adicionarEtapa() {
-        guard let timer = stepTimer else {
-            return
-        }
-
         let newStep = Step(
-            name: stepName.trimmingCharacters(in: .whitespacesAndNewlines),
-            timer: timer,
-            info: stepInfo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                ? " " // pois pra mostrar a info é melhor n seja nil, no nosso caso
+            name: stepName
+                .trimmingCharacters(in: .whitespacesAndNewlines),
+            timer: stepTimer,
+            info: stepInfo
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+                .isEmpty
+                ? " "
                 : stepInfo
         )
 
         steps.append(newStep)
 
         stepName = ""
-        stepTimerText = ""
+        stepMinutes = 0
+        stepSeconds = 0
         stepInfo = ""
+    }
+
+    private func formatTime(_ seconds: Int) -> String {
+        let minutes = seconds / 60
+        let remainingSeconds = seconds % 60
+
+        return String(
+            format: "%02d:%02d",
+            minutes,
+            remainingSeconds
+        )
     }
 }
 
