@@ -12,13 +12,17 @@ struct BrewOverview: View {
     @State private var selectedSegment: Int = 0
     @State private var showingBrewSheet: Bool = false
 
-    @Query(
-        filter: #Predicate<Brew> { brew in
-            brew.recomended == false
-        },
-        sort: \Brew.name
-    )
-    private var personalizedBrews: [Brew]
+    @Query(sort: \Brew.name)
+    private var brews: [Brew]
+    
+    private var recomendedBrews: [Brew] {
+        brews.filter{ $0.recomended }
+    }
+    
+    private var personalizedBrews: [Brew] {
+        brews.filter { !$0.recomended }
+    }
+    
 
     init() {
         let font = UIFont.systemFont(ofSize: 34, weight: .bold)
