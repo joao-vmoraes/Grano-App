@@ -12,7 +12,9 @@ struct BrewSummary: View {
     @Binding var gram: Int?
     @Binding var water: Int?
     @Binding var steps: [Step]
+
     @Environment(\.dismiss) private var dismiss
+
     var onSave: () -> Void
 
     var proportion: Double {
@@ -33,7 +35,6 @@ struct BrewSummary: View {
 
         return "1:\(Int(proportion.rounded()))"
     }
-
 
     var body: some View {
         VStack {
@@ -90,7 +91,7 @@ struct BrewSummary: View {
                             Text(step.name)
                                 .font(.body)
 
-                            Text("\(step.timer) segundos")
+                            Text(formatTime(step.timer))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
 
@@ -129,6 +130,17 @@ struct BrewSummary: View {
         .background(
             Color(.systemGroupedBackground)
                 .ignoresSafeArea()
+        )
+    }
+
+    private func formatTime(_ seconds: Int) -> String {
+        let minutes = seconds / 60
+        let remainingSeconds = seconds % 60
+
+        return String(
+            format: "%02d:%02d",
+            minutes,
+            remainingSeconds
         )
     }
 }
