@@ -13,6 +13,46 @@ struct BrewNameAndProportion: View {
     @Binding var water: Int?
     @Binding var page: Int
 
+    @State private var gramText: String = ""
+    @State private var waterText: String = ""
+
+    private var coffeeAmount: Int? {
+        Int(gramText)
+    }
+
+    private var waterAmount: Int? {
+        Int(waterText)
+    }
+
+    private var proportion: Double {
+        guard let coffeeAmount,
+              coffeeAmount > 0,
+              let waterAmount,
+              waterAmount > 0 else {
+            return 0
+        }
+
+        return Double(waterAmount) / Double(coffeeAmount)
+    }
+
+    private var proportionText: String {
+        guard proportion > 0 else {
+            return "—"
+        }
+
+        return "1:\(Int(proportion.rounded()))"
+    }
+
+    private var isValid: Bool {
+        guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              let coffeeAmount,
+              let waterAmount else {
+            return false
+        }
+
+        return coffeeAmount > 0 && waterAmount > 0
+    }
+
     var body: some View {
         VStack {
             Image("brewsheet1")
@@ -39,40 +79,43 @@ struct BrewNameAndProportion: View {
 
                 Section {
                     TextField(
-                        "Gramas",
-                        value: $gram,
-                        format: .number
+                        "Água",
+                        text: $waterText
                     )
+                    .keyboardType(.numberPad)
 
                     TextField(
-                        "Água",
-                        value: $water,
-                        format: .number
+                        "Café",
+                        text: $gramText
+                    )
+                    .keyboardType(.numberPad)
+
+                    LabeledContent(
+                        "Proporção",
+                        value: proportionText
                     )
                 } header: {
-                    Text("Quais as Proporções do Preparo")
-                        .font(.title)
-                        .fontDesign(.serif)
-                        .fontWeight(.regular)
-                        .foregroundStyle(.black)
-                        .padding(.bottom, 20)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Proporções do Preparo")
+                            .font(.title)
+                            .fontDesign(.serif)
+                            .fontWeight(.regular)
+                            .foregroundStyle(.black)
+
+                        Text("Defina a quantidade de água e café utilizada neste preparo. A proporção será calculada automaticamente.")
+                            .font(.subheadline)
+                            .foregroundStyle(.primary)
+                    }
+                    .padding(.bottom, 20)
                 }
                 .listRowBackground(Color.white)
             }
-            .presentationDetents([.fraction(0.9)])
 
             NextButton(
-                isDisable: false,
+                isDisable: !isValid,
                 action: {
-                    page += 1
+                    salvarDados()
                 }
-            )
-            .disabled(
-                name.isEmpty ||
-                gram == nil ||
-                water == nil ||
-                gram! <= 0 ||
-                water! <= 0
             )
         }
         .padding(.top, 100)
@@ -82,11 +125,22 @@ struct BrewNameAndProportion: View {
                 .ignoresSafeArea()
         )
     }
+
+    private func salvarDados() {
+        guard let coffeeAmount,
+              let waterAmount else {
+            return
+        }
+
+        gram = coffeeAmount
+        water = waterAmount
+        page += 1
+    }
 }
 
 #Preview {
     BrewNameAndProportion(
-        name: .constant(""),
+        name: .constant("V60"),
         gram: .constant(nil),
         water: .constant(nil),
         page: .constant(1)
