@@ -14,11 +14,10 @@ struct BrewOverview: View {
 
     @Query(sort: \Brew.name)
     private var brews: [Brew]
-    
+
     private var personalizedBrews: [Brew] {
         brews.filter { !$0.recomended }
     }
-    
 
     init() {
         let font = UIFont.systemFont(ofSize: 34, weight: .bold)
@@ -41,24 +40,11 @@ struct BrewOverview: View {
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal)
-                .padding(.bottom, 10)
+                .padding(.top, 8)
+                .padding(.bottom, 2)
 
                 if selectedSegment == 0 {
                     List {
-                        Text("Selecione seu método de preparo!")
-                            .font(.system(size: 20))
-                            .foregroundStyle(.secondary)
-                            .listRowInsets(
-                                EdgeInsets(
-                                    top: 0,
-                                    leading: 0,
-                                    bottom: 0,
-                                    trailing: 0
-                                )
-                            )
-                            .listRowBackground(Color.clear)
-                            .listRowSeparator(.hidden)
-
                         Section {
                             ForEach(Brew.brews) { brew in
                                 NavigationLink {
@@ -93,6 +79,7 @@ struct BrewOverview: View {
                             )
                             .listRowBackground(Color.clear)
                             .listRowSeparator(.hidden)
+
                         } else {
                             Section {
                                 ForEach(personalizedBrews) { brew in
@@ -129,7 +116,9 @@ struct BrewOverview: View {
                 }
             }
             .sheet(isPresented: $showingBrewSheet) {
-                BrewMainSheet()
+                BrewMainSheet {
+                    selectedSegment = 1
+                }
             }
             .background(
                 Color(.systemGroupedBackground)
