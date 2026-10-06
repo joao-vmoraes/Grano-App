@@ -1,5 +1,5 @@
 //
-//  BrewStep.swift
+//  BrewSteps.swift
 //  Grano
 //
 //  Created by Débora Lemos on 06/10/26.
@@ -7,17 +7,31 @@
 
 import SwiftUI
 
-struct BrewStep: View {
+struct BrewSteps: View {
     @Binding var steps: [Step]
-    @Environment(\.dismiss) private var dismiss
+    @Binding var page: Int
 
-    @State private var name: String = ""
-    @State private var timer: Int?
-    @State private var info: String = ""
+    @State private var stepName: String = ""
+    @State private var stepTimerText: String = ""
+    @State private var stepInfo: String = ""
+
+    private var stepTimer: Int? {
+        Int(stepTimerText)
+    }
+
+    private var isStepValid: Bool {
+        guard !stepName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              let stepTimer,
+              stepTimer > 0 else {
+            return false
+        }
+
+        return true
+    }
 
     var body: some View {
         VStack {
-            Image("brewstep")
+            Image("brewsteps")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 72, height: 72)
@@ -27,23 +41,69 @@ struct BrewStep: View {
                 Section {
                     TextField(
                         "Nome da etapa",
-                        text: $name
+                        text: $stepName
                     )
 
                     TextField(
                         "Tempo em segundos",
-                        value: $timer,
-                        format: .number
+                        text: $stepTimerText
                     )
+                    .keyboardType(.numberPad)
 
                     TextField(
                         "Informações",
-                        text: $info,
+                        text: $stepInfo,
                         axis: .vertical
                     )
                     .lineLimit(3...8)
                 } header: {
-                    Text("Adicione sua etapa")
+                    Text("Adicione uma etapa")
+                        .font(.title)
+                        .fontDesign(.serif)
+                        .fontWeight(.regular)
+                        .foregroundStyle(.black)
+                        .padding(.bottom, 20)
+                }
+                .listRowBackground(Color.white)
+
+                Section {
+                    if steps.isEmpty {
+                        Text("Nenhuma etapa adicionada.")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(steps) { step in
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(step.name)
+                                    .font(.body)
+
+                                Text("\(step.timer) segundos")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+
+                                if let info = step.info,
+                                   !info.isEmpty,
+                                   info != " " {
+                                    Text(info)
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .padding(.vertical, 4)
+                        }
+                    }
+
+                    Button {
+                        adicionarEtapa()
+                    } label: {
+                        Label(
+                            "Adicionar etapa",
+                            systemImage: "plus"
+                        )
+                    }
+                    .disabled(!isStepValid)
+
+                } header: {
+                    Text("Etapas adicionadas")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)
@@ -55,15 +115,10 @@ struct BrewStep: View {
             .presentationDetents([.fraction(0.9)])
 
             NextButton(
-                isDisable: false,
+                isDisable: steps.isEmpty,
                 action: {
-                    adicionarEtapa()
+                    page += 1
                 }
-            )
-            .disabled(
-                name.isEmpty ||
-                timer == nil ||
-                timer! <= 0
             )
         }
         .padding(.top, 100)
@@ -75,19 +130,29 @@ struct BrewStep: View {
     }
 
     private func adicionarEtapa() {
+        guard let timer = stepTimer else {
+            return
+        }
+
         let newStep = Step(
-            name: name,
-            timer: timer ?? 0,
-            info: info.isEmpty ? nil : info
+            name: stepName.trimmingCharacters(in: .whitespacesAndNewlines),
+            timer: timer,
+            info: stepInfo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                ? nil
+                : stepInfo
         )
 
         steps.append(newStep)
-        dismiss()
+
+        stepName = ""
+        stepTimerText = ""
+        stepInfo = ""
     }
 }
 
 #Preview {
-    BrewStep(
-        steps: .constant([])
+    BrewSteps(
+        steps: .constant([]),
+        page: .constant(2)
     )
 }
