@@ -55,7 +55,18 @@ struct BrewSteps: View {
                         text: $stepInfo,
                         axis: .vertical
                     )
-                    .lineLimit(3...8)
+                    .lineLimit(1...4)
+                    
+                    Button {
+                        adicionarEtapa()
+                    } label: {
+                        Label(
+                            "Adicionar etapa",
+                            systemImage: "plus"
+                        )
+                    }
+                    .disabled(!isStepValid)
+                    
                 } header: {
                     Text("Adicione uma etapa")
                         .font(.title)
@@ -92,15 +103,7 @@ struct BrewSteps: View {
                         }
                     }
 
-                    Button {
-                        adicionarEtapa()
-                    } label: {
-                        Label(
-                            "Adicionar etapa",
-                            systemImage: "plus"
-                        )
-                    }
-                    .disabled(!isStepValid)
+                    
 
                 } header: {
                     Text("Etapas adicionadas")
