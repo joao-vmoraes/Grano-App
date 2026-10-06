@@ -141,7 +141,7 @@ struct BrewSteps: View {
             name: stepName.trimmingCharacters(in: .whitespacesAndNewlines),
             timer: timer,
             info: stepInfo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                ? nil
+                ? " " // pois pra mostrar a info é melhor n seja nil, no nosso caso
                 : stepInfo
         )
 

@@ -12,6 +12,8 @@ struct BrewSummary: View {
     @Binding var gram: Int?
     @Binding var water: Int?
     @Binding var steps: [Step]
+    @Environment(\.dismiss) private var dismiss
+    var onSave: () -> Void
 
     var proportion: Double {
         guard let gram,
@@ -32,7 +34,6 @@ struct BrewSummary: View {
         return "1:\(Int(proportion.rounded()))"
     }
 
-    var onSave: () -> Void
 
     var body: some View {
         VStack {
@@ -119,6 +120,7 @@ struct BrewSummary: View {
                 isDisable: false,
                 action: {
                     onSave()
+                    dismiss()
                 }
             )
         }

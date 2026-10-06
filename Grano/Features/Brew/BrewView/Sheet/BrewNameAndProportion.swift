@@ -126,6 +126,7 @@ struct BrewNameAndProportion: View {
         )
     }
 
+    //MARK "Salvar dados" essa nomenclatura pode mudar.
     private func salvarDados() {
         guard let coffeeAmount,
               let waterAmount else {
@@ -141,8 +142,8 @@ struct BrewNameAndProportion: View {
 #Preview {
     BrewNameAndProportion(
         name: .constant("V60"),
-        gram: .constant(nil),
-        water: .constant(nil),
+        gram: .constant(30),
+        water: .constant(400),
         page: .constant(1)
     )
 }
