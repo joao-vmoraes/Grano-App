@@ -69,17 +69,29 @@ struct BrewOverview: View {
                     .scrollContentBackground(.hidden)
 
                 } else {
-                    List {
+                    Group {
                         if personalizedBrews.isEmpty {
-                            ContentUnavailableView(
-                                "Nenhum método personalizado",
-                                systemImage: "cup.and.saucer",
-                                description: Text(
-                                    "Crie seu próprio método de preparo."
-                                )
-                            )
-                            .listRowBackground(Color.clear)
-                            .listRowSeparator(.hidden)
+                            ContentUnavailableView {
+                                        Label(
+                                            "Nenhum método adicionado",
+                                            systemImage: "cup.and.saucer"
+                                        )
+                                    } description: {
+                                        Text("Crie seu próprio método de preparo.")
+                                    } actions: {
+                                        Button {
+                                            showingBrewSheet = true
+                                        } label: {
+                                            Label(
+                                                "Adicionar preparo",
+                                                systemImage: "plus"
+                                            )
+                                        }
+                                        .buttonStyle(.borderedProminent)
+                                        .controlSize(.large)
+                                    }
+//                                    .listRowBackground(Color.clear)
+//                            .listRowSeparator(.hidden)
 
                         } else {
                             Section {
