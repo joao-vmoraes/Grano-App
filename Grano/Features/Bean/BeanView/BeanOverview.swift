@@ -46,7 +46,6 @@ struct BeanOverview: View {
                                                         }
                         .buttonStyle(.borderedProminent)
                         .controlSize(.large)
-                        .popoverTip(addBeanTip)
                     }
                 }
                 else {

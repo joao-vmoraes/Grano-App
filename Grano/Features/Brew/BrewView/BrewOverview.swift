@@ -7,6 +7,7 @@
 
 import SwiftData
 import SwiftUI
+import TipKit
 
 struct BrewOverview: View {
     @State private var selectedSegment: Int = 0
@@ -113,6 +114,7 @@ struct BrewOverview: View {
                     } label: {
                         Image(systemName: "plus")
                     }
+                    .popoverTip(AddPersonalizedBrewTip())
                 }
             }
             .sheet(isPresented: $showingBrewSheet) {
