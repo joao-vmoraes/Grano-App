@@ -7,6 +7,7 @@
 
 import SwiftData
 import SwiftUI
+import TipKit
 
 struct BeanOverview: View {
     init() {
@@ -21,6 +22,7 @@ struct BeanOverview: View {
     
     @Query var coffees: [Coffee]
     @Query var beans: [Bean]
+    private let addBeanTip = AddBeanTip()
     
     @State var showSheet = false
     
@@ -40,6 +42,7 @@ struct BeanOverview: View {
                             showSheet = true
                         } label: {
                             Label("Adicionar grão", systemImage: "plus")
+                            
                                                         }
                         .buttonStyle(.borderedProminent)
                         .controlSize(.large)

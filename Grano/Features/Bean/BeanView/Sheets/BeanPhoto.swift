@@ -24,7 +24,7 @@ struct BeanPhoto: View {
             Form {
                 Section {
                     PhotosPicker(
-                        "Selecione a foto de seu pacote",
+                        "Clique aqui para selecionar a foto",
                         selection: $pickerItem,
                         matching: .images
                     )
@@ -37,7 +37,7 @@ struct BeanPhoto: View {
                             .frame(height: 150)
                     }
                 } header: {
-                    Text("Adicione Uma Foto Do Grão")
+                    Text("Adicione Uma Foto Do Pacote do Grão")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)

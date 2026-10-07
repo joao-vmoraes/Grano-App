@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import TipKit
 
 struct BeanInfo: View {
     @Bindable var bean: Bean

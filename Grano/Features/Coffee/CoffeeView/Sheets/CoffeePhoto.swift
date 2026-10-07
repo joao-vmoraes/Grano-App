@@ -39,7 +39,7 @@ struct CoffeePhoto: View {
             Form {
                 Section {
                     PhotosPicker(
-                        "Selecione a foto de seu pacote",
+                        "Selecione a foto do seu grão",
                         selection: $pickerItem,
                         matching: .images
                     )
