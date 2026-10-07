@@ -29,11 +29,10 @@ struct BrewSteps: View {
 
     var body: some View {
         VStack {
-            Image("brewsteps")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 72, height: 72)
-                .padding(.bottom, 25)
+            Image(systemName: "list.number")
+                .font(.system(size: 45))
+                .foregroundStyle(.primary)
+                .padding(.bottom, 15)
 
             Form {
                 Section {
@@ -94,7 +93,7 @@ struct BrewSteps: View {
                         .fontDesign(.serif)
                         .fontWeight(.regular)
                         .foregroundStyle(.black)
-                        .padding(.bottom, 20)
+                        .padding(.bottom, 8)
                 }
                 .listRowBackground(Color.white)
 
@@ -130,7 +129,7 @@ struct BrewSteps: View {
                         .fontDesign(.serif)
                         .fontWeight(.regular)
                         .foregroundStyle(.black)
-                        .padding(.bottom, 20)
+                        .padding(.bottom, 8)
                 }
                 .listRowBackground(Color.white)
             }
@@ -144,7 +143,7 @@ struct BrewSteps: View {
             )
             .disabled(steps.isEmpty)
         }
-        .padding(.top, 100)
+        .padding(.top, 20)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
             Color(.systemGroupedBackground)
