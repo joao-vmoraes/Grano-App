@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct OnboardingView: View {
+    
+    @AppStorage("hasReadPrivacyPolicy") private var hasReadPrivacyPolicy = false
     @Binding var hasSeenOnboarding: Bool
     @State private var currentID: UUID?
     
@@ -68,6 +70,21 @@ struct OnboardingView: View {
                 
                 Spacer()
                 
+                    Toggle(isOn: $hasReadPrivacyPolicy) {
+                    HStack(spacing:4) {
+                        Text("Eu li e concordo com a")
+                        Link("Política de Privacidade", destination: URL(string: "https://deblemos.github.io/grano/privacidade.html")!)
+                        .underline()
+                    
+                    }
+                    .foregroundStyle(.white)
+                    .font(.subheadline)
+                    .bold()
+
+                }
+                .toggleStyle(CheckboxToggleStyle())
+                .padding()
+                
                 Button {
                     withAnimation {
                         hasSeenOnboarding = true
@@ -75,28 +92,41 @@ struct OnboardingView: View {
                 } label: {
                     Text("Vamos começar")
                         .font(.system(size: 22, weight: .medium))
-                        .foregroundStyle(.white)
-                    
+                        .foregroundStyle(hasReadPrivacyPolicy ? .white: .gray)
                     
                 }
+                .disabled(!hasReadPrivacyPolicy)
                 .frame(maxWidth: 340)
                 .buttonStyle(.borderedProminent)
                 .controlSize(.extraLarge)
-                //                .tint(Color(red: 0.84, green: 0.79, blue: 0.75))
                 .background(
                     Capsule()
-                        .stroke((Color(red: 0.84, green: 0.79, blue: 0.75)), lineWidth: 5))
+                        .stroke(hasReadPrivacyPolicy ?
+                                (Color(red: 0.84, green: 0.79, blue: 0.75))
+                                : (Color.gray)
+                                    , lineWidth: 5))
                         .buttonSizing(.flexible)
-//                        .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
-//                        .shadow(color: .black.opacity(0.06), radius: 12, y: 6)
                         .padding(.horizontal, 24)
                         .padding(.bottom, UIDevice().isIPhoneSE ? 110 : 50)
-                    
-                    
                     }
+
         }
     }
 }
+
+struct CheckboxToggleStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack {
+            Image(systemName: configuration.isOn ? "checkmark.square.fill" : "square")
+                .foregroundStyle(.white)
+                .onTapGesture {
+                    configuration.isOn.toggle()
+                }
+            configuration.label
+        }
+    }
+}
+
 #Preview {
     OnboardingView(hasSeenOnboarding: .constant(false))
 }

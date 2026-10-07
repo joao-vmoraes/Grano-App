@@ -27,7 +27,7 @@ struct AddCoffeeTip: Tip {
     }
 
     var message: Text? {
-        Text("Para adicionar um café, adicione um grão antes na aba de Grãos.")
+        Text("Para adicionar um café, adicione um grão antes na aba de Grão.")
     }
 
     var image: Image? {
