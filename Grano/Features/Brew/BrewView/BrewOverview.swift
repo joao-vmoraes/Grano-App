@@ -12,6 +12,7 @@ import TipKit
 struct BrewOverview: View {
     @State private var selectedSegment: Int = 0
     @State private var showingBrewSheet: Bool = false
+
     @Environment(\.modelContext) private var modelContext
 
     @Query(sort: \Brew.name)
@@ -22,7 +23,10 @@ struct BrewOverview: View {
 
     private var personalizedBrews: [Brew] {
         let nativeNames = Set(Brew.brews.map(\.name))
-        let usedInCoffees = Set(coffees.compactMap { $0.brew?.persistentModelID })
+        let usedInCoffees = Set(
+            coffees.compactMap { $0.brew?.persistentModelID }
+        )
+
         return brews.filter {
             !$0.recomended
             && !nativeNames.contains($0.name)
@@ -79,18 +83,27 @@ struct BrewOverview: View {
                     .scrollContentBackground(.hidden)
 
                 } else {
-                    List {
+                    Group {
                         if personalizedBrews.isEmpty {
-                            ContentUnavailableView(
-                                "Nenhum método personalizado",
-                                systemImage: "cup.and.saucer",
-                                description: Text(
-                                    "Crie seu próprio método de preparo."
+                            ContentUnavailableView {
+                                Label(
+                                    "Nenhum método personalizado",
+                                  systemImage: "timer"
                                 )
-                            )
-                            .listRowBackground(Color.clear)
-                            .listRowSeparator(.hidden)
-
+                            } description: {
+                                Text("Crie seu próprio método de preparo.")
+                            }
+                            actions: {
+                                Button(
+                                    "Adicionar preparo",
+                                    systemImage: "plus"
+                                ) {
+                                    showingBrewSheet = true
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .controlSize(.large)
+                            }
+                            .background(Color(.systemGroupedBackground))
                         } else {
                             Section {
                                 ForEach(personalizedBrews) { brew in
@@ -101,20 +114,34 @@ struct BrewOverview: View {
                                     }
                                     .buttonStyle(.plain)
                                     .listRowInsets(
-                                        EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 10)
+                                        EdgeInsets(
+                                            top: 0,
+                                            leading: 0,
+                                            bottom: 0,
+                                            trailing: 10
+                                        )
                                     )
-                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                    .swipeActions(
+                                        edge: .trailing,
+                                        allowsFullSwipe: true
+                                    ) {
                                         Button(role: .destructive) {
                                             delete(brew)
                                         } label: {
-                                            Label("Apagar", systemImage: "trash")
+                                            Label(
+                                                "Apagar",
+                                                systemImage: "trash"
+                                            )
                                         }
                                     }
                                     .contextMenu {
                                         Button(role: .destructive) {
                                             delete(brew)
                                         } label: {
-                                            Label("Apagar", systemImage: "trash")
+                                            Label(
+                                                "Apagar",
+                                                systemImage: "trash"
+                                            )
                                         }
                                     }
                                 }
@@ -146,8 +173,8 @@ struct BrewOverview: View {
                     .ignoresSafeArea()
             )
         }
-        
     }
+
     private func delete(_ brew: Brew) {
         withAnimation {
             modelContext.delete(brew)
