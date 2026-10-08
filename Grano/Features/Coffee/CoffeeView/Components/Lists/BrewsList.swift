@@ -1,14 +1,12 @@
-//
-//  BrewsList.swift
-//  Grano
-//
-//  Created by João Vitor Moraes de Andrade on 22/09/26.
-//
-
+import SwiftData
 import SwiftUI
 
 struct BrewsList: View {
     @Binding var selectedBrew: Brew?
+
+    @Query(sort: \Brew.name)
+    private var brews: [Brew]
+
     let defaultBrews = [
         Brew.V60Brew,
         Brew.ChemexBrew,
@@ -18,9 +16,14 @@ struct BrewsList: View {
         Brew.KalitaWaveBrew,
     ]
 
-    var body: some View {
+    private var allBrews: [Brew] {
+        let nativeNames = Set(defaultBrews.map(\.name))
+        let custom = brews.filter { !$0.recomended && !nativeNames.contains($0.name) }
+        return defaultBrews + custom
+    }
 
-        ForEach(defaultBrews, id: \.self) { brew in
+    var body: some View {
+        ForEach(allBrews, id: \.self) { brew in
             Button {
                 selectedBrew = brew
             } label: {
@@ -33,7 +36,6 @@ struct BrewsList: View {
                             .foregroundStyle(.blue)
                             .fontWeight(.bold)
                     }
-
                 }
             }
         }
@@ -41,8 +43,8 @@ struct BrewsList: View {
 }
 
 #Preview {
-    BrewsList(
-        selectedBrew: .constant(nil),
-
-    )
+//    List {
+        BrewsList(selectedBrew: .constant(nil))
+//    }
+//    .modelContainer(for: Brew.self, inMemory: true)
 }

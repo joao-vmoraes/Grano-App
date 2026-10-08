@@ -30,23 +30,27 @@ struct CoffeeMainSheet: View {
     func salvarCoffee() {
         guard let selectedBean else { return }
 
-        let brewUtilizado = selectedBrew.map { brew in
-            Brew(
-                recomended: brew.recomended,
-                name: brew.name,
-                coffee: selectedGram,
-                water: selectedWater,
-                proportion: brew.proportion,
-                steps: brew.steps.map { step in
-                    Step(
-                        name: step.name,
-                        timer: step.timer,
-                        info: step.info
-                    )
-                },
-                image: brew.image
-            )
-        }
+            var brewUtilizado: Brew?
+
+            if let brew = selectedBrew {
+                let copia = Brew(
+                    recomended: brew.recomended,
+                    name: brew.name,
+                    coffee: selectedGram,
+                    water: selectedWater,
+                    proportion: brew.proportion,
+                    steps: brew.steps.map { step in
+                        Step(
+                            name: step.name,
+                            timer: step.timer,
+                            info: step.info
+                        )
+                    },
+                    image: brew.image
+                )
+                copia.isTemplate = false
+                brewUtilizado = copia
+            }
 
         // Salvar café
         let coffee = Coffee(
