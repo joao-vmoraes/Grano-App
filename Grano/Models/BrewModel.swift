@@ -36,3 +36,30 @@ class Brew {
         self.isTemplate = isTemplate
     }
 }
+
+// MARK: - Proporção
+extension Brew {
+    /// Proporção água/café de um Brew já existente
+    var ratio: Double {
+        Brew.ratio(coffee: coffee, water: water)
+    }
+
+    /// Texto no formato "1:15"
+    var ratioText: String {
+        Brew.ratioText(for: ratio)
+    }
+
+    /// Cálculo sem precisar de uma instância (usado na sheet)
+    static func ratio(coffee: Int?, water: Int?) -> Double {
+        guard let coffee, coffee > 0,
+              let water, water > 0 else {
+            return 0
+        }
+        return Double(water) / Double(coffee)
+    }
+
+    /// Formatação sem precisar de uma instância (usado na sheet)
+    static func ratioText(for ratio: Double) -> String {
+        ratio > 0 ? "1:\(Int(ratio.rounded()))" : "—"
+    }
+}
