@@ -17,7 +17,6 @@ struct BrewMethod: View {
                 .frame(width: 355, height: 121)
 
             HStack(spacing: 30) {
-
                 if let image = brew.image {
                     Image(image)
                         .resizable()
@@ -28,14 +27,12 @@ struct BrewMethod: View {
                         .foregroundStyle(.black)
                         .font(.system(size: 30))
                 }
+
                 Text(brew.name)
                     .fontDesign(.serif)
                     .font(.title2)
-    //                    .multilineTextAlignment(.center)
-    //                    .lineLimit(2)
                     .frame(width: 130)
             }
-          
         }
     }
 }

@@ -11,6 +11,17 @@ struct MainBean: View {
     let bean: Bean
 
     var body: some View {
+        let percentage = Double(bean.currentGram)/Double(bean.initialGram)
+
+        let progressColor: Color = {
+            if percentage <= 0.30 {
+                return .red
+            } else if percentage <= 0.60 {
+                return .yellow
+            } else {
+                return .green
+            }
+        }()
 
         ZStack {
 
@@ -32,8 +43,8 @@ struct MainBean: View {
                                         .scaledToFill()
                                 }
                         }
-                        .frame(width: 160, height: 170)
-                            .cornerRadius(20)
+                        .frame(width: 150, height: 160)
+                            .cornerRadius(18)
 
 
                         VStack {
@@ -80,11 +91,20 @@ struct MainBean: View {
                             }
                             .padding()
                             .frame(width: 190, alignment: .leading)
-
+                            
+                            
+                            //MARK: PROGRESSVIEW
                             ProgressView(
                                 value: (Double(bean.currentGram)
                                     / Double(bean.initialGram))
+                            ).tint(
+                                percentage <= 0.30
+                                    ? .red
+                                    : percentage <= 0.60
+                                        ? .yellow
+                                        : .green
                             )
+                            .frame(width: 160)
                             // view model
 
                         }

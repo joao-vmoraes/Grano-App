@@ -1,24 +1,31 @@
-//
-//  GranoApp.swift
-//  Grano
-//
-//  Created by João Vitor Moraes de Andrade on 11/09/26.
-//
-
 import SwiftData
 import SwiftUI
+import TipKit
 
 @main
 struct GranoApp: App {
+    
+    @AppStorage("hasSeenOnboarding")
+    private var hasSeenOnboarding = false
+    
     var body: some Scene {
         WindowGroup {
-            TabBar()
+            
+            if hasSeenOnboarding {
+                TabBar()
+                    .task {
+                        try? Tips.configure()
+                    }
+            } else {
+                OnboardingView(
+                    hasSeenOnboarding: $hasSeenOnboarding
+                )
+            }
         }
         .modelContainer(for: [
-                Bean.self,
-                Brew.self,
-                Coffee.self
-            ]
-        )
+            Bean.self,
+            Brew.self,
+            Coffee.self
+        ])
     }
 }

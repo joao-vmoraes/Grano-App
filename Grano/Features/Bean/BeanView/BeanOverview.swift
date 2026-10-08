@@ -7,6 +7,7 @@
 
 import SwiftData
 import SwiftUI
+import TipKit
 
 struct BeanOverview: View {
     init() {
@@ -21,6 +22,7 @@ struct BeanOverview: View {
     
     @Query var coffees: [Coffee]
     @Query var beans: [Bean]
+    private let addBeanTip = AddBeanTip()
     
     @State var showSheet = false
     
@@ -39,15 +41,16 @@ struct BeanOverview: View {
                         Button {
                             showSheet = true
                         } label: {
-                            Label("Adicionar grão", systemImage: "")
+                            Label("Adicionar grão", systemImage: "plus")
+                            
                                                         }
-//                        .buttonStyle(.borderedProminent)
-//                        .controlSize(.large)
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
                     }
                 }
                 else {
                     ScrollView {
-                        VStack(alignment: .leading, spacing: 40) {
+                        VStack(alignment: .leading) {
                             
                             VStack(alignment: .leading, spacing: 16) {
                                 
@@ -65,11 +68,15 @@ struct BeanOverview: View {
                                     }
                                 }
                             }
+                            .padding(.bottom, 20)
                             
                             Section(header: Text("Seu Estoque")
-                                .font(.headline)
+                                .font(.title2)
                                 .foregroundStyle(.black)
-                                .textCase(.uppercase) // Remove o padrão de letras maiúsculas automáticas, se desejar
+                                .fontDesign(.serif)
+                                .fontWeight(.semibold)
+                                .padding(.bottom, 10)
+
                             ) {
                                 ScrollView(.vertical) {
                                     LazyVGrid(columns: Array(repeating: .init(.flexible(), spacing: 16.0), count: 2), spacing: 16.0) {

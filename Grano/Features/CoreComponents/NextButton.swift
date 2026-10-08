@@ -24,7 +24,6 @@ struct NextButton: View {
             .buttonStyle(.glassProminent)
             .controlSize(.extraLarge)
             .buttonBorderShape(.automatic)
-            .tint(.blue)
             .buttonSizing(.flexible)
             .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
             .shadow(color: .black.opacity(0.06), radius: 12, y: 6)

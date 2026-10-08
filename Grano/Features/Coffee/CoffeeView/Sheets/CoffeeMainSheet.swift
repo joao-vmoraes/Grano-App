@@ -30,34 +30,40 @@ struct CoffeeMainSheet: View {
     func salvarCoffee() {
         guard let selectedBean else { return }
 
-        // Cria uma receita própria para este café. ( codex )
-        let brewUtilizado = selectedBrew.map { brew in
-            Brew(
-                recomended: brew.recomended,
-                name: brew.name,
-                coffee: selectedGram,
-                water: selectedWater,
-                proportion: brew.proportion,
-                steps: brew.steps.map { step in
-                    Step(name: step.name, timer: step.timer, info: step.info)
-                }
+            var brewUtilizado: Brew?
+
+            if let brew = selectedBrew {
+                let copia = Brew(
+                    recomended: brew.recomended,
+                    name: brew.name,
+                    coffee: selectedGram,
+                    water: selectedWater,
+                    proportion: brew.proportion,
+                    steps: brew.steps.map { step in
+                        Step(name: step.name, timer: step.timer, info: step.info)
+                    },
+                    image: brew.image
+                )
+                copia.isTemplate = false
+                brewUtilizado = copia
+            }
+
+            let coffee = Coffee(
+                name: name,
+                info: description,
+                cup: cups,
+                photo: nil,
+                ingredients: selectedIngredients.sorted(),
+                photoData: photoData,
+                stars: stars,
+                bean: selectedBean,
+                brew: brewUtilizado
             )
-        }
-        // salvar café
-        let coffee = Coffee(
-            name: name,
-            info: description,
-            cup: cups,
-            photo: nil,
-            ingredients: selectedIngredients.sorted(),
-            photoData: photoData,
-            stars: stars,
-            bean: selectedBean,
-            brew: brewUtilizado
-        )
-        
-        // logica de retirar do grao quantidade utilizada
+                
+
+        // Lógica de retirar do grão a quantidade utilizada
         coffee.bean.currentGram -= selectedGram
+
         if coffee.bean.currentGram < 0 {
             coffee.bean.currentGram = 0
         }
@@ -65,7 +71,7 @@ struct CoffeeMainSheet: View {
         modelContext.insert(coffee)
         try? modelContext.save()
 
-        // limpa para o próximo registro
+        // Limpa para o próximo registro
         photoData = nil
         name = ""
         description = ""

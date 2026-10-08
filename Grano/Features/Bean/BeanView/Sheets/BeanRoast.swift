@@ -25,7 +25,7 @@ struct BeanRoast: View {
                     RoastCases(selectedRoast: $selectedRoast)
 
                 } header: {
-                    Text("Escolha as notas do grão")
+                    Text("Escolha As Notas Do Grão")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)
@@ -33,6 +33,8 @@ struct BeanRoast: View {
                         .padding(.bottom, 20)
 
                 }
+                .listRowBackground(Color.white)
+
                 Section("Seu Café é em Grão ou é Moido?") {
 
                     GrindCases(selectedGrind: $selectedGrind)

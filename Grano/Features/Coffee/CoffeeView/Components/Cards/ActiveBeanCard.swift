@@ -9,8 +9,20 @@ import SwiftUI
 
 struct ActiveBeanCard: View {
     let bean: Bean
+    
 
     var body: some View {
+        let percentage = Double(bean.currentGram)/Double(bean.initialGram)
+
+        let progressColor: Color = {
+            if percentage <= 0.30 {
+                return .red
+            } else if percentage <= 0.60 {
+                return .yellow
+            } else {
+                return .green
+            }
+        }()
         ZStack {
             RoundedRectangle(cornerRadius: 20)
                 .foregroundStyle(Color.accent)
@@ -51,7 +63,14 @@ struct ActiveBeanCard: View {
                     value: Double(bean.currentGram),
                     total: Double(bean.initialGram)
                 )
-                .tint(.green)
+                
+                .tint(
+                        percentage <= 0.30
+                            ? .red
+                            : percentage <= 0.60
+                                ? .yellow
+                                : .green
+                    )
             }
             .padding(15)
         }
@@ -65,7 +84,7 @@ struct ActiveBeanCard: View {
             brand: "Versado",
             info: "Muito top",
             initialGram: 200,
-            currentGram: 130,
+            currentGram: 100,
             roast: "Média",
             grind: "Moído",
             notes: ["Chocolate", "Rosas"]

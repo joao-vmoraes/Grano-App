@@ -25,13 +25,13 @@ struct BeanDescription: View {
             Form {
                 Section {
                     TextField(
-                        "Escreva aqui!",
+                        "Escreva aqui",
                         text: $info,
                         axis: .vertical
                     )
                     .lineLimit(3...9)
                 } header: {
-                    Text("Escreva uma breve descrição do grão")
+                    Text("Escreva Uma Breve Descrição Do Grão!")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)

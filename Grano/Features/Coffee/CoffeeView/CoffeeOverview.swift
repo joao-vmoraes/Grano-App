@@ -1,30 +1,36 @@
+//
+//  CoffeeOverview.swift
+//  Grano
+//
+//  Created by Débora Lemos on 23/09/26.
+//
 
 import SwiftData
 import SwiftUI
+import TipKit
 
 struct CoffeeOverview: View {
-    
-    @Environment(\.modelContext) private var modelContext
-    @State var showingAddCoffee = false
-    
-    @Query(sort: \Coffee.dateCreated, order: .reverse)
-    private var coffees: [Coffee]
-    
     init() {
         let font = UIFont.systemFont(ofSize: 34, weight: .bold)
         let descriptor =
-        font.fontDescriptor.withDesign(.serif) ?? font.fontDescriptor
-        
+            font.fontDescriptor.withDesign(.serif) ?? font.fontDescriptor
+
         UINavigationBar.appearance().largeTitleTextAttributes = [
             .font: UIFont(descriptor: descriptor, size: 34)
         ]
     }
-    
+
+    @Environment(\.modelContext) private var modelContext
+
+    @State private var showingAddCoffee = false
+
+    @Query(sort: \Coffee.dateCreated, order: .reverse)
+    private var coffees: [Coffee]
+
     var body: some View {
         NavigationStack {
             Group {
                 if coffees.isEmpty {
-                    
                     ContentUnavailableView {
                         Label(
                             "Nenhum café registrado",
@@ -33,35 +39,27 @@ struct CoffeeOverview: View {
                     } description: {
                         Text("Adicione seu primeiro café!")
                     } actions: {
-                        Button("Adicionar café") {
+                        Button(
+                            "Adicionar café",
+                            systemImage: "plus"
+                        ) {
                             showingAddCoffee = true
                         }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                        .popoverTip(AddCoffeeTip())
                     }
-                    
                     .background(Color(.systemGroupedBackground))
-                }
-
-                else {
-                    
+                } else {
                     List {
-                        
                         HStack(spacing: 15) {
                             CupCard()
                                 .containerRelativeFrame(.horizontal) { largura, _ in
                                     largura * 0.47
                                 }
-                            
+
                             ActiveBeanCard(
-                                bean: Bean(
-                                    name: "Morango chocolatado",
-                                    brand: "Versado",
-                                    info: "Muito top",
-                                    initialGram: 200,
-                                    currentGram: 130,
-                                    roast: "Média",
-                                    grind: "Moído",
-                                    notes: ["Chocolate", "Rosas"]
-                                )
+                                bean: coffees[0].bean
                             )
                             .containerRelativeFrame(.horizontal) { largura, _ in
                                 largura * 0.47
@@ -70,25 +68,25 @@ struct CoffeeOverview: View {
                         .frame(height: 121)
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
-                        
+
                         if !todayCoffees.isEmpty {
                             Section("Hoje") {
                                 coffeeRows(todayCoffees)
                             }
                         }
-                        
+
                         if !thisWeekCoffees.isEmpty {
                             Section("Esta semana") {
                                 coffeeRows(thisWeekCoffees)
                             }
                         }
-                        
+
                         if !lastMonthCoffees.isEmpty {
                             Section("Mês passado") {
                                 coffeeRows(lastMonthCoffees)
                             }
                         }
-                        
+
                         if !olderCoffees.isEmpty {
                             Section("Anteriormente") {
                                 coffeeRows(olderCoffees)
@@ -107,27 +105,25 @@ struct CoffeeOverview: View {
                     } label: {
                         Image(systemName: "plus")
                     }
+                    .popoverTip(AddCoffeeTip())
                 }
-            
             }
             .sheet(isPresented: $showingAddCoffee) {
                 CoffeeMainSheet()
             }
         }
     }
-    
+
     private var todayCoffees: [Coffee] {
         coffees.filter {
             Calendar.current.isDateInToday($0.dateCreated)
         }
     }
-    
-    
+
     private var thisWeekCoffees: [Coffee] {
         coffees.filter { coffee in
-            
             let calendar = Calendar.current
-            
+
             return calendar.isDate(
                 coffee.dateCreated,
                 equalTo: Date(),
@@ -137,13 +133,12 @@ struct CoffeeOverview: View {
             !calendar.isDateInToday(coffee.dateCreated)
         }
     }
-    
+
     // MARK: - Cafés do mês passado
-    
+
     private var lastMonthCoffees: [Coffee] {
-        
         let calendar = Calendar.current
-        
+
         guard let lastMonth = calendar.date(
             byAdding: .month,
             value: -1,
@@ -151,45 +146,40 @@ struct CoffeeOverview: View {
         ) else {
             return []
         }
-        
+
         return coffees.filter { coffee in
-            
             let isLastMonth = calendar.isDate(
                 coffee.dateCreated,
                 equalTo: lastMonth,
                 toGranularity: .month
             )
-            
-            // Se o café já pertence a "Esta semana",
-            // ele continua em "Esta semana".
+
             let isThisWeek = calendar.isDate(
                 coffee.dateCreated,
                 equalTo: Date(),
                 toGranularity: .weekOfYear
             )
-            
+
             return isLastMonth && !isThisWeek
         }
     }
-    
+
     // MARK: - Cafés anteriores
-    
+
     private var olderCoffees: [Coffee] {
-        
         let calendar = Calendar.current
-        
+
         return coffees.filter { coffee in
-            
             let isToday = calendar.isDateInToday(
                 coffee.dateCreated
             )
-            
+
             let isThisWeek = calendar.isDate(
                 coffee.dateCreated,
                 equalTo: Date(),
                 toGranularity: .weekOfYear
             )
-            
+
             guard let lastMonth = calendar.date(
                 byAdding: .month,
                 value: -1,
@@ -197,32 +187,29 @@ struct CoffeeOverview: View {
             ) else {
                 return false
             }
-            
+
             let isLastMonth = calendar.isDate(
                 coffee.dateCreated,
                 equalTo: lastMonth,
                 toGranularity: .month
             )
-            
+
             return !isToday &&
-                   !isThisWeek &&
-                   !isLastMonth
+                !isThisWeek &&
+                !isLastMonth
         }
     }
-    
+
     // MARK: - Linha do café
-    
+
     @ViewBuilder
     private func coffeeRows(_ coffees: [Coffee]) -> some View {
-        
         ForEach(coffees) { coffee in
-            
             NavigationLink {
                 CoffeeInfo(coffee: coffee)
             } label: {
                 CoffeeList(coffee: coffee)
             }
-            
             .contextMenu {
                 Button(role: .destructive) {
                     apagarCafe(coffee)
@@ -233,7 +220,6 @@ struct CoffeeOverview: View {
                     )
                 }
             }
-            
             .swipeActions(
                 edge: .trailing,
                 allowsFullSwipe: false
@@ -249,9 +235,9 @@ struct CoffeeOverview: View {
             }
         }
     }
-    
+
     // MARK: - Apagar
-    
+
     private func apagarCafe(_ coffee: Coffee) {
         withAnimation {
             modelContext.delete(coffee)
@@ -262,5 +248,3 @@ struct CoffeeOverview: View {
 #Preview {
     CoffeeOverview()
 }
-
-
