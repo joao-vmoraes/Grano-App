@@ -72,7 +72,7 @@ struct ProportionElements: View {
                             .bold()
                     }
 //                    .padding(.trailing, 40)
-                    Text(String(format: "%.2f", brew.proportion))
+                    Text(brew.ratioText)
                         .font(.system(size: 45, design: .serif))
                         .foregroundStyle(.white)
                         .padding(10)
