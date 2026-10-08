@@ -79,16 +79,18 @@ struct BrewNameAndProportion: View {
 
                 Section {
                     TextField(
+                        "Café",
+                        text: $gramText
+                    )
+                    .keyboardType(.numberPad)
+                    
+                    TextField(
                         "Água",
                         text: $waterText
                     )
                     .keyboardType(.numberPad)
 
-                    TextField(
-                        "Café",
-                        text: $gramText
-                    )
-                    .keyboardType(.numberPad)
+                    
 
                     LabeledContent(
                         "Proporção",

@@ -82,18 +82,17 @@ struct BrewOverview: View {
                     .listSectionSpacing(.compact)
                     .scrollContentBackground(.hidden)
 
-                } else {
+                }  else {
                     Group {
                         if personalizedBrews.isEmpty {
                             ContentUnavailableView {
                                 Label(
                                     "Nenhum método personalizado",
-                                  systemImage: "timer"
+                                    systemImage: "timer"
                                 )
                             } description: {
                                 Text("Crie seu próprio método de preparo.")
-                            }
-                            actions: {
+                            } actions: {
                                 Button(
                                     "Adicionar preparo",
                                     systemImage: "plus"
@@ -105,51 +104,47 @@ struct BrewOverview: View {
                             }
                             .background(Color(.systemGroupedBackground))
                         } else {
-                            Section {
-                                ForEach(personalizedBrews) { brew in
-                                    NavigationLink {
-                                        BrewInfo(brew: brew)
-                                    } label: {
-                                        BrewList(brew: brew)
-                                    }
-                                    .buttonStyle(.plain)
-                                    .listRowInsets(
-                                        EdgeInsets(
-                                            top: 0,
-                                            leading: 0,
-                                            bottom: 0,
-                                            trailing: 10
-                                        )
-                                    )
-                                    .swipeActions(
-                                        edge: .trailing,
-                                        allowsFullSwipe: true
-                                    ) {
-                                        Button(role: .destructive) {
-                                            delete(brew)
+                            List {
+                                Section {
+                                    ForEach(personalizedBrews) { brew in
+                                        NavigationLink {
+                                            BrewInfo(brew: brew)
                                         } label: {
-                                            Label(
-                                                "Apagar",
-                                                systemImage: "trash"
-                                            )
+                                            BrewList(brew: brew)
                                         }
-                                    }
-                                    .contextMenu {
-                                        Button(role: .destructive) {
-                                            delete(brew)
-                                        } label: {
-                                            Label(
-                                                "Apagar",
-                                                systemImage: "trash"
+                                        .buttonStyle(.plain)
+                                        .listRowInsets(
+                                            EdgeInsets(
+                                                top: 0,
+                                                leading: 0,
+                                                bottom: 0,
+                                                trailing: 10
                                             )
+                                        )
+                                        .swipeActions(
+                                            edge: .trailing,
+                                            allowsFullSwipe: true
+                                        ) {
+                                            Button(role: .destructive) {
+                                                delete(brew)
+                                            } label: {
+                                                Label("Apagar", systemImage: "trash")
+                                            }
+                                        }
+                                        .contextMenu {
+                                            Button(role: .destructive) {
+                                                delete(brew)
+                                            } label: {
+                                                Label("Apagar", systemImage: "trash")
+                                            }
                                         }
                                     }
                                 }
                             }
+                            .listSectionSpacing(.compact)
+                            .scrollContentBackground(.hidden)
                         }
                     }
-                    .listSectionSpacing(.compact)
-                    .scrollContentBackground(.hidden)
                 }
             }
             .navigationTitle("Preparo")
