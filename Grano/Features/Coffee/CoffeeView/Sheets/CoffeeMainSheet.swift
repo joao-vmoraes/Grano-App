@@ -30,36 +30,36 @@ struct CoffeeMainSheet: View {
     func salvarCoffee() {
         guard let selectedBean else { return }
 
-        let brewUtilizado = selectedBrew.map { brew in
-            Brew(
-                recomended: brew.recomended,
-                name: brew.name,
-                coffee: selectedGram,
-                water: selectedWater,
-                proportion: brew.proportion,
-                steps: brew.steps.map { step in
-                    Step(
-                        name: step.name,
-                        timer: step.timer,
-                        info: step.info
-                    )
-                },
-                image: brew.image
-            )
-        }
+            var brewUtilizado: Brew?
 
-        // Salvar café
-        let coffee = Coffee(
-            name: name,
-            info: description,
-            cup: cups,
-            photo: nil,
-            ingredients: selectedIngredients.sorted(),
-            photoData: photoData,
-            stars: stars,
-            bean: selectedBean,
-            brew: brewUtilizado
-        )
+            if let brew = selectedBrew {
+                let copia = Brew(
+                    recomended: brew.recomended,
+                    name: brew.name,
+                    coffee: selectedGram,
+                    water: selectedWater,
+                    proportion: brew.proportion,
+                    steps: brew.steps.map { step in
+                        Step(name: step.name, timer: step.timer, info: step.info)
+                    },
+                    image: brew.image
+                )
+                copia.isTemplate = false
+                brewUtilizado = copia
+            }
+
+            let coffee = Coffee(
+                name: name,
+                info: description,
+                cup: cups,
+                photo: nil,
+                ingredients: selectedIngredients.sorted(),
+                photoData: photoData,
+                stars: stars,
+                bean: selectedBean,
+                brew: brewUtilizado
+            )
+                
 
         // Lógica de retirar do grão a quantidade utilizada
         coffee.bean.currentGram -= selectedGram

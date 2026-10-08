@@ -12,12 +12,22 @@ import TipKit
 struct BrewOverview: View {
     @State private var selectedSegment: Int = 0
     @State private var showingBrewSheet: Bool = false
+    @Environment(\.modelContext) private var modelContext
 
     @Query(sort: \Brew.name)
     private var brews: [Brew]
 
+    @Query(sort: \Coffee.dateCreated)
+    private var coffees: [Coffee]
+
     private var personalizedBrews: [Brew] {
-        brews.filter { !$0.recomended }
+        let nativeNames = Set(Brew.brews.map(\.name))
+        let usedInCoffees = Set(coffees.compactMap { $0.brew?.persistentModelID })
+        return brews.filter {
+            !$0.recomended
+            && !nativeNames.contains($0.name)
+            && !usedInCoffees.contains($0.persistentModelID)
+        }
     }
 
     init() {
@@ -91,13 +101,22 @@ struct BrewOverview: View {
                                     }
                                     .buttonStyle(.plain)
                                     .listRowInsets(
-                                        EdgeInsets(
-                                            top: 0,
-                                            leading: 0,
-                                            bottom: 0,
-                                            trailing: 10
-                                        )
+                                        EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 10)
                                     )
+                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                        Button(role: .destructive) {
+                                            delete(brew)
+                                        } label: {
+                                            Label("Apagar", systemImage: "trash")
+                                        }
+                                    }
+                                    .contextMenu {
+                                        Button(role: .destructive) {
+                                            delete(brew)
+                                        } label: {
+                                            Label("Apagar", systemImage: "trash")
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -126,6 +145,12 @@ struct BrewOverview: View {
                 Color(.systemGroupedBackground)
                     .ignoresSafeArea()
             )
+        }
+        
+    }
+    private func delete(_ brew: Brew) {
+        withAnimation {
+            modelContext.delete(brew)
         }
     }
 }
