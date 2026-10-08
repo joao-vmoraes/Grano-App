@@ -17,23 +17,8 @@ struct BrewSummary: View {
 
     var onSave: () -> Void
 
-    var proportion: Double {
-        guard let gram,
-              gram > 0,
-              let water,
-              water > 0 else {
-            return 0
-        }
-
-        return Double(water) / Double(gram)
-    }
-
     var proportionText: String {
-        guard proportion > 0 else {
-            return "—"
-        }
-
-        return "1:\(Int(proportion.rounded()))"
+        Brew.ratioText(for: Brew.ratio(coffee: gram, water: water))
     }
 
     var body: some View {

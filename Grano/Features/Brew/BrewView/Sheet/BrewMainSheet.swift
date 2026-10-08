@@ -20,17 +20,12 @@ struct BrewMainSheet: View {
 
     var onSave: () -> Void
 
-    private var proportion: Double {
-        Brew.ratio(coffee: gram, water: water)
-    }
-
     private func salvarBrew() {
         let newBrew = Brew(
             recomended: false,
             name: name,
             coffee: gram ?? 0,
             water: water ?? 0,
-            proportion: proportion,
             steps: steps
         )
 
