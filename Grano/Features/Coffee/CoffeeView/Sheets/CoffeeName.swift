@@ -21,9 +21,9 @@ struct CoffeeName: View {
 
             Form {
                 Section {
-                    TextField("Nome Do Preparo", text: $name)
+                    TextField("Nome Do Café Preparado", text: $name)
                 } header: {
-                    Text("O Que Você Preparou")
+                    Text("Qual Café Preparou?")
                         .font(.title)
                         .fontDesign(.serif)
                         .fontWeight(.regular)

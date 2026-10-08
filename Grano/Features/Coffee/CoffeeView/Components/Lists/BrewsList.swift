@@ -7,6 +7,7 @@ struct BrewsList: View {
     @Query(sort: \Brew.name)
     private var brews: [Brew]
 
+    @Query private var coffees: [Coffee]
     let defaultBrews = [
         Brew.V60Brew,
         Brew.ChemexBrew,
@@ -16,9 +17,15 @@ struct BrewsList: View {
         Brew.KalitaWaveBrew,
     ]
 
+
     private var allBrews: [Brew] {
         let nativeNames = Set(defaultBrews.map(\.name))
-        let custom = brews.filter { !$0.recomended && !nativeNames.contains($0.name) }
+        let usedInCoffees = Set(coffees.compactMap { $0.brew?.persistentModelID })
+        let custom = brews.filter {
+            !$0.recomended
+            && !nativeNames.contains($0.name)
+            && !usedInCoffees.contains($0.persistentModelID)
+        }
         return defaultBrews + custom
     }
 

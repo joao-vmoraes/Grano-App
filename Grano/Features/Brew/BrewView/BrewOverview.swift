@@ -14,13 +14,20 @@ struct BrewOverview: View {
     @State private var showingBrewSheet: Bool = false
     @Environment(\.modelContext) private var modelContext
 
-
     @Query(sort: \Brew.name)
     private var brews: [Brew]
 
+    @Query(sort: \Coffee.dateCreated)
+    private var coffees: [Coffee]
+
     private var personalizedBrews: [Brew] {
         let nativeNames = Set(Brew.brews.map(\.name))
-        return brews.filter { !$0.recomended && !nativeNames.contains($0.name) }
+        let usedInCoffees = Set(coffees.compactMap { $0.brew?.persistentModelID })
+        return brews.filter {
+            !$0.recomended
+            && !nativeNames.contains($0.name)
+            && !usedInCoffees.contains($0.persistentModelID)
+        }
     }
 
     init() {

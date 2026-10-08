@@ -40,11 +40,7 @@ struct CoffeeMainSheet: View {
                     water: selectedWater,
                     proportion: brew.proportion,
                     steps: brew.steps.map { step in
-                        Step(
-                            name: step.name,
-                            timer: step.timer,
-                            info: step.info
-                        )
+                        Step(name: step.name, timer: step.timer, info: step.info)
                     },
                     image: brew.image
                 )
@@ -52,18 +48,18 @@ struct CoffeeMainSheet: View {
                 brewUtilizado = copia
             }
 
-        // Salvar café
-        let coffee = Coffee(
-            name: name,
-            info: description,
-            cup: cups,
-            photo: nil,
-            ingredients: selectedIngredients.sorted(),
-            photoData: photoData,
-            stars: stars,
-            bean: selectedBean,
-            brew: brewUtilizado
-        )
+            let coffee = Coffee(
+                name: name,
+                info: description,
+                cup: cups,
+                photo: nil,
+                ingredients: selectedIngredients.sorted(),
+                photoData: photoData,
+                stars: stars,
+                bean: selectedBean,
+                brew: brewUtilizado
+            )
+                
 
         // Lógica de retirar do grão a quantidade utilizada
         coffee.bean.currentGram -= selectedGram
