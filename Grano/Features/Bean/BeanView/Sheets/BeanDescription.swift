@@ -43,17 +43,17 @@ struct BeanDescription: View {
             .presentationDetents([.fraction(0.9)])
             .presentationBackgroundInteraction(.automatic)
             
-            Button("Seguir Sem Descrição") {
-                info = ""
-                dismiss()
-                page = 1
-            }
-            .frame(maxWidth: 340)
-            .buttonStyle(.glassProminent)
-            .controlSize(.extraLarge)
-            .buttonBorderShape(.automatic)
-            .tint(Color.init(white: 0.4))
-            .buttonSizing(.flexible)
+//            Button("Seguir Sem Descrição") {
+//                info = ""
+//                dismiss()
+//                page = 1
+//            }
+//            .frame(maxWidth: 340)
+//            .buttonStyle(.glassProminent)
+//            .controlSize(.extraLarge)
+//            .buttonBorderShape(.automatic)
+//            .tint(Color.init(white: 0.4))
+//            .buttonSizing(.flexible)
             
             NextButton(
                 isDisable: false,

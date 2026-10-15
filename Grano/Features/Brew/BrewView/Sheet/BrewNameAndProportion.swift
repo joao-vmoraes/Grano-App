@@ -24,23 +24,10 @@ struct BrewNameAndProportion: View {
         Int(waterText)
     }
 
-    private var proportion: Double {
-        guard let coffeeAmount,
-              coffeeAmount > 0,
-              let waterAmount,
-              waterAmount > 0 else {
-            return 0
-        }
-
-        return Double(waterAmount) / Double(coffeeAmount)
-    }
-
     private var proportionText: String {
-        guard proportion > 0 else {
-            return "—"
-        }
-
-        return "1:\(Int(proportion.rounded()))"
+        Brew.ratioText(
+            for: Brew.ratio(coffee: coffeeAmount, water: waterAmount)
+        )
     }
 
     private var isValid: Bool {
@@ -79,16 +66,18 @@ struct BrewNameAndProportion: View {
 
                 Section {
                     TextField(
+                        "Café",
+                        text: $gramText
+                    )
+                    .keyboardType(.numberPad)
+                    
+                    TextField(
                         "Água",
                         text: $waterText
                     )
                     .keyboardType(.numberPad)
 
-                    TextField(
-                        "Café",
-                        text: $gramText
-                    )
-                    .keyboardType(.numberPad)
+                    
 
                     LabeledContent(
                         "Proporção",
@@ -118,7 +107,7 @@ struct BrewNameAndProportion: View {
                 }
             )
             .disabled(!isValid)
-            
+
         }
         .padding(.top, 100)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
