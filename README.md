@@ -1,12 +1,17 @@
 # Grano
 
-App iOS nativo para entusiastas de cafés especiais — controle seu estoque de grãos, acompanhe receitas passo a passo com timer em tempo real e avalie suas extrações.
+<img width="78" height="78" alt="image" src="https://github.com/user-attachments/assets/9f80cc88-abbe-4ff0-865f-457c00e9ce6f" />
 
 ![iOS](https://img.shields.io/badge/iOS-26.5-black?logo=apple&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-blue?logo=swift&logoColor=white)
 ![SwiftData](https://img.shields.io/badge/SwiftData-persistence-purple)
 [![App Store](https://img.shields.io/badge/App_Store-Grano-0D96F6?logo=app-store&logoColor=white)](https://apps.apple.com/br/app/grano/id6817395906)
+
+
+App iOS nativo para entusiastas de cafés especiais — controle seu estoque de grãos, acompanhe receitas passo a passo com timer em tempo real e avalie suas extrações.
+
+
 
 ## Sobre o projeto
 
@@ -39,11 +44,11 @@ O aplicativo é organizado em três abas principais, além do fluxo inicial de b
 
 ## Tecnologias utilizadas
 
-- **Swift 5**
-- **SwiftUI** (interface declarativa)
-- **SwiftData** (persistência local dos modelos `Bean`, `Brew` e `Coffee`)
-- **TipKit** (dicas contextuais)
-- **Xcode** (build, execução e testes)
+- **Swift**
+- **SwiftUI**
+- **SwiftData** 
+- **TipKit** 
+- **Xcode** 
 
 O código é organizado por módulos de funcionalidade (*feature-based*), com separação entre `Models`, `Router` e `Features` (`View`, `Components`, `Sheets` e `ViewModel`).
 
@@ -77,9 +82,6 @@ Grano-App/
    cd Grano-App
    ```
 2. Abra o projeto no Xcode:
-   ```bash
-   open Grano.xcodeproj
-   ```
 3. Selecione o scheme `Grano` e escolha um simulador (ou dispositivo físico).
 4. Pressione `Cmd + R` para compilar e executar o aplicativo.
 
@@ -97,4 +99,3 @@ Desenvolvido na **Apple Developer Academy | UFPE** por:
 - [@deblemos](https://github.com/deblemos)
 - [@luisamsimoes](https://github.com/luisamsimoes)
 - [@Cla-Sou](https://github.com/Cla-Sou)
-- [@julianoctvaz](https://github.com/julianoctvaz)
