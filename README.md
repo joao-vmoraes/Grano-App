@@ -11,6 +11,11 @@
 
 App iOS nativo para entusiastas de cafés especiais — controle seu estoque de grãos, acompanhe receitas passo a passo com timer em tempo real e avalie suas extrações.
 
+## App Store
+
+O **Grano** está disponível gratuitamente na App Store:
+
+- [Grano na App Store](https://apps.apple.com/br/app/grano/id6817395906)
 
 
 ## Sobre o projeto
@@ -84,12 +89,6 @@ Grano-App/
 2. Abra o projeto no Xcode:
 3. Selecione o scheme `Grano` e escolha um simulador (ou dispositivo físico).
 4. Pressione `Cmd + R` para compilar e executar o aplicativo.
-
-## App Store
-
-O **Grano** está disponível gratuitamente na App Store:
-
-- [Grano na App Store](https://apps.apple.com/br/app/grano/id6817395906)
 
 ## Equipe
 
